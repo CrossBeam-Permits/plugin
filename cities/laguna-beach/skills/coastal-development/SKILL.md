@@ -3,9 +3,9 @@ name: coastal-development
 description: "Coastal Development Permit permits in Laguna Beach, CA. Work that needs a Coastal Development Permit in its own right. NOT ordinary building work that merely sits in the coastal zone. Works in two modes: (A) BUILDER/HOMEOWNER — scopes the project, checks it against California code and Laguna Beach rules, and prepares a portal-ready submission; (B) CITY REVIEWER — runs the plan-check checklist on a submittal and produces tight corrections output. Use when the user mentions coastal development in Laguna Beach."
 metadata:
   version: "2.0"
-  source: "LBMC Ch. 25.07 (corpus codified through 2026-04-28); Urgency Ord. 1732 §§13-16 (25.07.006, 25.07.008(B), 25.07.012(J)-(K), 25.07.026) and 25.05.040; City CDP Application (March 2026); Coastal Commission report F9a (Nov. 2024); Gov. Code 66329"
+  source: "LBMC Ch. 25.07 (corpus codified through 2026-04-28); Urgency Ord. 1732 §§13-16 (25.07.006, 25.07.008(B), 25.07.012(J)-(K), 25.07.026) and 25.05.040; City CDP Application (March 2026); Coastal Commission report F9a (Nov. 2024); Coastal Commission staff reports on Laguna appeals and LCP amendments, 2017-05 to 2026-12 (references/commission-record.md); Gov. Code 66329"
   authority: "California Building Standards Commission and City of Laguna Beach"
-  law_as_of: "2026-10-10"
+  law_as_of: "2026-11-30"
   generated: "Generated from the CrossBeam corpus. Edit the source, not this file."
 ---
 
@@ -187,6 +187,7 @@ Scope notes:
 - UNSETTLED: Ord. 1732 added "slopes of 30% or greater" to the 25.08 definition of environmentally sensitive area. Ord. 1732 is not certified. Whether a steep lot is in an "environmentally sensitive area" for §25.07.008(A)(1)(b) is not decided; confirm with Planning at pre-application.
 - A major remodel is not an "improvement": the October 2026 Major Remodel Quick Guide classifies it as new development, and §25.56.011 makes it a new building. Treat it as needing a CDP (detail: `../residential-remodel/references/city-cdp-coastal-zone.md`).
 - An ADU is exempt only when the application converts existing livable space inside the primary dwelling (§25.07.008(A)(1)(a); Ord. 1713, LBMC 25.17.010(d)(1)(C)(ii)). See `../adu/SKILL.md`.
+- Repair of a seawall, revetment, bluff retaining wall or other shoreline protective work is not exempt repair and maintenance when it replaces **20 percent or more** of the protective work under one ownership, unless it was destroyed by natural disaster (§25.07.008(A)(3)(b)). It is also not exempt when it substantially alters the foundation, places rip-rap or other solid material on the beach or on the protective work, replaces 20 percent or more of the materials with a different kind, or puts mechanized equipment or materials on sand, a bluff or an environmentally sensitive area or within 20 ft of coastal waters (§25.07.008(A)(3)(a)). Whether the work counts as repair or as a new protective device is a separate judgment: see `references/commission-record.md` section 1.4.
 
 #### STEP 3a - Does the E-93-1 categorical exclusion apply?
 
@@ -210,6 +211,8 @@ Apply LBMC Section 25.07.006:
 
 For appealable CDPs, local decision finality depends on Coastal Commission notice and the Commission appeal window.
 
+**Appeal risk (appealable area only).** Read `references/commission-record.md` before writing CDP findings on an ocean-fronting or possibly-bluff lot, or on any lot between the first public road and the sea. In 34 of the 53 Laguna appeals on the Commission's agenda since 2017 the Commission found a substantial issue, usually because the City's record lacked a fact the LCP makes decisive: a bluff edge located under the certified LUE definition, whether an addition increases a nonconformity in the bluff or oceanfront setback, the real extent of demolition (major remodel versus improvement), whether a wall or caisson is a protective device, unpermitted prior work on the site, or the basis for an exemption. Name the missing fact and the Commission decision that found it decisive; do not predict an outcome. A site with an earlier Commission action is listed there; its permit conditions can require a CDP for future work (§25.07.008(A)(1)).
+
 **ADU-only CDP.** A City CDP that covers only an ADU is decided within 60 days, concurrently with the ADU; no hearing is required; it is not appealable to the Coastal Commission even in the appealable area (Gov. Code 66329(a), (c); City ADU & JADU Application, footnote 4). A CDP that also covers other development follows this step.
 
 #### STEP 5 - Which kind of CDP, and who decides?
@@ -226,7 +229,7 @@ For appealable CDPs, local decision finality depends on Coastal Commission notic
 
 #### STEP 6 - Ord. 1732 changes to Chapter 25.07 (not yet certified)
 
-Urgency Ord. 1732 (effective 2026-07-22) amended Chapter 25.07. These amendments, like the rest of Ord. 1732, are not certified by the Coastal Commission; the City Council adopted a resubmittal resolution on 2026-09-22. Whether they bind a CDP before certification is UNSETTLED; confirm with Planning at pre-application.
+Urgency Ord. 1732 (effective 2026-07-22) amended Chapter 25.07. These amendments, like the rest of Ord. 1732, are not certified by the Coastal Commission. The Commission is processing the matching Design Review Efficiency amendment, LCP-5-LGB-26-0038-2: received by the Commission 2026-07-31, filed complete 2026-11-04, and on the Commission's December 10, 2026 agenda (Th9c) for a one-year extension of the action deadline to 2028-02-02; no staff recommendation on the merits yet (`references/commission-record.md`). Whether the amendments bind a CDP before certification is UNSETTLED; confirm with Planning at pre-application. The certified Chapter 25.07 is the 2023 text (LCP-5-LGB-22-0003-3).
 
 - §25.07.008(B): the Director keeps a record of exemptions (Ord. 1732 deleted the sentence putting it on the City's website); exemptions for appealable development are reported to the Commission's Executive Director within 7 calendar days.
 - §25.07.012(J): changes to an approved CDP. The Director may approve minor changes without a hearing only if they are consistent with the LCP, do not touch a feature that was a basis for the environmental finding or a condition, do not expand the use, and do not alter the §25.07.012(G) findings. Other changes go back to the original review authority on a new application. Commission-issued CDPs are amended by the Commission.
@@ -254,6 +257,7 @@ Source: the City source document (not included in this plugin) (Sections 13-16; 
 | LB-CDP-10 | Categorical exclusion checked | E-93-1 area: ADU never cleared; other single-family work per Step 3a, UNSETTLED items flagged |
 | LB-CDP-11 | CDP type identified | De minimis waiver, administrative, or regular CDP (Step 5); ADU-only CDP on the 66329 track |
 | LB-CDP-12 | Staking | If a CDP hearing is held: §25.07.012(K) staking 21 days before (Ord. 1732, uncertified) unless waived in writing |
+| LB-CDP-13 | Appeal-risk facts in the record | Appealable area: bluff edge determination under the LUE definition, nonconformity effect of the work, extent of demolition, protective-device analysis, prior unpermitted work and prior Commission permit conditions are each shown in the record or named as missing (`references/commission-record.md`) |
 
 ---
 
@@ -267,6 +271,8 @@ Source: the City source document (not included in this plugin) (Sections 13-16; 
 - Do not apply the §25.07.008(A)(1)(c) 10% items outside the first-road/300-ft strip.
 - Do not tell a resident E-93-1 clears an ADU.
 - Do not treat a Zone Clearance stamp as a CDP exemption. Planning records the exemption separately (§25.07.008(B)).
+- Do not accept a bluff edge drawn on a site plan without the geologist's basis under the certified LUE definition. The Commission's geologist has moved Laguna bluff edges by tens of feet on appeal (A-5-LGB-26-0004).
+- Do not cite Ord. 1715's Chapter 25.17 or the Commission's November 2026 suggested modifications as certified LCP text until the City accepts the modifications and the Executive Director reports it.
 
 ---
 
@@ -290,6 +296,7 @@ Load these on demand. Paths are relative to this file.
 - `references/cdp-appeals.md` — CDP Appeals to the Coastal Commission
 - `references/cdp-process.md` — CDP Application and Review Process
 - `references/cdp-when-required.md` — When a CDP Is Required (PRC §30600, §30610)
+- `references/commission-guidance.md` — Coastal Commission guidance documents
 - `references/definitions.md` — Key Definitions
 - `references/lcp-overview.md` — Local Coastal Programs (LCPs)
 - `references/resource-protection-access.md` — Public Access Policies (PRC §30210-30214)
@@ -298,6 +305,10 @@ Load these on demand. Paths are relative to this file.
 - `references/resource-protection-marine.md` — Marine Resources, ESHA, and Wetlands (PRC §30230-30240)
 - `references/resource-protection-recreation.md` — Recreation and Visitor-Serving Policies (PRC §30220-30224)
 - `references/resource-protection-scenic.md` — Scenic and Visual Resource Policies (PRC §30251-30253)
+
+**Laguna Beach rules**
+
+- `references/commission-record.md` — Laguna Beach: the Coastal Commission's record (staff reports, 2017-05 to 2026-12)
 
 ---
 

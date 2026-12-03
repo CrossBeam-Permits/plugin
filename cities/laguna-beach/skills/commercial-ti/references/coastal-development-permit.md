@@ -103,8 +103,8 @@ CDP lapses after **2 years** if work is not commenced. Extension provisions per 
 
 | Step | Detail |
 |------|--------|
-| Application form | Coastal Development Permit Application (doc ID 25230) |
-| Concurrent applications | Typically filed concurrently with Design Review application (doc ID 25175) |
+| Application form | Coastal Development Permit Application (doc ID 26712) |
+| Concurrent applications | Typically filed concurrently with Design Review application (doc ID 26714) |
 | Completeness review | Permit Streamlining Act 30-day window |
 | Fee | Set by City Council resolution; separate from building permit and DR fees |
 | Site posting | Required during notice window per §25.05.065 |

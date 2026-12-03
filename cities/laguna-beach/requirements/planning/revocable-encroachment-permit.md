@@ -19,7 +19,7 @@ Source: City of Laguna Beach Revocable Encroachment Permit Application, "Updated
 
 ## COMPANION APPLICATION
 
-- **Design Review Permit Application** (Conditional) — item 3. The City states: "Design Review Permit Application. Submit concurrent, if required." Do not decide from this file whether Design Review is required.
+- **Design Review Permit Application** (Conditional) — item 3. The City states: "Design Review Permit Application. Submit concurrent, if required."
 
 ## AFFIDAVIT AND EXHIBITS
 
