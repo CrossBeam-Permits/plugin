@@ -73,11 +73,11 @@ Missing or stale (e.g., 2022-cycle) code edition statement → FAIL at intake.
 
 | Application | Doc ID | When required |
 |-------------|--------|---------------|
-| Building Permit Application | 216 | Always |
-| Electrical/Mechanical/Plumbing (EMP) Permit Application | 11955 | Always (separate from building permit) |
-| Planning Application | 23183 | Always |
-| Design Review Application | 25175 | Only when the actual scope matches a current §25.05.040(B)(1) category; exterior work alone is not a residual trigger |
-| Coastal Development Permit Application | 25230 | If in Coastal Zone and not exempt under §§25.07.008 / 25.07.010 |
+| Building Permit Application | 26986 | Always |
+| Electrical/Mechanical/Plumbing (EMP) Permit Application | 26988 | Always (separate from building permit) |
+| Zone Clearance Application | 26718 | When the planning route is Zone Clearance, including a use change or intensification (§25.05.045(B)(2)). Not required on top of Design Review when the route is Design Review alone. The universal Planning Application (doc 23183) was retired 2026-07-22 |
+| Design Review Application | 26714 | Only when the actual scope matches a current §25.05.040(B)(1) category; exterior work alone is not a residual trigger |
+| Coastal Development Permit Application | 26712 | If in Coastal Zone and not exempt under §§25.07.008 / 25.07.010 |
 | Demolition Notification | 10699 | Any demolition scope |
 | Subcontractor List | 5143 | Always |
 | Fire Hydrant Flow Form | 11178 | Any sprinkler scope; flow test must be ≤6 months old |
@@ -188,11 +188,11 @@ For each commercial TI submittal completeness review, output:
 **Cover sheet completeness (code references, building data, sprinkler note):** PASS | FAIL | FLAG
 **Site/plot plan completeness:** PASS | FAIL | FLAG
 **Applications submitted:**
-  - Building Permit (doc 216): YES | NO
-  - EMP Permit (doc 11955): YES | NO
-  - Planning Application (doc 23183): YES | NO
-  - Design Review (doc 25175): YES | NO | N/A
-  - CDP (doc 25230): YES | NO | N/A
+  - Building Permit (doc 26986): YES | NO
+  - EMP Permit (doc 26988): YES | NO
+  - Zone Clearance Application (doc 26718): YES | NO | N/A
+  - Design Review (doc 26714): YES | NO | N/A
+  - CDP (doc 26712): YES | NO | N/A
   - Demolition Notification (doc 10699): YES | NO | N/A
   - Subcontractor List (doc 5143): YES | NO
   - Hydrant Flow Form (doc 11178): YES | NO | N/A

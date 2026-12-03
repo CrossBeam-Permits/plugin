@@ -20,7 +20,7 @@ the mirrored pull is the City source document (not included in this plugin).
 - **Does planning review come first?** Multifamily work that changes the exterior, the unit count, or the site generally needs a planning entitlement first — a separate, earlier filing. The portal offers no triage to tell you whether you need it; confirm with Planning, (949) 497-0713, and see `submit-residential-planning-entitlements.md`. [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/plan/apply/114/0/0, as of 2026-08-10]
 - **Ground-floor commercial in the building?** That makes it mixed use — file **Mixed Use Permit (374)** instead, `submit-mixed-use.md`.
 - **Fire sprinklers are a separate type** — 190 or 191 depending on how the City classes the building; see `submit-fire-residential.md` and `submit-fire-commercial.md`.
-- **Download and sign the Building Permit Application** before you start: http://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf — the City requires it signed before upload.
+- **Download and sign the Building Permit Application** before you start: https://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf — the City requires it signed before upload.
 - **A/C in scope?** The **Mechanical Equipment Guide** is, in the City's capitals, "REQUIRED FOR ALL A/C PERMITS BY PLANNING": https://www.lagunabeachcity.net/home/showpublisheddocument/9959/638586590648770000
 - **A portal account.** See `how-to-submit.md` → "Before any of this".
 
@@ -78,7 +78,7 @@ Two, both PDF, one file each:
 
 | Attachment | The City's description |
 |---|---|
-| Permit Application | Building Application — the signed [Building Permit Application PDF](http://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf) |
+| Permit Application | Building Application — the signed [Building Permit Application PDF](https://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf) |
 | Plans | Project Plans for Reviews |
 
 The City's written instruction, condensed: submit all required documents to
@@ -102,7 +102,7 @@ complete:
 - **Asbestos Report** and **Asbestos Clearance Certification** — on demolition or older-building work.
 - **Roof Material Color Swatch** — the City's own note: "REQUIRED FOR REROOF PERMITS. Please circle or otherwise clearly indicate the exact color you are using." On a reroof, treat it as required.
 - **Health Approval** and **Hydrant Flow Report** — two slots the City added between 2026-10-19 and 2026-10-26. Both are optional, and the portal describes each only by its name. Two City rules use the same names. A project with a fire sprinkler system needs an LBFD Hydrant Flow Report from a water-purveyor flow test no more than 6 months old (LBMC Title 15 §15.01.070, amending NFPA 13 §28.1.3). A project with a food operation or another Environmental Health-regulated use needs Orange County Environmental Health approval (the City's 2026 building issuance-requirements checklist). The portal does not tie either slot to those rules, so ask the Building Division, (949) 497-0715, before telling an applicant a slot is required. [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/322/0/0, attachment setup read through the portal's public API, as of 2026-10-26]
-- **Revision Form** — its description is now a link to the Building Division's Applications & Forms page, https://www.lagunabeachcity.net/government/departments/community-development/building-permits/applications-forms, which is where the portal points you for the form. [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/322/0/0, attachment setup read through the portal's public API, as of 2026-10-26]
+- **Revision Form** — its description now links the City's **Building Plan Revision** form directly, https://www.lagunabeachcity.net/home/showpublisheddocument/23603/639274900407100000 (it pointed to the Applications & Forms page before). [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/322/0/0, attachment setup read through the portal's public API, as of 2026-11-24]
 - **Plan Check Responses** and the per-division response slots (Building, Fire, Planning, Public Works, Water Quality) — where you upload your answers to a correction letter on a resubmittal.
 - **Plans: Reference Only Digitized Paper (NO REVIEW)** — exactly what it says; do not put review plans here.
 
@@ -146,6 +146,6 @@ counter trip to 505 Forest Ave at the end.
 
 > **Next step:** file a Multifamily Permit in the City's permit portal —
 > [Multifamily Permit (type 322)](https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/322/0/0).
-> Have the signed [Building Permit Application](http://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf) and your plans ready as PDFs.
+> Have the signed [Building Permit Application](https://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf) and your plans ready as PDFs.
 > You'll need a portal account first — [registration guide](https://www.lagunabeachcity.net/home/showpublisheddocument/20625/638678768735230000).
 > Questions: Building Division (949) 497-0715.
