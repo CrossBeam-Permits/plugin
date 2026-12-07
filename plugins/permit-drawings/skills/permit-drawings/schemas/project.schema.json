@@ -44,15 +44,48 @@
           "properties": {
             "name": {"$ref": "#/$defs/Text"},
             "role": {"type": "string"},
+            "firm": {"type": "string"},
+            "license": {"type": "string"},
+            "address": {"type": "string"},
+            "phone": {"type": "string"},
+            "email": {"type": "string"},
             "statement": {"$ref": "#/$defs/Text", "description": "Optional preparer statement printed in every title block. It comes from the jurisdiction; the kit never writes one. Leave it out when the jurisdiction needs none, and the title block omits the line."}
           }
         },
         "date": {"$ref": "#/$defs/Text"},
         "status_label": {"$ref": "#/$defs/Text", "description": "Release label in every title block, for example REVIEW - NOT FOR CONSTRUCTION."},
         "contractor": {"type": "string"},
-        "jurisdiction": {"type": "object"},
+        "jurisdiction": {"type": "object", "description": "The city or county. `name` prints on the cover (CITY OF ..., COUNTY OF ... UNINCORPORATED); `permitkit site` writes it from the site file."},
         "permit_no": {"type": "string"},
-        "stamp_label": {"type": "string"}
+        "stamp_label": {"type": "string"},
+        "apn": {"type": "string", "description": "Assessor's parcel number, from the property record or the site file. Prints on the cover."},
+        "description": {"type": "string", "description": "One line under the project title on the cover, such as ACCESSORY DWELLING UNIT - CONVERSION OF AN (E) DETACHED GARAGE."},
+        "scope": {"type": "array", "items": {"$ref": "#/$defs/Text"}, "description": "Scope-of-work lines, printed numbered on the cover (cover.title_sheet). The same scope as logs/scope.md."},
+        "deferred": {"type": "array", "items": {"$ref": "#/$defs/Text"}, "description": "Deferred submittals the city allows, printed under the scope on the cover."},
+        "codes": {"type": "array", "items": {"$ref": "#/$defs/Text"}, "description": "Applicable codes and editions, one line each, as CrossBeam states the code basis (logs/code-decisions.md). Never from memory."},
+        "data": {
+          "type": "array",
+          "description": "Extra PROJECT DATA rows on the cover, in order. text may hold {key:fmt} templates, filled from values; group starts a band (BUILDING, AREAS).",
+          "items": {
+            "type": "object",
+            "required": ["label", "text"],
+            "additionalProperties": false,
+            "properties": {"label": {"$ref": "#/$defs/Text"}, "text": {"$ref": "#/$defs/Text"}, "group": {"type": "string"}}
+          }
+        },
+        "directory": {
+          "type": "array",
+          "description": "PROJECT DIRECTORY on the cover: everyone on the project (owner, designer, engineer, energy consultant, contractor). Without it the cover lists the owner, the preparer and the contractor.",
+          "items": {
+            "type": "object",
+            "required": ["role", "name"],
+            "additionalProperties": false,
+            "properties": {
+              "role": {"$ref": "#/$defs/Text"}, "name": {"$ref": "#/$defs/Text"}, "firm": {"type": "string"},
+              "license": {"type": "string"}, "phone": {"type": "string"}, "email": {"type": "string"}, "address": {"type": "string"}
+            }
+          }
+        }
       }
     },
     "drawing": {
@@ -91,6 +124,69 @@
     "revisions": {"type": "array", "items": {"$ref": "#/$defs/Revision"}},
     "notes": {"type": "object", "description": "Free text blocks keyed by name. Sheet scripts read them."},
     "connections": {"type": "array", "items": {"$ref": "#/$defs/Connection"}, "description": "Connections that carry a load the kit does not size (a newel post that takes the rail load, a ledger, a post base, a hanger): what each joins, its design load, and its basis, the maker's tested detail or an engineer's calculation (references/kit-elevations-sections.md, Connections that carry a load)."},
+    "engineering": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the engineer of record is asked to design and stamp (permitkit engineer; references/engineer-packet.md).",
+      "properties": {
+        "engineer": {"type": "object", "additionalProperties": false, "required": ["name"],
+                     "properties": {"name": {"$ref": "#/$defs/Text"}, "firm": {"type": "string"}, "license": {"type": "string"},
+                                    "phone": {"type": "string"}, "email": {"type": "string"}}},
+        "items": {"type": "array", "items": {"type": "object", "required": ["id", "what", "why"], "additionalProperties": false,
+                  "properties": {
+                    "id": {"$ref": "#/$defs/Ident"},
+                    "what": {"$ref": "#/$defs/Text", "description": "What to design: HEADER AT THE (E) GARAGE DOOR OPENING, FOOTING FOR THE 200 SF ADDITION."},
+                    "why": {"$ref": "#/$defs/Text", "description": "Why an engineer: the stage 2 answer or code decision (with its id), or the table the member is past."},
+                    "cd": {"type": "string"},
+                    "sheets": {"type": "array", "items": {"type": "string"}},
+                    "values": {"type": "array", "items": {"type": "string"}, "description": "Value keys the engineer needs (spans, loads, sizes)."},
+                    "status": {"enum": ["open", "sent", "stamped"]},
+                    "calc_ref": {"type": "string", "description": "The engineer's calculation reference, once stamped."}}}},
+        "loads": {"type": "array", "items": {"type": "object", "required": ["what", "text"], "additionalProperties": false,
+                  "properties": {"what": {"$ref": "#/$defs/Text"}, "text": {"$ref": "#/$defs/Text"}, "cd": {"type": "string"}}},
+                  "description": "Design loads recorded with their code decision, when the structure block does not hold them."},
+        "questions": {"type": "array", "items": {"$ref": "#/$defs/Text"}}
+      }
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Written by `permitkit site` from the feasibility site file (references/site-file.md). The cover prints zoning, overlays and hazards; the engineer packet lists the hazards.",
+      "properties": {
+        "file": {"type": "string"},
+        "parcel_match": {"enum": ["confirmed", "likely", "unsure"]},
+        "zoning": {"type": "string"},
+        "overlays": {"type": "array", "items": {"type": "string"}},
+        "hazards": {"type": "array", "items": {"type": "object", "required": ["name", "value"], "additionalProperties": false,
+                    "properties": {"name": {"$ref": "#/$defs/Text"}, "value": {"$ref": "#/$defs/Text"}, "source": {"type": "string"}}}}
+      }
+    },
+    "options": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "Layout options shown to the owner on one page before the set is drawn (permitkit options; references/layout-options.md). Each option's values and lists apply to that option only until `permitkit options --pick` writes the chosen one into the project.",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "script"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/Ident"},
+          "title": {"$ref": "#/$defs/Text"},
+          "script": {"type": "string", "pattern": "^options/[A-Za-z0-9._-]+\\.py$", "description": "The option's plan script: extents(kit) and draw(kit, v)."},
+          "summary": {"type": "string"},
+          "values": {"type": "object", "description": "Values added or replaced for this option only, each a Value with a status (PROPOSED for a design choice)."},
+          "walls": {"type": "array"}, "openings": {"type": "array"}, "rooms": {"type": "array"},
+          "fixtures": {"type": "array"}, "stairs": {"type": "array"}, "guards": {"type": "array"},
+          "show": {"type": "array", "items": {"type": "object", "required": ["label", "text"], "additionalProperties": false,
+                   "properties": {"label": {"$ref": "#/$defs/Text"}, "text": {"$ref": "#/$defs/Text"}}},
+                   "description": "Facts to compare under the plan, such as areas: text may hold {key:fmt} templates."},
+          "pros": {"type": "array", "items": {"type": "string"}},
+          "cons": {"type": "array", "items": {"type": "string"}},
+          "chosen": {"type": "boolean", "description": "Written by --pick."},
+          "replaced": {"type": "object", "description": "Written by --pick: the project's values and lists before the pick (null where there was none), so a later pick or options page starts from the layout before it."}
+        }
+      }
+    },
     "images": {"type": "array", "items": {"$ref": "#/$defs/Image"}, "description": "Raster images placed on sheets by id: owner photos, concept renderings, aerials, product photos (references/images-and-finishes.md)."},
     "finishes": {"type": "array", "items": {"$ref": "#/$defs/Finish"}, "description": "The finish and color schedule. finishes.schedule() and finishes.board() draw it; finishes.rgb(project, id) gives other modules the color (references/images-and-finishes.md)."},
     "energy": {"$ref": "#/$defs/Energy"},

@@ -2,7 +2,7 @@
 
 Draw your own building-permit plans with CrossBeam: turn sketches, tape measurements and photos into a true-scale permit drawing set, check it against your city's rules until it passes, package it the way the city wants, and answer plan-check corrections. For homeowners, owner-builders and builders.
 
-Version 0.9.10. Generated from the CrossBeam skill; do not edit by hand.
+Version 0.12.0. Generated from the CrossBeam skill; do not edit by hand.
 
 ## Install
 

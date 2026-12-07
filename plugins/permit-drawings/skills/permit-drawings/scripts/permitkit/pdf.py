@@ -18,6 +18,7 @@ import zlib
 
 from . import textmetrics as tm
 from .display import run_start
+from .pdfpage import VectorPage, write_form
 from .units import num
 
 PRODUCER = "permitkit"
@@ -168,7 +169,10 @@ class _Writer:
         return self.add(head + b"\nstream\n" + data + b"\nendstream")
 
     def image(self, r) -> int:
-        """An image XObject, with its soft mask, palette and PNG predictor."""
+        """An image XObject, with its soft mask, palette and PNG predictor. A pdfpage.VectorPage
+        (another PDF's page, placed like an image) becomes a Form XObject in the same unit square."""
+        if isinstance(r, VectorPage):
+            return write_form(self, r)
         smask = self.image(r.smask) if r.smask is not None else None
         space = r.colorspace
         if isinstance(space, tuple):                    # ("Indexed", palette bytes)

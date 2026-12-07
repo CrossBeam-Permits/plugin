@@ -91,4 +91,5 @@ Example: a refute-first pass overturned eight readings, including an invented la
 - The refute-first check ran on every critical reading. The results are in `logs/decisions.md`.
 - Every element in the work area shows (E), (N) or demo on the draft.
 - Values that are still ASSUMED or PLACEHOLDER go on the site-visit list at the start of stage 6 (`06-draw.md` section 0).
+- When the scope leaves the layout open (a conversion, an addition, a new unit), the owner picked one of the layout options before stage 6 (`layout-options.md`).
 - `logs/release.md` has the line `Stage 4 done`.

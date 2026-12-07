@@ -6,7 +6,7 @@ This card is what every project needs. Load a topic card only when its topic com
 
 - `project-geometry.md`: `walls`, `openings` and other geometry items, `action`, names and inline keys, `expr`, `chains`, true north, recording a measurement.
 - `project-rules.md`: `rules` (code limits QA checks) and `code_notes`.
-- `project-blocks.md`: `revisions`, and the optional `energy`, `green`, `structure`, `model3d`, `images` and `finishes` blocks.
+- `project-blocks.md`: `revisions`, and the optional `energy`, `green`, `structure`, `model3d`, `connections`, `engineering`, `site`, `options`, `images` and `finishes` blocks.
 
 The schema is `schemas/project.schema.json`. Check a file with:
 
@@ -157,3 +157,12 @@ When a tape replaces an assumption: `project-geometry.md`, "Recording a measurem
 `project.title`, `address`, `owner`, `preparer.name`, `date` and `status_label` print in every title block. None of them may be empty; `validate` refuses an empty or blank field. `project.owner` is the property owner: the person or entity on the property record. The property owner can differ from the owner who uses this skill (`terms.md`). Take the name from a document (a tax bill, a deed) or from the stage 1 answer (`01-scope.md` section 2). Until it is known, write `OWNER NAME PENDING` and keep the question open in `logs/questions.md`. Replace it before the city submittal (`10-release.md`, PERMIT REVIEW). `preparer.statement` is optional. When it is present it prints in every title block. Leave it out when the jurisdiction needs no statement, or when a professional prepares part of the set and their stamp carries it; the title block then omits that line. The preparer statement and any code list come from the jurisdiction or from CrossBeam. The kit never writes them.
 
 `status_label` is the gate label from `10-release.md`, for example `REVIEW — NOT FOR CONSTRUCTION`.
+
+The title sheet (`kit-sheets.md`, "The title sheet") also reads these optional fields, and leaves out a block whose field is missing:
+
+- `project.apn`, `jurisdiction` (`{name, state}`, with `name` as it prints, such as CITY OF ANYTOWN) and `description` (one line under the title).
+- `project.scope` (lines of the scope of work, as settled in stage 1) and `deferred` (deferred submittals).
+- `project.codes`: the code basis lines, each taken from the basis CrossBeam states (stage 0) or a code decision. The kit never writes a code list.
+- `project.data`: extra PROJECT DATA rows, `{label, text, group}`. `text` is a note template, so `{floor_area:sf}` prints from a Value.
+- `project.directory`: `{role, name, firm, license, phone, email, address}` rows (`role` and `name` required). Without it, the directory lists the owner, the preparer and any contractor.
+- `preparer.firm`, `license`, `address`, `phone` and `email`.

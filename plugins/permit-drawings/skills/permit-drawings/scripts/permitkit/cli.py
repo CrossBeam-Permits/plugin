@@ -11,6 +11,10 @@
   python3 -m permitkit energy project.json [--write-rules]   Title 24 checks from the energy block
   python3 -m permitkit green project.json         CALGreen measure decisions from the green block
   python3 -m permitkit struct project.json [--calc-md FILE]   structural checks and preliminary calcs
+  python3 -m permitkit options project.json [--pick ID]   the layout-options page; write the chosen option
+  python3 -m permitkit site site/site.json project.json [--apply]   import the feasibility site file
+  python3 -m permitkit engineer project.json [--out DIR]   the engineer packet
+  python3 -m permitkit revise revise.json [--out DIR]   fixes drawn over a sheet the kit did not draw
   python3 -m permitkit api [module ...]       every drawing call, with its signature
   python3 -m permitkit modules                which optional modules are installed (optional.py)
 
@@ -183,6 +187,69 @@ def cmd_struct(a) -> int:
     return 0 if rep["ok"] and not p.errors else 1
 
 
+# ---- options (options.py), site (sitefile.py), engineer (engineer.py)
+def cmd_options(a) -> int:
+    """The layout-options page, or --pick to write the owner's choice into project.json."""
+    from .display import LayoutError
+    from .model import PrintRefused, ProjectError
+    from .options import OptionError, build_options, pick
+    try:
+        out = pick(a.project, a.pick) if a.pick else build_options(a.project, a.out)
+    except ProjectError as exc:
+        print(json.dumps({"ok": False, "errors": exc.errors}, indent=1))
+        return 1
+    except (OptionError, LayoutError, PrintRefused, KeyError) as exc:
+        return _fail(f"{type(exc).__name__}: {exc}")
+    print(json.dumps(dict({"ok": True}, **out), indent=1, ensure_ascii=False))
+    return 0
+
+
+def cmd_site(a) -> int:
+    """Import a feasibility site file: a dry run unless --apply."""
+    from . import sitefile
+    try:
+        if a.apply:
+            rep = sitefile.apply(a.project, a.site)
+        else:
+            rep = sitefile.plan(a.project, a.site)[1]
+            rep.update(ok=not rep["errors"], applied=False)
+    except (OSError, ValueError) as exc:  # SiteFileError is a ValueError
+        return _fail(str(exc))
+    print(json.dumps(rep, indent=1, ensure_ascii=False))
+    return 0 if rep["ok"] else 1
+
+
+def cmd_engineer(a) -> int:
+    """The engineer packet: print it, or --out to write it with the built sheet PDFs."""
+    from . import engineer
+    from .model import Project, ProjectError, inside_dir
+    try:
+        p = Project.load(a.project)
+    except ProjectError as exc:
+        print(json.dumps({"ok": False, "errors": exc.errors}, indent=1))
+        return 1
+    build = a.build or os.path.join(p.dir, "build")
+    if not a.out:
+        print(engineer.packet(p, build))
+        return 0
+    if not inside_dir(a.out, p.dir):
+        return _fail(f"--out {a.out} is outside the project folder")
+    print(json.dumps(dict({"ok": True, "out": a.out}, **engineer.write(p, a.out, build)), indent=1))
+    return 0
+
+
+def cmd_revise(a) -> int:
+    """Fixes drawn over the original page images of a set the kit did not draw (revise.py)."""
+    from . import revise
+    from .model import PrintRefused
+    try:
+        rep = revise.revise(a.spec, a.out)
+    except (revise.ReviseError, PrintRefused, OSError) as exc:
+        return _fail(str(exc))
+    print(json.dumps(dict({"ok": True}, **rep), indent=1))
+    return 0
+
+
 def _fail(msg: str) -> int:
     print(json.dumps({"ok": False, "msg": msg}))
     return 1
@@ -195,6 +262,45 @@ def _missing(name: str) -> int:
 def cmd_modules(a) -> int:
     """Which optional modules (energy, structural, 3D) this install has, and how to fetch the rest."""
     print(json.dumps(optional.report(), indent=1))
+    return 0
+
+
+def cmd_present(a) -> int:
+    """The presentation model: presentation.html (and stills) from model3d plus presentation.json."""
+    if not optional.installed("3d"):
+        return _missing("3d")
+    from . import presentation as pres
+    from .model import Project, ProjectError, inside_dir
+    try:
+        p = Project.load(a.project)
+    except ProjectError as exc:
+        print(json.dumps({"ok": False, "errors": exc.errors}, indent=1))
+        return 1
+    out = os.path.abspath(a.out or os.path.join(p.dir, "build", "presentation"))
+    if not inside_dir(out, p.dir):
+        return _fail(f"--out {a.out} is outside the project folder")
+    try:
+        rep = pres.write(p, out)
+    except pres.PresentationError as exc:
+        return _fail(str(exc))
+    html = rep["html"]
+    rep = {"ok": True, **rep, "html": os.path.relpath(html, p.dir)}
+    if a.still:
+        try:
+            w, h = (int(n) for n in a.size.lower().split("x"))
+        except ValueError:
+            return _fail("--size must look like 1920x1080")
+    stills = []
+    for cam in a.still or []:
+        name = f"still-{cam}-{a.time or 'day'}{'-clay' if a.clay else ''}.png"
+        try:
+            stills.append(os.path.relpath(pres.still(html, os.path.join(out, name),
+                                                     cam if cam != "orbit" else None, a.time, (w, h), a.clay), p.dir))
+        except (pres.PresentationError, OSError, subprocess.SubprocessError) as exc:
+            return _fail(f"still {cam}: {exc}")
+    if stills:
+        rep["stills"] = stills
+    print(json.dumps(rep, indent=1))
     return 0
 
 
@@ -339,6 +445,7 @@ API_SECTIONS = (
     ("section: elevations and sections", "section", None),
     ("layout: pick scales and cells for several views", "layout", None),
     ("tables: zoning table and rule limits", "tables", None),
+    ("cover: the title sheet from project.json", "cover", None),
     ("pens: named line weights and text sizes", "pens", None),
 )
 
@@ -510,9 +617,38 @@ def main(argv=None) -> int:
     g = sub.add_parser("green", help="CALGreen measure decisions from the green block")
     g.add_argument("project")
     g.set_defaults(fn=cmd_green)
+    op = sub.add_parser("options", help="draw the layout options on one page for the owner; --pick writes the choice")
+    op.add_argument("project")
+    op.add_argument("--out", help="folder for options.pdf (default build/options beside project.json)")
+    op.add_argument("--pick", help="write this option's values and lists into project.json")
+    op.set_defaults(fn=cmd_options)
+    si = sub.add_parser("site", help="import a feasibility site file into project.json (dry run unless --apply)")
+    si.add_argument("site")
+    si.add_argument("project")
+    si.add_argument("--apply", action="store_true", help="write project.json and the logs")
+    si.set_defaults(fn=cmd_site)
+    en = sub.add_parser("engineer", help="the engineer packet: what to design and stamp, with what it needs")
+    en.add_argument("project")
+    en.add_argument("--out", help="write packet.md and copy the built sheet PDFs into this folder")
+    en.add_argument("--build", help="build folder with the sheet PDFs (default ./build beside project.json)")
+    en.set_defaults(fn=cmd_engineer)
+    rv = sub.add_parser("revise", help="draw fixes over the original sheet images of a set the kit did not draw")
+    rv.add_argument("spec", help="revise.json (references/revise-sheets.md)")
+    rv.add_argument("--out", help="output folder inside the revise.json folder (default revised/)")
+    rv.set_defaults(fn=cmd_revise)
     api = sub.add_parser("api", help="print every drawing call with its signature, from the code")
     api.add_argument("module", nargs="*", help="limit to these modules, e.g. fixtures site section")
     api.set_defaults(fn=cmd_api)
+    pr = sub.add_parser("present", help="presentation model: a textured, furnished 3D page from model3d "
+                                        "(references/presentation.md)")
+    pr.add_argument("project")
+    pr.add_argument("--out", help="folder inside the project folder (default build/presentation)")
+    pr.add_argument("--still", action="append", help="also save a PNG from this camera id ('orbit' for the "
+                                                     "default view); repeat for more")
+    pr.add_argument("--time", choices=["day", "golden", "dusk", "night"])
+    pr.add_argument("--size", default="1920x1080", help="still size in pixels, WxH")
+    pr.add_argument("--clay", action="store_true", help="stills in plain white clay (massing)")
+    pr.set_defaults(fn=cmd_present)
     mo = sub.add_parser("modules", help="which optional modules are installed, and how to fetch the rest")
     mo.set_defaults(fn=cmd_modules)
     a = ap.parse_args(argv)

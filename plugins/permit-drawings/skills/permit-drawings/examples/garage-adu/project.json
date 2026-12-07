@@ -11,12 +11,57 @@
   "title": "DETACHED GARAGE TO ADU CONVERSION",
   "address": "1234 EXAMPLE AVE, ANYTOWN, CA 90000",
   "owner": "A. OWNER",
+  "apn": "000-000-00",
+  "description": "ACCESSORY DWELLING UNIT - CONVERSION OF AN (E) DETACHED GARAGE",
+  "jurisdiction": {
+   "name": "CITY OF ANYTOWN",
+   "state": "CA"
+  },
   "preparer": {
    "name": "A. OWNER",
    "role": "OWNER-BUILDER"
   },
   "date": "2026-10-09",
-  "status_label": "DRAFT - NOT FOR PERMIT OR CONSTRUCTION"
+  "status_label": "DRAFT - NOT FOR PERMIT OR CONSTRUCTION",
+  "scope": [
+   "REMOVE (E) GARAGE DOOR AND TRACK. INFILL THE OPENING WITH A NEW 2x4 WALL, ENTRY DOOR D-1 AND WINDOW W-1.",
+   "NEW BATH, KITCHENETTE, BEDROOM AND CLOSET PARTITIONS.",
+   "NEW ELECTRICAL SUBPANEL."
+  ],
+  "data": [
+   {
+    "label": "OCCUPANCY",
+    "text": "R-3 (ACCESSORY DWELLING UNIT)",
+    "group": "BUILDING"
+   },
+   {
+    "label": "STORIES",
+    "text": "1"
+   },
+   {
+    "label": "ADU FLOOR AREA",
+    "text": "{floor_area:sf}",
+    "group": "AREAS"
+   }
+  ],
+  "codes": [
+   "2025 CALIFORNIA RESIDENTIAL CODE (EXAMPLE: TAKE EACH LINE FROM THE CODE BASIS CROSSBEAM STATES)",
+   "2025 CALIFORNIA ELECTRICAL CODE",
+   "2025 CALIFORNIA ENERGY CODE",
+   "2025 CALIFORNIA GREEN BUILDING STANDARDS CODE"
+  ],
+  "directory": [
+   {
+    "role": "OWNER",
+    "name": "A. OWNER",
+    "phone": "(000) 000-0000"
+   },
+   {
+    "role": "PREPARER",
+    "name": "A. OWNER",
+    "firm": "OWNER-BUILDER"
+   }
+  ]
  },
  "drawing": {
   "sheet_size": "ARCH_D",
@@ -577,5 +622,58 @@
    "script": "sheets/a5_section.py"
   }
  ],
- "revisions": []
+ "revisions": [],
+ "options": [
+  {
+   "id": "A1",
+   "title": "ONE BEDROOM",
+   "script": "options/a1.py",
+   "summary": "Bedroom and bath across the back; living room and kitchenette at the front.",
+   "show": [
+    {
+     "label": "BEDROOM",
+     "text": "{bed_area:sf}"
+    },
+    {
+     "label": "LIVING / KITCHEN",
+     "text": "{liv_area:sf}"
+    }
+   ],
+   "pros": [
+    "A separate bedroom with its own egress window",
+    "Bath between the bedroom and the living room"
+   ],
+   "cons": [
+    "Smaller living room"
+   ],
+   "chosen": true
+  },
+  {
+   "id": "A2",
+   "title": "OPEN STUDIO",
+   "script": "options/a2.py",
+   "summary": "Bath in the back corner; one open room for living, sleeping and the kitchenette.",
+   "values": {
+    "studio_area": {
+     "expr": "(int_w * int_d - (bath_w + t_int) * (int_d - bed_s)) / 144",
+     "status": "DERIVED",
+     "unit": "sf"
+    }
+   },
+   "show": [
+    {
+     "label": "STUDIO",
+     "text": "{studio_area:sf}"
+    }
+   ],
+   "pros": [
+    "One large room",
+    "Fewer new walls and doors"
+   ],
+   "cons": [
+    "No separate bedroom"
+   ],
+   "chosen": false
+  }
+ ]
 }

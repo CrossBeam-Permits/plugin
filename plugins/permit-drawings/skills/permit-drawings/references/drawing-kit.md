@@ -26,6 +26,10 @@ python3 -m permitkit qa build --out build/qa.json   # the QA gate: prints the re
 python3 -m permitkit rules project.json             # only the code-rules check, no build
 python3 -m permitkit measure project.json --out questions/measure-list.md   # what to tape before filing
 python3 -m permitkit preview build --dpi 50         # PNG previews to look at once
+python3 -m permitkit site site/site.json project.json --apply   # import a feasibility site file (site-file.md)
+python3 -m permitkit options project.json [--pick A1]           # layout options page for the owner (layout-options.md)
+python3 -m permitkit engineer project.json --out build/engineer # the engineer packet (engineer-packet.md)
+python3 -m permitkit revise revise.json             # fixes over a set the kit did not draw (revise-sheets.md)
 python3 -m permitkit api [module ...]               # every drawing call with its signature
 python3 -m permitkit modules                        # which optional modules are installed
 ```
