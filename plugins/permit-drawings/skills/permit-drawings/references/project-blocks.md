@@ -26,6 +26,18 @@ The optional `model3d` block holds the elements (walls, slabs, roofs, cabinets a
 
 `connections` lists the connections that carry a load the kit does not size: `{id, what, load, cd, basis, evidence}`. `basis` is `open`, `manufacturer` (the maker's tested detail, with its evaluation report and rated load) or `engineer` (an engineer's calculation); a settled basis needs `evidence`, and a `load` needs the `cd` it comes from. `sh.connection(id, cell)` prints the entry on a sheet. `kit-elevations-sections.md`, "Connections that carry a load", gives the steps.
 
+## Engineering
+
+`engineering` records what a licensed engineer designs and stamps: `engineer` `{name, firm, license}`, `items` (`{id, what, why, sheets, values, status, calc_ref}`, with `status` `open`, `sent` or `stamped`), `loads` (`{what, text, cd}`, each with its code decision) and `questions`. `permitkit engineer` builds the request packet from it. `engineer-packet.md` gives the steps.
+
+## Site
+
+`site` is written by `permitkit site` from a feasibility site file: `file`, `parcel_match`, `zoning`, `overlays` and `hazards`. The title sheet and the engineer packet print it. Do not edit it by hand; change the site file and import again. `site-file.md` gives the import.
+
+## Options
+
+`options` lists the layout options the owner chose from: `{id, title, script, summary, values, show, pros, cons, chosen}`, and an option may replace `walls`, `openings`, `rooms`, `fixtures`, `stairs` or `guards`. `permitkit options` builds the comparison page and `--pick` writes the chosen option into the project. `layout-options.md` gives the steps.
+
 ## Images and finishes
 
 - `images` lists the raster images that sheets place by id: `{id, path, kind, source, date}`, with `kind` one of `photo`, `concept`, `aerial`, `product`. `source` prints under every image. An aerial also takes `north_deg` and `site_px`.

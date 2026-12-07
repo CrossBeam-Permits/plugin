@@ -108,13 +108,14 @@ def _sheet_imports(folder: str):
         sys.modules.update(saved)
 
 
-def _load_script(path: str):
+def _load_script(path: str, required=("build",)):
     name = "permitkit_sheet_" + hashlib.sha1(path.encode()).hexdigest()[:10]
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    if not hasattr(mod, "build"):
-        raise AttributeError(f"{path} has no build(kit) function")
+    for fn in required:
+        if not hasattr(mod, fn):
+            raise AttributeError(f"{path} has no {fn}(kit...) function")
     return mod
 
 

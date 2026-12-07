@@ -27,12 +27,14 @@
       ]
     },
     "3d": {
-      "title": "3D views",
-      "when": "the owner's choice: offer it at the start of the set (references/02-path.md section 7). Also the model3d block in project.json, a 3D view on a sheet",
+      "title": "3D views and presentation renders",
+      "when": "the owner's choice: offer it at the start of the set (references/02-path.md section 7). Also the model3d block in project.json, a 3D view on a sheet, a textured walkthrough or presentation image for a homeowner (references/presentation.md)",
       "reference": "references/3d-views.md",
       "blocks": ["model3d"],
       "files": [
-        "scripts/permitkit/render3d.py"
+        "scripts/permitkit/render3d.py",
+        "scripts/permitkit/presentation.py",
+        "scripts/permitkit/data/presentation.html"
       ]
     }
   }

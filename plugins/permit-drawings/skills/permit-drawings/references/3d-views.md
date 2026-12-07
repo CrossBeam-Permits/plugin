@@ -112,6 +112,6 @@ Camera tips:
 
 - Faces are flat and convex; curved parts are approximated by the elements you give.
 - Cabinet doors, handles, appliance fronts and window frames are schematic.
-- No textures, cast shadows or reflections. Colors show the intended finishes; samples come from the owner.
+- No textures, cast shadows or reflections. Colors show the intended finishes; samples come from the owner. For a textured, lit model and finished images to show a buyer, see `presentation.md`.
 - A section cap is drawn only for walls, boxes and slabs (solid prisms).
 - Existing parts nobody surveyed are not shown, or are shown with an FV tag. Say which in the view notes.

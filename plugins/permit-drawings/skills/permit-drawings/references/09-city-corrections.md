@@ -28,6 +28,8 @@ Example: during a city round, an agent started to change numbers the city had no
 
 This is the first stage that uses revision clouds. The city reviewed a set and now checks what changed, so every change it sees must be clouded and tagged. Earlier rounds, CrossBeam rounds included, were rebuilt clean (`07-crossbeam-check.md` section 7).
 
+The steps below are for a set drawn with the kit. For a set the kit did not draw (a designer's PDF), draw each change over the original page with `permitkit revise` in `resubmittal` mode instead: `revise-sheets.md`. It clouds and tags every change, prints the revision entry, and writes the list for the response sheet.
+
 
 1. Add a revision entry to `revisions` in `project.json`: delta number, date, description, and the changed sheets.
 2. In the script of each changed sheet, put `annot.revision_cloud` around each change. The kit draws the cloud and a delta tag with the revision number. Cloud administrative text changes too.

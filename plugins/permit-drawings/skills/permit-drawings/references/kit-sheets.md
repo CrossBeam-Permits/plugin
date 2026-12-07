@@ -20,7 +20,7 @@ Sheet composition, the cover sheet, notes, schedules, tables and the title block
 6. Every cut material is hatched, and the sheet carries a legend. QA fails cut lines with no material and warns on a hatched material in no legend (`hatching`).
 7. Black and white. Fill areas with greys or hatches, never colours: cities print and scan in black and white (`grayscale`). Colour belongs only in a photo, a 3D view or a finish schedule.
 8. Every opening has a tag and a schedule row; every room a room tag; every section and elevation a marker.
-9. The cover carries ruled project-data and zoning tables, the sheet index as a table, and slots for a 3D view and a vicinity map.
+9. The cover carries ruled project-data and zoning tables, the sheet index as a table, and slots for a 3D view and a vicinity map. `cover.title_sheet` draws all of it from `project.json` ("The title sheet" below).
 
 ## Paper and layout
 
@@ -39,6 +39,17 @@ Sheet composition, the cover sheet, notes, schedules, tables and the title block
 - Legend kinds: `poche_e`, `poche_n`, `demo`, `measured`, `assumed`, `light`, `recept`, `switch`, `smoke`, `smoke_co`, `fv`, `cloud`, `property_line`, `setback`, plus `"hatch:<material>"`, `"pen:<name>"`, `"tag:<shape>:<mark>"`.
 - `sh.notes([...])` fills the notes column and numbers the notes 1, 2, 3 in order. A blank item (`""` or `None`) adds space and takes no number. Never type the number into a note (it would print `1. 1.`); to renumber, reorder the list. `Panel.numbered(items, start=1)` does the same in a panel; pass `start` to carry one list across two panels. `sh.sheet_index(panel, grid=True)` prints the sheet list from `project.json`; never type a sheet list (QA fails it).
 - `tables.zoning_table` is on the site card (`kit-site.md`).
+
+## The title sheet
+
+One call composes the cover: `cover.title_sheet(kit, sh, rendering=None, vicinity=None, zoning=None)`. Pattern: `examples/garage-adu/sheets/a0_cover.py`.
+
+- A title band (project title, `project.description`, address, `project.jurisdiction.name`), PROJECT DATA on the left (owner, address, `project.apn`, jurisdiction, the `site` zoning, overlays and hazards, then each `project.data` row), the rendering over the vicinity map in the middle, SHEET INDEX and SCOPE OF WORK (`project.scope`, then `project.deferred` under DEFERRED SUBMITTALS) on the right, and APPLICABLE CODES (`project.codes`) and PROJECT DIRECTORY (`project.directory`) in the column above the title block.
+- `project.data` rows are `{"label", "text", "group"}`; a `text` with `{key:fmt}` prints from a Value with its FV tags. `group` starts a band (BUILDING, AREAS).
+- `zoning` takes `tables.zoning_table` rows and prints a ZONING SUMMARY under the project data (`kit-site.md`).
+- `rendering` is an image id (a 3D view export, a photo, or a labeled concept rendering: `images-and-finishes.md`); `vicinity` an aerial image id (`permitkit site` adds the feasibility aerial as `AER-SF`). Without one, its framed slot prints TO BE PLACED.
+- It returns `missing`: the cover data the project does not have yet (apn, jurisdiction, zoning, codes, scope, rendering, vicinity). Settle each one, or record why the city does not need it, before the PERMIT REVIEW gate. Every code line comes from the code basis CrossBeam states; never type an edition from memory.
+- `cells` gives each block's cell, with `data_rest` and `right_rest` the space left under the stacked panels, for anything the city's cover list adds.
 
 ## Title block
 

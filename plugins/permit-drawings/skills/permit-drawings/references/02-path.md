@@ -18,7 +18,7 @@ Each state sets who may prepare permit drawings and calculations, and who must s
 2. Ask a second question if a structural item is in scope: "Is there a prescriptive path that lets <who> show this item without engineered calculations? Cite it." For a change to an existing wall, also ask: "Is there a prescriptive path that lets the existing wall stay as it is? Cite it." Ask before you draw new bracing.
 3. Record each answer in `logs/code-decisions.md` with the citation.
 4. If the law requires a licensed professional for a part, first check `logs/decisions.md`. If it records that you already told the owner about that part, do not say it again. Otherwise tell the owner once. Use one or two sentences and the citation. Record that you said it in `logs/decisions.md`. Do not repeat it in later stages.
-5. Keep helping. Draw everything else. If the owner wants a draft of that part for the professional, help with it, and label it as prepared for the professional's review.
+5. Keep helping. Draw everything else. If the owner wants a draft of that part for the professional, help with it, and label it as prepared for the professional's review. For an engineer, record each part in `engineering.items` as it comes up; `engineer-packet.md` turns them into the request the owner sends.
 6. Decide the preparer statement in `project.preparer.statement` in `project.json`. When the field is present, the kit prints it in every title block. The kit never writes it for you. The statement is optional:
    - Two sources can settle the statement: a `quoted` CrossBeam citation (`05-code-questions.md` section 3), or the city's written instruction (an email, a checklist or a counter note), cited by its source and date. Record the source in `logs/code-decisions.md` or `logs/city.md`.
    - When the law lets the person prepare the work, write a statement that cites that law. Use the `quoted` citation, or the wording of the city's written instruction.
@@ -82,6 +82,8 @@ Example: an agent made no energy compliance form until a CrossBeam check reporte
 Example: an owner asked, "Can't you do this for me? You have all the info you need. I understand it won't be signed." The agent prepared the energy form. The owner signed it.
 
 ## 5. Collect site facts
+
+When the project folder has a feasibility site file (`site/site.json`), import it first (`site-file.md`) and skip each step below that it already answered.
 
 1. Ask CrossBeam for the parcel's site facts: parcel number, zoning, overlays, setbacks if relevant. Call `crossbeam_get_site_facts` with the full address. If it does not exist, ask `crossbeam_ask`.
 2. Confirm the parcel number against the county assessor. Record the source.

@@ -2,6 +2,8 @@
 
 Read this before you change the gate label on the sheets, and when the owner asks "Is this ready?"
 
+After each gate change, offer the opt-in run report once (`run-report.md`).
+
 ## The gates
 
 The set moves through five gates in order. Each gate needs its own evidence. A later gate never skips an earlier one.

@@ -4,7 +4,7 @@ Read this when the owner wants a 3D model, or when a design question depends on 
 
 The 3D model is a review aid. It is not a gate and not a source. CrossBeam does not supply a 3D engine for an on-screen model. You build that model yourself in the owner's session.
 
-For 3D views printed on the sheets (an exterior view, an interior perspective with code callouts), use the kit's `render3d` views and the `model3d` block instead; see `3d-views.md`. They follow the same rules as this page: built from `project.json`, labels computed from values, unverified parts drawn in a distinct style with their FV tags. A screenshot of a kit view is also a good thing to show the owner in the review loop below (section 5).
+For 3D views printed on the sheets (an exterior view, an interior perspective with code callouts), use the kit's `render3d` views and the `model3d` block instead; see `3d-views.md`. They follow the same rules as this page: built from `project.json`, labels computed from values, unverified parts drawn in a distinct style with their FV tags. A screenshot of a kit view is also a good thing to show the owner in the review loop below (section 5). For a textured, furnished model the owner can walk through, and finished images to sell the design, use `presentation.md`: it is built from the same `model3d`.
 
 ## 1. Why build one
 
