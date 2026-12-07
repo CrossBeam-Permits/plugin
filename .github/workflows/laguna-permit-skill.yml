@@ -19,7 +19,9 @@ on:
       - "demos/laguna-pool/**"
       - ".github/workflows/laguna-permit-skill.yml"
   push:
-    branches: [main]
+    # auto/**: the regeneration branch, whose PR is opened by this repo's token and so
+    # starts no pull_request run (auto-pr.yml).
+    branches: [main, "auto/**"]
     paths:
       - ".claude-plugin/marketplace.json"
       - ".cursor-plugin/**"
