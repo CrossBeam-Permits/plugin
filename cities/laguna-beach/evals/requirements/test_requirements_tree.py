@@ -17,6 +17,23 @@ def load(rel: str):
     return json.loads((REQ / rel).read_text(encoding="utf-8"))
 
 
+def building_checklists():
+    """Every Building checklist with its items. building/checklists.json is an
+    index whose entries name one data file per checklist (`file`, a path under
+    requirements/). Older generator output kept the items inline in the index;
+    that shape is still read until the regenerated tree lands."""
+    checklists = []
+    for entry in load("building/checklists.json")["checklists"]:
+        if "file" not in entry:
+            checklists.append(entry)
+            continue
+        checklist = load(entry["file"])["checklist"]
+        assert checklist["id"] == entry["id"], entry["file"]
+        assert len(checklist["items"]) == entry["item_count"], entry["file"]
+        checklists.append(checklist)
+    return checklists
+
+
 class GeneratedTree(unittest.TestCase):
     def test_index_and_core_files_exist(self):
         for rel in [
@@ -40,7 +57,7 @@ class GeneratedTree(unittest.TestCase):
             self.assertTrue((REQ / rel).is_file(), rel)
 
     def test_brief_checklists_are_present(self):
-        building = {item["id"] for item in load("building/checklists.json")["checklists"]}
+        building = {item["id"] for item in building_checklists()}
         for checklist in ["residential", "interior-alterations", "grading", "demolition", "pool-spa", "wui-amendments", "otc", "express-permits"]:
             self.assertIn(checklist, building)
             self.assertTrue((REQ / "building" / f"{checklist}.md").is_file())
@@ -50,13 +67,19 @@ class GeneratedTree(unittest.TestCase):
         self.assertTrue((REQ / "planning/filing-context.md").is_file())
 
     def test_every_building_item_is_sourced_and_scoped(self):
-        for checklist in load("building/checklists.json")["checklists"]:
+        for checklist in building_checklists():
             for item in checklist["items"]:
                 self.assertTrue(item["source"].get("citation"), item["id"])
                 self.assertTrue(item["scopes"], item["id"])
                 self.assertIn(item["stage"], {"intake", "plan_check", "issuance"}, item["id"])
                 if not item["source"].get("published", True):
                     self.assertIn("Confirm", item["source"]["note"])
+
+    def test_no_requirements_file_passes_the_host_limit(self):
+        # Plugin hosts load a skill file whole; the generator refuses a file over 256 KB.
+        for path in REQ.rglob("*"):
+            if path.is_file():
+                self.assertLessEqual(path.stat().st_size, 256 * 1024, str(path.relative_to(ROOT)))
 
     def test_plan_sheet_matrix_shape(self):
         matrix = load("plan-sheets/plan-sheet-matrix.json")

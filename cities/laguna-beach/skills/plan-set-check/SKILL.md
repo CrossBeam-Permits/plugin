@@ -44,7 +44,7 @@ below is relative to the plugin root. Keep all work in the user's task directory
 | Which sheets each project type needs; what each sheet must show | `requirements/plan-sheets/plan-sheet-matrix.json` (readable copy: `.md`), `requirements/plan-sheets/plan-set-standards.md` |
 | Planning: sheet lists with the City's per-sheet bullets | `requirements/planning/residential-plan-sheets.md` or `commercial-plan-sheets.md` (data: `plan-sheet-lists.json`) |
 | Planning: what each application must include | `requirements/planning/<application>.md`; which one: `requirements/planning/application-index.md` |
-| Building submittal checklists | `requirements/building/<checklist>.md`; data: `requirements/building/checklists.json` |
+| Building submittal checklists | `requirements/building/<checklist>.md`; data: `requirements/building/checklists/<checklist>.json`, listed in `requirements/building/checklists.json` |
 | When the counter wants an item, and when a sheet is complete enough | `requirements/planning/counter-practice.md`, `requirements/building/counter-practice.md` |
 | Outside reviews (grading, fire, geotechnical, water quality, public works) | `requirements/building/review-triggers.md` |
 | After approval, before the permit issues | `requirements/issuance/issuance-checklist.md` |
