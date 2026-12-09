@@ -20,5 +20,6 @@
   ],
   "homepage": "https://github.com/CrossBeam-Permits/plugin/tree/main/plugins/permit-drawings",
   "repository": "https://github.com/CrossBeam-Permits/plugin",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "icon": "./.claude-plugin/icon.png"
 }

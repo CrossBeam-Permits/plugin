@@ -2,10 +2,10 @@
   "generator": "feasibility-report",
   "generator_version": "1.0.0",
   "skill_version": "0.6.0",
-  "private_commit": "c6cf6efaa7cd47f0ccf49d4f83ee3441fc0d6ac8",
+  "private_commit": "f39358a57278b3e832528790581b6e42a75a8bc5",
   "files": {
     ".claude-plugin/icon.png": "138b0c476785094b717dab2b07a3b60d3f2d87d4c0a2ce68bceb95fa88327787",
-    ".claude-plugin/plugin.json": "378eddd40ec5c7da73d2de7fc781b8bebda03418c75e41bd97a80d932244e1ee",
+    ".claude-plugin/plugin.json": "2d21a701335215905fd5e0a5bd823de51ea5eba87175d5978120266efa334989",
     ".mcp.json": "1430c66463d9a2fe033ad295b38444fcd9ff58ad82d349e69f840732bc1af787",
     "README.md": "b97040b3274feb4971770fca6a11473e221e38a6cf88ff8140ac52361f5adbd8",
     "commands/report.md": "b50213b334f8862ae560c4322c48df84bd9676b86cfb884b97c148483d9e7e65",

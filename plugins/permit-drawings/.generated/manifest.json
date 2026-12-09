@@ -2,10 +2,10 @@
   "generator": "permit-drawings",
   "generator_version": "1.0.0",
   "skill_version": "0.13.0",
-  "private_commit": "c6cf6efaa7cd47f0ccf49d4f83ee3441fc0d6ac8",
+  "private_commit": "f39358a57278b3e832528790581b6e42a75a8bc5",
   "files": {
     ".claude-plugin/icon.png": "138b0c476785094b717dab2b07a3b60d3f2d87d4c0a2ce68bceb95fa88327787",
-    ".claude-plugin/plugin.json": "4dc948847dc892869761d359a61d319d4d23cb78b6859ba444e68b76da40a848",
+    ".claude-plugin/plugin.json": "2a6a04149b792a38e39efdeee40a07c5da1f976f7cab4a51a30bc21d4565dffd",
     ".mcp.json": "1430c66463d9a2fe033ad295b38444fcd9ff58ad82d349e69f840732bc1af787",
     "README.md": "7c8d36e7f1c1b66094a9eb3c89b6d633ed929d8c305c807cf17c34e1aeae1083",
     "commands/check.md": "ddffa41b6d2f20f9bd354af568407b745b20a5659cdc72b1043a9ae393ceeebd",
