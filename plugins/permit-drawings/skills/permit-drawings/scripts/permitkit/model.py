@@ -532,7 +532,7 @@ class Project:
         self._inline: dict[str, dict] = {}
         self.struct = None
         # A block that needs an optional module (energy, structural, 3D) that this
-        # install left out fails here, naming the call that fetches it (optional.py).
+        # copy lacks fails here, naming the copies that include it (optional.py).
         from . import optional
         try:
             optional.for_blocks(data)

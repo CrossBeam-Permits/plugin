@@ -36,7 +36,7 @@ REQUIRED = [
 
 PLUGIN_NAME = "laguna-beach"
 WRAPPER_NAME = "laguna-permit-preparer"
-CROSSBEAM_MCP_URL = "https://crossbeam-mcp.old-cherry-b095.workers.dev/mcp"
+CROSSBEAM_MCP_URL = "https://mcp.crossbeam-permits.com/mcp"
 MARKETPLACE_SOURCE = {
     "source": "git-subdir",
     "url": "https://github.com/CrossBeam-Permits/plugin.git",

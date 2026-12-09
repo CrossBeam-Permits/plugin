@@ -4,7 +4,7 @@ Write in the order of `templates/report.md`. The sections are the same for every
 
 ## 1. Header and title
 
-- Left: the builder's name, license line and website as they gave them (`00-connect.md` section 4).
+- Left: the builder's name, license line and website as they gave them (`00-connect.md` section 3).
 - Right: "Prepared <date> · Site visit <date> (<who>)" and "Research: CrossBeam + <other sources> · City not yet consulted" (or "City consulted <date>" when it was).
 - Kicker: "<CITY> · <PROJECT TYPE> FEASIBILITY".
 - Title: the street address.
@@ -29,6 +29,7 @@ Right after the key-number tiles, the fit table from `06-synthesize.md` section 
 ## 4. Site facts and risks
 
 - The site-facts table (`02-site.md`), with the aerial image beside it when site facts returned one, and a "Permit history" row: earlier permits, open permits or cases, or "CrossBeam has no permit records for <city>".
+- The **plot map** under the site facts when `crossbeam_plot_map` drew one (`06-synthesize.md` section 4). Use the picture as it came, which is labeled "NOT A SURVEY", and caption it: "Plot map, CrossBeam, <date>. Lot lines from parcel records and building outlines from FEMA / ORNL USA Structures; not a survey." Never redraw it or move the footprint by hand.
 - **Risks**, ranked (`06-synthesize.md` section 5): a short numbered list, highest first, each with what could happen, how much it moves cost or schedule, and what settles it.
 
 ## 5. The project questions
@@ -43,7 +44,7 @@ Drop a card that does not apply, and say nothing about rules you did not check.
 
 ## 6. Field conditions
 
-Only with field notes. A table: item / observed / what it means. Tag the "what it means" column when it states a rule or a reading. Photos go in a grid below it with one-line captions; never caption a photo with more than it shows.
+Only with field notes. Two tables. **Measurements:** item / value / how taken (tape, laser, scan, estimate, ...) / photo, from `inspection-report.md` section 2; an estimate says so in the value ("about 5 ft"). **Observations:** item / observed / what it means; tag the "what it means" column when it states a rule or a reading, and write "not observed" for what nobody looked at. Then any disagreement with the public record (`inspection-report.md` section 5). Photos go in a grid below with their ids and one-line captions; never caption a photo with more than it shows.
 
 ## 7. What would fit
 
@@ -78,4 +79,4 @@ Check each of these, and fix what fails:
 6. Address, APN and lot size agree everywhere.
 7. Every "To confirm" fit row and every ranked risk has a City question or a next step.
 
-Then give the person the report, and ask before you email, upload or share it.
+Then give the person the report, and ask before you email, upload or share it. When drawings come next, write the site file (`08-handoff.md`).

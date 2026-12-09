@@ -1,0 +1,198 @@
+{
+ "schema": "crossbeam-site/1",
+ "written": "2026-11-20",
+ "by": "feasibility-report 0.3.0",
+ "report": {
+  "path": "report/feasibility-report.html",
+  "date": "2026-11-20",
+  "verdict": "Feasible as a garage conversion ADU, subject to the City questions below."
+ },
+ "address": "1234 Example Ave, Anytown, CA 90000",
+ "parcel": {
+  "apn": "000-000-00",
+  "match": "confirmed",
+  "source": "crossbeam_get_site_facts (parcel match exact)"
+ },
+ "jurisdiction": {
+  "name": "CITY OF ANYTOWN",
+  "city": "Anytown",
+  "county": "Example County",
+  "state": "CA"
+ },
+ "zoning": {
+  "zone": "R-1",
+  "overlays": [],
+  "source": "crossbeam_get_site_facts",
+  "tag": "CROSSBEAM"
+ },
+ "hazards": [
+  {
+   "name": "Fire hazard severity zone",
+   "value": "NOT MAPPED",
+   "source": "crossbeam_get_site_facts",
+   "tag": "CROSSBEAM"
+  },
+  {
+   "name": "Liquefaction zone",
+   "value": "YES",
+   "source": "crossbeam_get_site_facts",
+   "tag": "CROSSBEAM"
+  },
+  {
+   "name": "Flood zone",
+   "value": "ZONE X",
+   "source": "crossbeam_get_site_facts",
+   "tag": "CROSSBEAM"
+  }
+ ],
+ "program": {
+  "summary": "Convert the detached two-car garage to a one-bedroom ADU.",
+  "project_type": "new-unit",
+  "scope": [
+   "Convert the (E) detached garage to an ADU",
+   "New bath and kitchenette"
+  ],
+  "path": "Garage conversion ADU, ministerial review"
+ },
+ "inspection": {
+  "date": "2026-11-18",
+  "by": "builder",
+  "template": "builder's site inspection template",
+  "path": "site/inspection-report.pdf"
+ },
+ "values": {
+  "lot_w": {
+   "v": 50,
+   "unit": "ft",
+   "how": "assessor",
+   "tag": "CROSSBEAM",
+   "source": "assessor parcel map via crossbeam_get_site_facts"
+  },
+  "lot_d": {
+   "v": 120,
+   "unit": "ft",
+   "how": "assessor",
+   "tag": "CROSSBEAM",
+   "source": "assessor parcel map via crossbeam_get_site_facts"
+  },
+  "lot_area": {
+   "v": 6000,
+   "unit": "sf",
+   "how": "assessor",
+   "tag": "CROSSBEAM",
+   "source": "assessor record"
+  },
+  "garage_ext_w": {
+   "v": 20,
+   "unit": "ft",
+   "how": "tape",
+   "tag": "FIELD",
+   "between": [
+    "W wall stucco face",
+    "E wall stucco face"
+   ],
+   "source": "inspection report, measurements",
+   "photo": "P-2"
+  },
+  "garage_ext_d": {
+   "v": 22,
+   "unit": "ft",
+   "how": "tape",
+   "tag": "FIELD",
+   "between": [
+    "S wall stucco face",
+    "N wall stucco face"
+   ],
+   "source": "inspection report, measurements"
+  },
+  "garage_plate": {
+   "v": 96,
+   "unit": "in",
+   "how": "laser",
+   "tag": "FIELD",
+   "between": [
+    "slab",
+    "underside of ceiling joists"
+   ],
+   "source": "inspection report"
+  },
+  "dist_garage_rear_line": {
+   "v": 5,
+   "unit": "ft",
+   "how": "estimate",
+   "tag": "FIELD",
+   "range": [
+    4,
+    6
+   ],
+   "between": [
+    "garage N wall",
+    "rear property line (fence)"
+   ],
+   "source": "inspection report; fence line, no survey",
+   "photo": "P-3"
+  }
+ },
+ "photos": [
+  {
+   "id": "P-1",
+   "path": "site/photos/garage-front.jpg",
+   "caption": "Garage from the driveway",
+   "facing": "N"
+  },
+  {
+   "id": "P-2",
+   "path": "site/photos/garage-interior.jpg",
+   "caption": "Garage interior, slab and ceiling joists"
+  },
+  {
+   "id": "P-3",
+   "path": "site/photos/rear-fence.jpg",
+   "caption": "Rear fence line behind the garage",
+   "facing": "E"
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "topic": "Rear setback for new ADU construction",
+   "requirement": "EXAMPLE ONLY: the rule in one sentence, as the law text you read states it.",
+   "op": ">=",
+   "limit": 4,
+   "unit": "ft",
+   "citation": "EXAMPLE: the section the tool cited",
+   "edition": "EXAMPLE: the edition the tool stated",
+   "quote": "EXAMPLE ONLY: the verbatim text that holds the limit",
+   "tag": "CODE",
+   "level": "quoted",
+   "source_tool": "crossbeam_lookup_code",
+   "asked": "2026-11-20",
+   "applies_when": "new construction or an addition beyond the existing footprint",
+   "check": {
+    "value": "$dist_garage_rear_line"
+   }
+  },
+  {
+   "id": "R2",
+   "topic": "ADU maximum size",
+   "requirement": "EXAMPLE ONLY: an answer with no verbatim quote stays unquoted.",
+   "tag": "CROSSBEAM",
+   "level": "unquoted",
+   "source_tool": "crossbeam_ask",
+   "asked": "2026-11-20"
+  }
+ ],
+ "questions": [
+  {
+   "id": "1",
+   "to": "Planning",
+   "question": "Does the conversion keep the existing rear setback if the garage is extended 4 feet north?",
+   "blocks": "the extension in option A2"
+  },
+  {
+   "id": "2",
+   "to": "Building",
+   "question": "Is a soils report required for the conversion in the mapped liquefaction zone?"
+  }
+ ]
+}

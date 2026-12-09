@@ -260,7 +260,7 @@ def _missing(name: str) -> int:
 
 
 def cmd_modules(a) -> int:
-    """Which optional modules (energy, structural, 3D) this install has, and how to fetch the rest."""
+    """Which optional modules (energy, structural, 3D) this copy has, and which copies include the rest."""
     print(json.dumps(optional.report(), indent=1))
     return 0
 
@@ -649,7 +649,7 @@ def main(argv=None) -> int:
     pr.add_argument("--size", default="1920x1080", help="still size in pixels, WxH")
     pr.add_argument("--clay", action="store_true", help="stills in plain white clay (massing)")
     pr.set_defaults(fn=cmd_present)
-    mo = sub.add_parser("modules", help="which optional modules are installed, and how to fetch the rest")
+    mo = sub.add_parser("modules", help="which optional modules are installed, and which copies include the rest")
     mo.set_defaults(fn=cmd_modules)
     a = ap.parse_args(argv)
     return a.fn(a)

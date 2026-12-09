@@ -12,7 +12,7 @@ permit-work/
 ├── history/          superseded builds and the frozen approved set, each labeled
 ├── questions/        pictures sent to the owner with a question; the build never touches it
 └── logs/
-    ├── setup.md            skill bundle version, guide version, host, tool map
+    ├── setup.md            skill version, modules, guide version, host, tool map
     ├── scope.md            scope statement, room uses, permit type
     ├── required-documents.md  every document the set needs, who prepares it, its status
     ├── sheet-index.md      the planned set: every sheet and form, its source, preparer and kit module

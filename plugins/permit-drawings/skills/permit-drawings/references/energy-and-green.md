@@ -1,6 +1,6 @@
 # Title 24 energy and CALGreen sheets
 
-This needs the kit's optional `energy` module. Run `python3 -m permitkit modules`; if it is not installed, fetch it as `00-connect.md` section 3 says (`crossbeam_get_skill` with `"module": "energy"`).
+This needs the kit's optional `energy` module. `python3 -m permitkit modules` shows whether it is installed (`00-connect.md` section 3).
 
 Read this when the scope touches the building envelope, space conditioning, water heating or lighting of a single-family house, or adds conditioned area. It says what the kit checks, what it cannot do, and how to record the energy and green facts in `project.json`.
 

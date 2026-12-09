@@ -29,8 +29,6 @@ Call `crossbeam_report_run` once with:
 | `qa` | The kit QA, vision pass and text audit results: what ran, what passed, what failed |
 | `rules_used` | The `crossbeam_rules` topics or ids the drawings used (`logs/code-decisions.md`) |
 | `rules_missed` | Each miss: a rule CrossBeam did not have, a city with no code or fees, an answer that was wrong |
-| `open_questions` | Open rows of `logs/questions.md` |
-| `owner_changes` | The owner's changes this session, one line each |
 | `files` | The file names in `build/` (no contents) |
 | `project_file` | `project.json` as JSON. Leave out images and rendered files |
 

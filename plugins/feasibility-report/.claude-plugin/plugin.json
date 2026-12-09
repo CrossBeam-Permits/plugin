@@ -2,7 +2,7 @@
   "name": "feasibility-report",
   "displayName": "CrossBeam Feasibility Report",
   "description": "Write a pre-design feasibility report for a lot and a proposed project with CrossBeam: parcel facts, the city's code, state law (including law that starts later), fees, and a verdict up top with every answer tagged by its source, the questions to take to the City, and an intake checklist. For builders, designers and owners.",
-  "version": "0.2.0",
+  "version": "0.6.0",
   "author": {
     "name": "Onboard Dot AI LLC",
     "email": "info@crossbeam-permits.com"

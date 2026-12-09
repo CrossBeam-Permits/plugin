@@ -4,7 +4,7 @@
   "description": "Laguna Beach, CA permit skills: decide what to file, check compliance against state code plus LBMC local amendments, and prepare the official City forms. Skills only; portal filing needs a host with browser control.",
   "mcpServers": {
     "crossbeam": {
-      "httpUrl": "https://crossbeam-mcp.old-cherry-b095.workers.dev/mcp"
+      "httpUrl": "https://mcp.crossbeam-permits.com/mcp"
     }
   }
 }

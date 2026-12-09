@@ -329,7 +329,7 @@ def check_reference() -> None:
     text = (ROOT / "references" / "plan-sheets.md").read_text(encoding="utf-8")
     needed = [
         "requirements/plan-sheet-matrix",
-        "crossbeam_get_skill",
+        "CrossBeam permit-drawings plugin",
         "connect CrossBeam and use permit drawings from the CrossBeam app",
         "schemas/permit-drawings-handoff.schema.json",
         "permit-drawings project.json",

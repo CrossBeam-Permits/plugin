@@ -1,6 +1,6 @@
 # Structural framing checks and the preliminary calc
 
-This needs the kit's optional `structural` module. Run `python3 -m permitkit modules`; if it is not installed, fetch it as `00-connect.md` section 3 says (`crossbeam_get_skill` with `"module": "structural"`).
+This needs the kit's optional `structural` module. `python3 -m permitkit modules` shows whether it is installed (`00-connect.md` section 3).
 
 `scripts/permitkit/struct.py` helps the drafter with light-frame wood structure. It does two things:
 

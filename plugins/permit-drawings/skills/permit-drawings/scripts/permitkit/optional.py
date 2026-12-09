@@ -1,10 +1,10 @@
 """Optional kit modules: energy, structural and 3D.
 
-A core install of the skill leaves these files out, so an owner who never
-draws a T sheet, a framing check or a 3D view never downloads them.
-`modules.json` beside this file lists each module's files; the MCP server's
-bundler reads the same file. A project block that needs a missing module
-fails with the exact call that fetches it.
+The CrossBeam plugin and the connector's copy of the skill include every
+module; an older folder copy can lack one. `modules.json` beside this file
+lists each module's files; the MCP server's bundler reads the same file. A
+project block that needs a missing module fails and names the copies that
+include it.
 """
 from __future__ import annotations
 
@@ -34,20 +34,19 @@ def installed(name: str) -> bool:
     return not missing_files(name)
 
 
-def fetch_hint(name: str) -> str:
-    return (f'Fetch it with crossbeam_get_skill {{"skill_id": "permit-drawings", "module": "{name}"}} and run its '
-            "archive.install in the folder that holds the permit-drawings skill folder (references/00-connect.md "
-            "section 3). Ask the owner first, as for any skill update.")
+def where_hint(name: str) -> str:
+    return (f"The CrossBeam permit-drawings plugin and the CrossBeam connector's copy of the skill include the {name} "
+            "module; this copy does not (references/00-connect.md section 3).")
 
 
 def message(name: str, why: str = "") -> str:
-    """What to tell the agent when the module is missing: what it is and the call that fetches it."""
+    """What to tell the agent when the module is missing: what it is and which copies include it."""
     need = f" for {why}" if why else ""
-    return f"The optional {name} module ({manifest()[name]['title']}) is not installed{need}. {fetch_hint(name)}"
+    return f"The optional {name} module ({manifest()[name]['title']}) is not installed{need}. {where_hint(name)}"
 
 
 def require(name: str, why: str = "") -> None:
-    """Raise ModuleMissing, naming the call that fetches the module, when it is not installed."""
+    """Raise ModuleMissing, naming the copies that include the module, when it is not installed."""
     if not installed(name):
         raise ModuleMissing(message(name, why))
 
@@ -67,5 +66,5 @@ def report() -> dict:
         miss = missing_files(name)
         out[name] = {"installed": not miss, "title": m["title"], "when": m["when"], "reference": m["reference"]}
         if miss:
-            out[name]["fetch"] = fetch_hint(name)
+            out[name]["where"] = where_hint(name)
     return out

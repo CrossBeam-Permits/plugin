@@ -2,7 +2,7 @@
 name: permit-drawings
 description: Turn rough sketches, tape measurements and phone photos into a complete building-permit drawing set, check it with CrossBeam until it passes, package it the way the city wants, and answer city plan-check corrections. Use when a homeowner, owner-builder or builder wants to draw their own permit plans; says "my contractor asked for drawings", "the city wants plans", "draw my floor plan for a permit", "turn my sketch into a plan set", "check my drawings with CrossBeam", or "the city sent plan-check comments". Also to fix sheets of an existing set from CrossBeam findings or City corrections ("fix my sheets", "fix cr-15 on A-5"). Also when someone starts from a room photo or a rendering (ChatGPT image, designer 3D view) and wants permit plans, or already has drawings (hand sketch, other CAD, PDF) and asks "does my drawing meet code" before paying for a plan check. Covers any permit with drawings. Needs the CrossBeam connector.
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
 ---
 
 # Permit drawings
@@ -49,7 +49,7 @@ All paths are under `references/`. At each stage exit, append `Stage <n> done â€
 
 ## Plan the whole set first
 
-Before measuring, write the sheet index (`02-path.md` section 7). A plain install leaves out three optional modules:
+Before measuring, write the sheet index (`02-path.md` section 7). Optional kit modules (in every plugin and connector copy):
 
 | Module | Draws |
 |---|---|
@@ -57,7 +57,7 @@ Before measuring, write the sheet index (`02-path.md` section 7). A plain instal
 | `structural` | CRC framing checks; a preliminary calc for the engineer |
 | `3d` | 3D views on a sheet (`3d-views.md`) |
 
-Ask the owner about structural and energy sheets at the start: a set drawn from scratch has both; drop one only when a source says the scope does not need it. 3D is optional. Install: `00-connect.md` section 3.
+Ask the owner about structural and energy sheets at the start: a set drawn from scratch has both; drop one only when a source says the scope does not need it. 3D is optional.
 
 ## Read when
 

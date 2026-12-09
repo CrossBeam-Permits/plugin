@@ -6,9 +6,9 @@ Copy this into `logs/setup.md` at stage 0 (`references/00-connect.md`). Add a ne
 # Setup
 
 ## <date> — <host name>
-- Skill bundle version: <version> (from <crossbeam_get_skill / local copy>)
+- Skill version: <metadata.version in SKILL.md> (from <the CrossBeam plugin / the CrossBeam connector / a folder copy>)
 - Optional modules installed: <none / energy, structural, 3d> (`python3 -m permitkit modules`)
-- Owner told the copy may be out of date: <date, or "not needed">
+- Owner told a module is missing: <module, date / "not needed">
 - Guide version: <version from crossbeam_guide>
 - Python: <python3 --version>
 - Kit scripts approved to run: <yes, date / host does not ask>

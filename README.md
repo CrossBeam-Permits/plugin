@@ -56,7 +56,7 @@ Details, evidence, and what each host lacks: [docs/qualification/HOSTS.md](docs/
 ### Optional CrossBeam connector
 
 The Laguna plugin declares the CrossBeam MCP server
-(`https://crossbeam-mcp.old-cherry-b095.workers.dev/mcp`). It lets the agent ask
+(`https://mcp.crossbeam-permits.com/mcp`). It lets the agent ask
 CrossBeam permit and code questions and look up parcels. It uses your own CrossBeam
 sign-in (OAuth) and is **optional**: every skill works without it, and the agent carries
 on if it is not connected.
