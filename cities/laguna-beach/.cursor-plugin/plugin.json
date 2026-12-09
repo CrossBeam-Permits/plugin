@@ -19,7 +19,7 @@
   "skills": "./skills/",
   "mcpServers": {
     "crossbeam": {
-      "url": "https://crossbeam-mcp.old-cherry-b095.workers.dev/mcp"
+      "url": "https://mcp.crossbeam-permits.com/mcp"
     }
   }
 }

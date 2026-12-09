@@ -1,5 +1,5 @@
 {
-  "comment": "Optional kit modules. The core install leaves these files out; crossbeam_get_skill serves each module as its own download. `when` is shown to agents on the install card and by `permitkit modules`, so it says when to offer the module, not only what needs it. permitkit/optional.py and mcp-server/scripts/skill-bundles.mjs both read this file. Paths are relative to the skill folder.",
+  "comment": "Optional kit modules. The CrossBeam plugin and the connector's copy of the skill include every module; an older folder copy can lack one. `when` is shown to agents by `permitkit modules`, so it says when the set needs the module, not only what needs it. permitkit/optional.py and mcp-server/scripts/skill-bundles.mjs both read this file. Paths are relative to the skill folder.",
   "modules": {
     "energy": {
       "title": "Title 24 energy and CALGreen",
@@ -27,8 +27,8 @@
       ]
     },
     "3d": {
-      "title": "3D views and presentation renders",
-      "when": "the owner's choice: offer it at the start of the set (references/02-path.md section 7). Also the model3d block in project.json, a 3D view on a sheet, a textured walkthrough or presentation image for a homeowner (references/presentation.md)",
+      "title": "3D views and the presentation model",
+      "when": "the owner's choice: offer it at the start of the set (references/02-path.md section 7). Also the model3d block in project.json, a 3D view on a sheet, a textured walkthrough or presentation still for a homeowner (references/presentation.md)",
       "reference": "references/3d-views.md",
       "blocks": ["model3d"],
       "files": [

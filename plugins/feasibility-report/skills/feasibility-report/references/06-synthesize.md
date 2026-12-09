@@ -44,6 +44,19 @@ One row for each limit that governs this project (from the profile's questions):
 
 A row whose proposed value is unknown, or whose limit you could not read, is "To confirm" and has a City or design question. Never mark a row "Fits" on an assumed value.
 
+### The plot map
+
+When the project puts a building on the lot (a detached or attached ADU, an addition, a garage, a new house) and you know its rough size, call `crossbeam_plot_map` with:
+
+- `address` (and `apn` when you settled the parcel by APN in step 2);
+- `footprints`: each proposed building's `label` and `width_ft` and `depth_ft` from the program, or `outline_ft` from a drawing; add `placement` (feet from the front or rear and from the left or right lot line) only when the program or the site visit says where it goes;
+- `setbacks`: the values you read in steps 3 and 4 for this project type (an ADU's state-law 4 ft side and rear, say), so the map does not fall back to the zone's main-house setbacks;
+- `separation_ft` when the city requires a distance between buildings.
+
+Its answer feeds the fit table: one row for each setback (proposed = its clearance to that lot line), plus lot coverage when the city limits it. Tag these `CROSSBEAM` and add "approximate: lot lines from parcel records" to the source, because the map is not a survey. A clearance within about a foot of its setback is "To confirm" with a survey on the intake checklist; a comfortable margin is "Fits". A footprint whose `fits` is null had a setback nobody gave (`unknown_setbacks`): that row is "To confirm" with the setback as a City question, never "Fits". When it finds no spot that fits, use its closest miss for "What would fit" (section 6). When it draws nothing because CrossBeam is not sure which parcel it is, leave the map out and keep the parcel question from step 2. Building outlines on the map miss most structures under about 450 sq ft, so a shed or small garage from the site visit counts even when the map does not show it.
+
+Site items the site visit located (the electrical panel, gas or water meter, sewer cleanout, power pole, trees) go in `markers`, by their distance from the front or rear and the left or right lot line; the map prints each "verify" until the person confirms it. Give the person the map's "Edit this map" link and say what it is for: they can drag the building and its corners, turn it, draw a shed the map missed, move or add site items, and save. When they say they saved it, call `crossbeam_plot_map` with `map_id: "latest"` (and the `address`) and use that map and its clearances in the report instead of yours.
+
 ## 5. Rank the risks
 
 List every open item that could change the design, the cost or the schedule: the "To confirm" rows, reports not yet ordered, unpermitted existing work, open permits or cases, easements, utility upgrades, hazard-zone requirements, law that changes on a date, and conflicts you set aside. Rank them by what they could cost if they go the wrong way, highest first. For each, give one line: what could happen, roughly how much it moves the cost or schedule in words ("adds a soils report and possibly a deeper foundation"; "a hearing adds months"), and the step that settles it. Never put a dollar figure on a risk without a source for it.

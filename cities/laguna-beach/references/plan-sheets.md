@@ -52,21 +52,17 @@ register. Do not keep a second one.
 1. Look for tools whose names start with `crossbeam_`. If there are none, CrossBeam is not connected.
    Say once that the applicant can add the CrossBeam connector to draw the set, and stay in
    section 1.
-2. Call `crossbeam_get_skill` with `skill_id: "permit-drawings"`. It returns the skill's files, a
-   SHA-256 digest for each, and a bundle version.
-3. If `crossbeam_get_skill` is not in the tool list yet, or it says the account is not entitled, tell
-   the applicant once: connect CrossBeam and use permit drawings from the CrossBeam app. Then stay in
-   section 1. When the drawn set comes back as files, use them as an ordinary plan set.
-4. Saving the skill writes outside the project folder. Ask once, naming the folder the host loads
-   skills from, the bundle version and the number of files. Write only after a clear yes. Check each
-   file against its digest. This approval covers that bundle version; permit-drawings does not ask
-   again.
-5. Start permit-drawings for this project with Laguna Beach as the city and this plugin as the filing
+2. Look for the permit-drawings skill among the skills the host has loaded. It comes with the
+   CrossBeam permit-drawings plugin (marketplace `CrossBeam-Permits/plugin`) and, on hosts that load
+   skills from a connector, with the CrossBeam connector.
+3. If permit-drawings is not loaded, tell the applicant once: connect CrossBeam and use permit drawings from the CrossBeam app,
+   or add the CrossBeam permit-drawings plugin. Then stay in section 1. When the drawn set comes back as files, use them as an ordinary plan set.
+4. Start permit-drawings for this project with Laguna Beach as the city and this plugin as the filing
    step: "Draw the permit set for <address>, City of Laguna Beach, CA. The laguna-beach plugin files
    it." It works in the same `permit-work/` folder, in its own folders (`sources/`, `project.json`,
    `sheets/`, `build/`, `package/`, `history/`, `questions/`). Never write in its folders. It copies
    the originals in `permit-work/input/` into its `sources/`.
-6. While it draws, keep working on what does not depend on the drawings: the filing route, contacts
+5. While it draws, keep working on what does not depend on the drawings: the filing route, contacts
    and the forms' identity fields. Do not answer its questions for the applicant.
 
 ## 3. Take the drawn set (hand-off in)

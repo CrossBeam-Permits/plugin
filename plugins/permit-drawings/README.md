@@ -2,7 +2,7 @@
 
 Draw your own building-permit plans with CrossBeam: turn sketches, tape measurements and photos into a true-scale permit drawing set, check it against your city's rules until it passes, package it the way the city wants, and answer plan-check corrections. For homeowners, owner-builders and builders.
 
-Version 0.12.0. Generated from the CrossBeam skill; do not edit by hand.
+Version 0.13.0. Generated from the CrossBeam skill; do not edit by hand.
 
 ## Install
 
@@ -11,7 +11,9 @@ Version 0.12.0. Generated from the CrossBeam skill; do not edit by hand.
 /plugin install permit-drawings@crossbeam-permits
 ```
 
-The plugin adds the CrossBeam connector (`https://crossbeam-mcp.old-cherry-b095.workers.dev/mcp?mode=compact`). Sign in when your host asks. Then say what you want to build, for example
+In claude.ai or Cowork: Customize > Plugins, add the marketplace `CrossBeam-Permits/plugin`, then install permit-drawings.
+
+The plugin adds the CrossBeam connector (`https://mcp.crossbeam-permits.com/mcp`). Sign in when your host asks. Then say what you want to build, for example
 "turn my garage into an ADU and draw the permit plans".
 
 ## What is in it

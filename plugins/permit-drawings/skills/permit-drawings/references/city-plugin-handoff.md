@@ -37,7 +37,7 @@ The bundle folder holds `handoff.json`, a copy of `project.json`, and every file
 
 | Field | What it holds | Where it comes from |
 |---|---|---|
-| `producer` | `permit-drawings`, the skill bundle version, the kit version | `logs/setup.md`, `build/build.json` |
+| `producer` | `permit-drawings`, the skill version, the kit version | `logs/setup.md`, `build/build.json` |
 | `consumer` | The city plugin's name and version | `logs/setup.md` |
 | `city` | Name, state, the plugin's jurisdiction id, the source | `logs/scope.md`, the plugin |
 | `city_round`, `gate`, `status_label` | The city round; always `PERMIT REVIEW`; the printed label | `logs/release.md`, `project.json` |
@@ -105,7 +105,6 @@ Each approval is asked once, by one side.
 
 | Approval | Asked by | When |
 |---|---|---|
-| Save this skill's files outside the project folder | The side that fetched them. When the plugin fetched them, this skill does not ask again | Before writing them |
 | CrossBeam check price, and a check with open items | This skill | Stage 7, each CrossBeam round |
 | Resolve or send open each item that changes the sheets | This skill | Stage 7 section 8 |
 | Signature, or a signature image, on a document this skill prepared (sheets, energy forms, response sheet) | This skill | Stage 8 section 4, stage 9; before the hash goes in the bundle |

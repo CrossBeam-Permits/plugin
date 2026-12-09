@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crossbeam/site-file/1",
+  "title": "CrossBeam site file",
+  "description": "What the feasibility-report skill learned about one lot and one program, written for the permit-drawings skill so nothing is typed twice. feasibility-report writes site/site.json (references/08-handoff.md there); permit-drawings reads it with `permitkit site` (references/site-file.md there). Both skills ship this same file; a repo test keeps the copies identical. Every fact carries where it came from: tag (CODE, CROSSBEAM, FIELD, INFERRED) and, for a number, how it was obtained.",
+  "type": "object",
+  "required": ["schema", "written", "address", "jurisdiction"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "crossbeam-site/1"},
+    "written": {"type": "string", "description": "Date the file was written, YYYY-MM-DD."},
+    "by": {"type": "string", "description": "What wrote it, such as feasibility-report 0.3.0."},
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"path": {"type": "string"}, "date": {"type": "string"}, "verdict": {"type": "string"}},
+      "description": "The feasibility report this file comes from."
+    },
+    "address": {"$ref": "#/$defs/Text"},
+    "parcel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "apn": {"type": "string"},
+        "match": {"enum": ["confirmed", "likely", "unsure"], "description": "How sure the parcel is this address (feasibility-report 02-site.md section 2). permitkit site copies lot facts only from a confirmed parcel."},
+        "owner_of_record": {"type": "string", "description": "The owner on the property record, when a source shows it."},
+        "source": {"type": "string"}
+      }
+    },
+    "jurisdiction": {
+      "type": "object",
+      "required": ["name", "state"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/Text", "description": "As it prints: CITY OF LOS ALAMITOS, COUNTY OF ORANGE (UNINCORPORATED)."},
+        "city": {"type": "string"},
+        "county": {"type": "string"},
+        "state": {"type": "string"},
+        "slug": {"type": "string", "description": "CrossBeam's city slug, when it has one."},
+        "unincorporated": {"type": "boolean"}
+      }
+    },
+    "zoning": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zone": {"type": "string"},
+        "overlays": {"type": "array", "items": {"type": "string"}},
+        "general_plan": {"type": "string"},
+        "source": {"type": "string"},
+        "tag": {"$ref": "#/$defs/Tag"}
+      }
+    },
+    "hazards": {
+      "type": "array",
+      "description": "Site hazards and overlays that matter to design and engineering: fire hazard zone, flood zone, liquefaction, fault zone, landslide, coastal zone, slope, soils.",
+      "items": {
+        "type": "object",
+        "required": ["name", "value", "tag"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"$ref": "#/$defs/Text"},
+          "value": {"$ref": "#/$defs/Text", "description": "What the source says: YES, NO, ZONE AE, VERY HIGH, NOT MAPPED, UNKNOWN."},
+          "source": {"type": "string"},
+          "tag": {"$ref": "#/$defs/Tag"}
+        }
+      }
+    },
+    "program": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {"type": "string", "description": "What the owner wants to build, in one line."},
+        "project_type": {"type": "string", "description": "The feasibility profile used (new-unit, addition-remodel, ...)."},
+        "scope": {"type": "array", "items": {"type": "string"}, "description": "The wish list as scope lines, before the drawing skill settles them with the owner."},
+        "path": {"type": "string", "description": "The recommended permit path from the report."}
+      }
+    },
+    "inspection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "date": {"type": "string"},
+        "by": {"type": "string", "description": "Who walked the site (a role or company; never needed for the import)."},
+        "template": {"type": "string", "description": "The builder's inspection template the report came from."},
+        "path": {"type": "string", "description": "The inspection report file, inside the project folder."}
+      }
+    },
+    "values": {
+      "type": "object",
+      "description": "Numbers about the lot and the existing buildings. The key becomes the project.json value key, so use plain names (lot_area, garage_ext_w, dist_garage_rear_line).",
+      "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+      "additionalProperties": {"$ref": "#/$defs/Number"}
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "caption"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "path": {"type": "string", "description": "Relative to the project folder."},
+          "caption": {"$ref": "#/$defs/Text"},
+          "facing": {"type": "string", "description": "Which way the camera faced, when known (N, SE, toward the rear lot line)."}
+        }
+      }
+    },
+    "aerial": {
+      "type": "object",
+      "required": ["path", "north_deg", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string"},
+        "north_deg": {"type": "number", "description": "Degrees clockwise from image-up to true north (0 when north is up)."},
+        "source": {"$ref": "#/$defs/Text", "description": "Imagery provider and date, as the tool reported it."},
+        "site_px": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+      }
+    },
+    "rules": {
+      "type": "array",
+      "description": "Governing limits the report found (setbacks, height, coverage, unit size, parking, separation).",
+      "items": {
+        "type": "object",
+        "required": ["id", "topic", "requirement", "tag", "level"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "topic": {"$ref": "#/$defs/Text"},
+          "requirement": {"$ref": "#/$defs/Text", "description": "The rule in a sentence."},
+          "op": {"enum": [">=", "<=", "=="]},
+          "limit": {"type": "number"},
+          "unit": {"type": "string"},
+          "citation": {"type": "string"},
+          "edition": {"type": "string"},
+          "quote": {"type": "string", "description": "The law text, word for word, that holds the limit."},
+          "applies_when": {"type": "string"},
+          "tag": {"$ref": "#/$defs/Tag"},
+          "level": {"enum": ["quoted", "primary-read", "unquoted"], "description": "quoted: a CrossBeam answer whose verbatim quote holds the limit; primary-read: you read the section text yourself; unquoted: anything else. The drawing skill prints a limit only at quoted or primary-read."},
+          "source_tool": {"type": "string", "description": "crossbeam_rules, crossbeam_municipal_code, crossbeam_lookup_code, crossbeam_ask, the city's web page."},
+          "asked": {"type": "string", "description": "Date it was read."},
+          "check": {
+            "type": "object",
+            "required": ["value"],
+            "additionalProperties": false,
+            "properties": {"value": {"type": "string", "pattern": "^\\$[A-Za-z_][A-Za-z0-9_]*$"}},
+            "description": "Optional: the value key in `values` this limit checks, such as $dist_garage_rear_line. The import adds a project rule for it."
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "question"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "to": {"type": "string", "description": "Department or person: Planning, Building, Fire, owner."},
+          "question": {"$ref": "#/$defs/Text"},
+          "blocks": {"type": "string", "description": "What it blocks, if anything."}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Text": {"type": "string", "pattern": "\\S"},
+    "Tag": {"enum": ["CODE", "CROSSBEAM", "FIELD", "INFERRED"]},
+    "Number": {
+      "type": "object",
+      "required": ["v", "unit", "how", "tag"],
+      "additionalProperties": false,
+      "properties": {
+        "v": {"type": "number"},
+        "unit": {"enum": ["in", "ft", "sf", "pct", "deg", "count"]},
+        "how": {"enum": ["tape", "laser", "scan", "survey", "record_map", "assessor", "gis", "photo", "estimate", "paced", "owner", "other"], "description": "tape, laser and scan (a phone room scan) are measurements; survey, record_map and assessor are documents; gis, photo, estimate, paced, owner and other are estimates and import as ASSUMED with a field-verify tag."},
+        "tag": {"$ref": "#/$defs/Tag"},
+        "range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "Low and high, in unit, for an estimate."},
+        "between": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2, "description": "The two surfaces or lines it runs between."},
+        "source": {"type": "string", "description": "The tool, document or report section."},
+        "photo": {"type": "string", "description": "A photos[] id that shows it."},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

@@ -42,6 +42,11 @@ Which application to file, without a CrossBeam server:
 - `plan-set-check` 0.5 applies those intake bars, separates Tidy-ups from the fix list, and
   treats an already-filled older one-page Building form as a Tidy-up (the current form adds
   the stormwater certification page).
+- The CrossBeam connector URL in `.mcp.json`, `gemini-extension.json` and
+  `.cursor-plugin/plugin.json` is now `https://mcp.crossbeam-permits.com/mcp`, the address
+  listed in Anthropic's Connectors Directory, in place of the workers.dev origin.
+- `plan-sheets.md` no longer fetches permit-drawings through the connector: the skill comes
+  with the CrossBeam permit-drawings plugin or with the connector's skills.
 
 ## 0.5.0
 

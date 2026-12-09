@@ -16,24 +16,20 @@ In Cowork, put `permit-work/` in a folder the owner connected, never in the task
 ## 2. Connect CrossBeam
 
 1. Check your tool list for tools whose names start with `crossbeam_`.
-2. If none exist, tell the owner to add the CrossBeam connector in the host's connector settings and sign in. The recommended connector URL is `https://mcp.crossbeam-permits.com/mcp?mode=compact`: it shows two tools, `crossbeam_search` (lists the CrossBeam tools and returns one's schema) and `crossbeam_call` (runs one by name), and keeps the host's context small while every tool stays reachable. When this skill names a tool such as `crossbeam_rules`, call it through `crossbeam_call` with `name` set to it; call `crossbeam_search` with `names` first when you need its arguments. The plain `/mcp` URL shows every tool directly; either works. Most hosts need a new session after the owner adds a connector. Tell the owner to start one and to say "Continue the permit drawings."
+2. If none exist, tell the owner to add the CrossBeam connector in the host's connector settings and sign in. The connector URL is `https://mcp.crossbeam-permits.com/mcp`. Most hosts need a new session after the owner adds a connector. Tell the owner to start one and to say "Continue the permit drawings."
+   On a compact connection (a connector URL that ends in `?mode=compact`) the tool list shows only `crossbeam_search` (lists the CrossBeam tools and returns one's schema) and `crossbeam_call` (runs one by name). When this skill names a tool such as `crossbeam_rules`, call it through `crossbeam_call` with `name` set to it; call `crossbeam_search` with `names` first when you need its arguments.
 3. If some tools exist and others do not, do not wait for the missing ones. Section 4 gives a fallback for each capability. Leave stage 0 only when Ask AI works (as a tool, or through the owner in the web app) and each other capability has a tool or a recorded fallback.
 4. Call `crossbeam_guide`. If `logs/setup.md` records a guide version, pass it in `check_version`.
 5. Read the guide. Record the guide version and the code basis it returns in `logs/setup.md`.
 
-## 3. Keep this skill current
+## 3. Skill version and modules
 
-This skill comes from CrossBeam. Its files and the CrossBeam tools change together.
+This skill comes from CrossBeam. Its files and the CrossBeam tools change together, and the host keeps the copy current: the CrossBeam permit-drawings plugin updates from its plugin marketplace, and the CrossBeam connector serves the current skill to hosts that load skills from a connector. Both copies carry every optional module (energy, structural and 3D).
 
-1. Call `crossbeam_get_skill` with `skill_id: "permit-drawings"`. The first page gives the bundle version, every file with its SHA-256 digest and its module, and `archive`: a signed one-hour link to the core files as one `.tar.gz`. You need only that first page to compare versions.
-2. Compare the bundle version with the one in `logs/setup.md`. If they match, use the files you have.
-3. If they differ, ask the owner before you write anything. The skill files live outside the project folder. Name the folder: the folder the host loaded this skill from (in Claude Code, for example, `~/.claude/skills/permit-drawings/` or `.claude/skills/permit-drawings/` in the project). Tell the owner the old version, the new version and the number of files that change.
-4. Write the new files only after a clear yes. When the host runs shell commands, install in one step: in a new, empty temporary folder, run the `archive.install` commands. They download the archive, check its digest and unpack it into a `permit-drawings/` folder. Check the unpacked files against `files[]`, then replace the old skill folder with the new one, so no file the new version dropped stays behind. Without a shell, page through the files with `next_cursor`; a large file can arrive in parts that you join in `offset` order before you check it. Either way, check each file against its digest. Record the new version in `logs/setup.md`. If the owner says no, keep the old files and record that.
-   Optional modules. A plain install is the core files. The energy (Title 24 and CALGreen sheets), structural and 3D modules (`modules[]` in the result) are separate downloads. Do not wait for the kit to ask for one: at the start of every set, the sheet index decides which the set needs (`02-path.md` section 7), and a set drawn from scratch includes structural and, in California, energy. `python3 -m permitkit modules` shows which are installed, and the kit names the module when a block or command needs a missing one. To add one, call `crossbeam_get_skill` again with `module` set (for example `"module": "structural"`) and install it the same way, in the folder that holds the `permit-drawings/` folder, so its files land inside it. When you update the skill, fetch each module `logs/setup.md` lists into the same new folder before you swap folders. Record the installed modules in `logs/setup.md`. Adding a module writes outside the project folder: ask the owner first, as for any skill update, and name the files it adds.
-5. The skill includes the drafting kit (Python scripts). The host can ask the owner to approve running them. Tell the owner the scripts draw and check the sheets on this computer and send nothing anywhere.
-6. When this host loads skills only from the owner's Claude account, not from a folder you can write (Cowork and claude.ai chat do), steps 1 to 4 do not apply. When the versions differ, give the owner `upload.url` and `upload.how` from the `crossbeam_get_skill` result, as written. It is the CrossBeam Permit Drawings plugin: this skill with every module, the CrossBeam connector and the `/permit-drawings:` commands. If an older copy still shows under Customize > Plugins or Customize > Skills, they remove it. Record the version they installed in `logs/setup.md`. Until then, keep working with the copy you have.
-7. If the host loads skills from CrossBeam directly, or the skill came with the CrossBeam permit-drawings plugin from a plugin marketplace (the marketplace updates it, with every module included), the host keeps it current. Skip steps 1 to 4.
-8. If a city plugin fetched these files with `crossbeam_get_skill` and the owner approved saving them, that approval covers this bundle version. Do not ask again. Record "saved by <plugin>, owner approved <date>" in `logs/setup.md`.
+1. Record in `logs/setup.md` the skill version (`metadata.version` in SKILL.md) and where this copy came from: the plugin, the connector, or a folder the owner copied it into.
+2. Run `python3 -m permitkit modules`. It lists the optional modules and whether each is installed. Record the installed modules in `logs/setup.md`.
+3. A copy that lacks a module (an older folder copy) cannot draw that module's sheets. Tell the owner once that the CrossBeam permit-drawings plugin and the connector's copy of the skill include every module, and record that you said it in `logs/setup.md`. Skill files reach the host only through the plugin, the connector or the owner; this skill never downloads or replaces its own files.
+4. The skill includes the drafting kit (Python scripts). The host can ask the owner to approve running them. Tell the owner the scripts draw and check the sheets on this computer and send nothing anywhere.
 
 ## 4. Map the tools by capability
 
@@ -51,7 +47,6 @@ Record the table you found, with the fallback for each missing row, in `logs/set
 | Permit fee estimate | `crossbeam_fees` | Ask AI (`02-path.md` section 6). |
 | Review requirements and city packaging rules | `crossbeam_get_review_requirements` (required documents, `packaging_rules`) | Ask AI. If Ask AI has no answer, the owner checks the city's page or calls the city. |
 | Scope checklist (what a reviewer looks for, and where) | `crossbeam_get_scope_checklist` | Ask AI the category questions (`02-path.md` section 3, step 4). |
-| Skill files and version | `crossbeam_get_skill` | Use the copy you have. In your next message to the owner, say once that this copy may be out of date. Record in `logs/setup.md` that you said it. |
 | Site facts (parcel, zoning, overlays, climate zone) | `crossbeam_get_site_facts` | Ask AI with the full address. |
 | Start a check | `crossbeam_create_review_draft`, `crossbeam_validate_review_draft`, `crossbeam_submit_review`, `crossbeam_start_resubmittal` | The owner uploads the set PDF in the CrossBeam web app and starts the check. |
 | Review status | `crossbeam_get_review_status`, or a task notification from the submit call | The owner waits for the CrossBeam completion email and tells you. |
@@ -112,7 +107,7 @@ Some cities have a city plugin: a separate skill that fills the city's applicati
 
 - The folder exists, and every original file is in `sources/`.
 - `logs/setup.md` names the city plugin, or says "City plugin: none" (section 8).
-- Ask AI works, as a tool or through the owner. Each other capability in section 4 has a tool or a recorded fallback. `logs/setup.md` has the skill bundle version, the guide version and the tool map.
+- Ask AI works, as a tool or through the owner. Each other capability in section 4 has a tool or a recorded fallback. `logs/setup.md` has the skill version, the installed modules, the guide version and the tool map.
 - The code basis and its source are at the top of `logs/code-decisions.md`.
 - The jurisdiction and state are in `logs/scope.md`.
 - `logs/release.md` has the gate `REVIEW` and the line `Stage 0 done`.

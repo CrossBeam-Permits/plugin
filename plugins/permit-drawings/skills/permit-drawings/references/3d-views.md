@@ -1,6 +1,6 @@
 # 3D views on the sheets
 
-This needs the kit's optional `3d` module. Run `python3 -m permitkit modules`; if it is not installed, fetch it as `00-connect.md` section 3 says (`crossbeam_get_skill` with `"module": "3d"`).
+This needs the kit's optional `3d` module. `python3 -m permitkit modules` shows whether it is installed (`00-connect.md` section 3).
 
 Read this when a sheet needs a 3D view: an exterior rendering for the title sheet, an interior perspective for a kitchen or bath, a cutaway or an axonometric with code callouts.
 
@@ -112,6 +112,6 @@ Camera tips:
 
 - Faces are flat and convex; curved parts are approximated by the elements you give.
 - Cabinet doors, handles, appliance fronts and window frames are schematic.
-- No textures, cast shadows or reflections. Colors show the intended finishes; samples come from the owner. For a textured, lit model and finished images to show a buyer, see `presentation.md`.
+- No textures, cast shadows or reflections. Colors show the intended finishes; samples come from the owner. For a textured, lit model and stills to show a buyer, see `presentation.md`.
 - A section cap is drawn only for walls, boxes and slabs (solid prisms).
 - Existing parts nobody surveyed are not shown, or are shown with an FV tag. Say which in the view notes.

@@ -45,6 +45,8 @@ Prepared {{date}} · Site visit {{date}} ({{who}}) · Research: CrossBeam + {{ot
 
 {{Aerial image with source and date, if site facts returned one}}
 
+{{Plot map from crossbeam_plot_map, if one was drawn, captioned: "Plot map, CrossBeam, <date>. Lot lines from parcel records and building outlines from FEMA / ORNL USA Structures; not a survey."}}
+
 ## Risks, highest first
 
 1. **{{Risk}}:** {{what could happen}}; {{how much it moves cost or schedule}}. Settled by {{step}}.
@@ -69,9 +71,15 @@ Prepared {{date}} · Site visit {{date}} ({{who}}) · Research: CrossBeam + {{ot
 
 ## Field conditions (inspection {{date}})
 
+| Measurement | Value | How taken | Photo |
+|---|---|---|---|
+| {{what it runs between}} | {{value as measured; "about" for an estimate}} | {{tape / laser / scan / estimate / ...}} | {{P-n}} |
+
 | Item | Observed | What it means |
 |---|---|---|
-| {{item}} | {{observed}} | {{meaning, tagged when it states a rule or reading}} |
+| {{item}} | {{observed / absent / not observed}} | {{meaning, tagged when it states a rule or reading}} |
+
+{{Disagreements with the public record, each with a City question or next step}}
 
 {{Photo grid with one-line captions}}
 

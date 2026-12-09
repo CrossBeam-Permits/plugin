@@ -34,7 +34,7 @@ python3 -m permitkit api [module ...]               # every drawing call with it
 python3 -m permitkit modules                        # which optional modules are installed
 ```
 
-Optional modules have their own commands and references: `energy` and `green` (`energy-and-green.md`), `struct` (`structural.md`), 3D views (`3d-views.md`). When one is not installed, the kit says how to fetch it (`00-connect.md` section 3).
+Optional modules have their own commands and references: `energy` and `green` (`energy-and-green.md`), `struct` (`structural.md`), 3D views (`3d-views.md`). When one is not installed, the kit names it and says which copies include it (`00-connect.md` section 3).
 
 ## Start from the worked example
 

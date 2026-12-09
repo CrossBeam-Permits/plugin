@@ -60,6 +60,7 @@
   .photos figure { margin: 0; font-size: 7.5pt; color: var(--muted); }
   .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
   .aerial img { width: 100%; max-height: 3in; object-fit: cover; border-radius: 6px; }
+  .plot-map img { width: 100%; max-height: 6in; object-fit: contain; }
   ol li, ul li { margin: 2px 0; }
   .status { display: inline-block; padding: 0 6px; border-radius: 3px; font-size: 7.5pt; font-weight: 700; }
   .status.fits { background: var(--code-bg); color: var(--code-fg); }
@@ -114,6 +115,8 @@
   </table>
   <!-- Only when site facts returned an aerial image -->
   <figure class="aerial"><img src="{{aerial image}}" alt="Aerial view of the lot"><figcaption class="src">{{source, date}}</figcaption></figure>
+  <!-- Only when crossbeam_plot_map drew a plot map; never redraw it -->
+  <figure class="plot-map"><img src="{{plot map image}}" alt="Plot map: the proposed building placed on the lot, not a survey"><figcaption class="src">Plot map, CrossBeam, {{date}}. Lot lines from parcel records and building outlines from FEMA / ORNL USA Structures; not a survey.</figcaption></figure>
 
   <h2>Risks, highest first</h2>
   <ol>
@@ -140,13 +143,18 @@
 
   <h2>Field conditions (inspection {{date}})</h2>
   <table>
+    <tr><th>Measurement</th><th>Value</th><th>How taken</th><th>Photo</th></tr>
+    <!-- REPEAT per measurement; an estimate says "about" in the value -->
+    <tr><td>{{what it runs between}}</td><td>{{value}}</td><td>{{tape / laser / scan / estimate}}</td><td>{{P-n}}</td></tr>
+  </table>
+  <table>
     <tr><th>Item</th><th>Observed</th><th>What it means</th></tr>
-    <!-- REPEAT per item -->
+    <!-- REPEAT per item: observed / absent / not observed -->
     <tr><td>{{item}}</td><td>{{observed}}</td><td>{{meaning}}</td></tr>
   </table>
   <div class="photos">
     <!-- REPEAT per photo -->
-    <figure><img src="{{photo}}" alt="{{caption}}"><figcaption>{{caption}}</figcaption></figure>
+    <figure><img src="{{photo}}" alt="{{caption}}"><figcaption>{{P-n}} {{caption}}</figcaption></figure>
   </div>
 
   <!-- Only when something does not fit or needs a discretionary approval -->

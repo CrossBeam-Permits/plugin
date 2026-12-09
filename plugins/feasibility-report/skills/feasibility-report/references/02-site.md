@@ -31,6 +31,8 @@ Most addresses are not in doubt. Check only when something conflicts: two street
 
 If the site-facts result carries an aerial or satellite image (or a link to one), put it in the report beside the site-facts table with its source and date, and use it to read rough lot shape, existing structures, trees and access. Anything you read off the image is `INFERRED` and needs a survey or a site visit to confirm. If there is no image, leave the slot out; never draw or describe one you did not get.
 
+The plot map (`crossbeam_plot_map`), which places the proposed building on the lot and measures it to each lot line, comes later, in step 6, once steps 3 and 4 have given you the setbacks.
+
 ## 4. Permit history
 
 Call `crossbeam_permit_status` with the address (and `city`). It returns the City's public permit and planning records where CrossBeam reads that city.
