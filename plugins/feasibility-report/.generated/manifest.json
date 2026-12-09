@@ -2,7 +2,7 @@
   "generator": "feasibility-report",
   "generator_version": "1.0.0",
   "skill_version": "0.6.0",
-  "private_commit": "f39358a57278b3e832528790581b6e42a75a8bc5",
+  "private_commit": "0df1573d5ef7298c0d47a96ffe57101acd11434d",
   "files": {
     ".claude-plugin/icon.png": "138b0c476785094b717dab2b07a3b60d3f2d87d4c0a2ce68bceb95fa88327787",
     ".claude-plugin/plugin.json": "2d21a701335215905fd5e0a5bd823de51ea5eba87175d5978120266efa334989",
