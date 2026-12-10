@@ -45,7 +45,7 @@ below is relative to the plugin root. Keep all work in the user's task directory
 | Planning: sheet lists with the City's per-sheet bullets | `requirements/planning/residential-plan-sheets.md` or `commercial-plan-sheets.md` (data: `plan-sheet-lists.json`) |
 | Planning: what each application must include | `requirements/planning/<application>.md`; which one: `requirements/planning/application-index.md` |
 | Building submittal checklists | `requirements/building/<checklist>.md`; data: `requirements/building/checklists/<checklist>.json`, listed in `requirements/building/checklists.json` |
-| The City's own handout text behind a Building item (an item's source `NM: Site/Plot Plan` = the Site/Plot Plan section of handout NM) | `requirements/sources/<code>.md`, listed in `requirements/sources/README.md`. Quote the handout from there, not from memory. |
+| The City's own handout text behind a Building item (an item's source `NM: Site/Plot Plan` = the Site/Plot Plan section of handout NM) | `requirements/sources/<code>.md`, listed in the `README.md` there. Quote the handout from there, not from memory. |
 | When the counter wants an item, and when a sheet is complete enough | `requirements/planning/counter-practice.md`, `requirements/building/counter-practice.md` |
 | Outside reviews (grading, fire, geotechnical, water quality, public works) | `requirements/building/review-triggers.md` |
 | After approval, before the permit issues | `requirements/issuance/issuance-checklist.md` |
