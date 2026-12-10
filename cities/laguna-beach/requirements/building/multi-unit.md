@@ -104,7 +104,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - id: `laguna_multifamily_sprinkler_status`
 - Scopes: Multi-unit residential new construction; Multi-unit residential addition; Multi-unit residential structural alteration, major remodel, or deck, balcony, stair or guard replacement; Multi-unit residential interior remodel (unit kitchen, bath, layout, damage repair)
 - What the City asks for: A suggestion, not a City requirement: Laguna has not confirmed it. Whether the building is sprinklered comes from the cover sheet's building data. When it is and the work moves walls or ceilings, plan check expects either Fire sprinkler plans on their own Fire permit or a fire contractor's letter that the system is unaffected. A plan-check item: it never sends a filing back.
-- Source: Laguna's New/Major handout asks for fire sprinkler plans as a deferred submittal
+- Source: NM (City handouts by code: `../sources/README.md`)
 - Note: A suggestion drawn from other cities' lists, the code or the City's own record. The City has not confirmed it. Confirm with the Building Division.
 
 ## Due before the permit issues

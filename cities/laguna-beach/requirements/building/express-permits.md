@@ -15,7 +15,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Applies when: Is a licensed contractor pulling this permit, rather than the property owner as an Owner-Builder?
   - If yes: The application carries the contractor's CSLB-matching name and license number.
 - What the City asks for: The contractor name and license number on the application read the same as the Contractors State License Board record.
-- Source: Laguna Beach Panel Upgrade E-Permit guide and Water Heater Replacement E-Permit guide, "Checklist for a Complete Application": "Contractor information to match CSLB records"; Reroofing guide, "Applicant Requirements"; Building Permit Application form, contractor block ("CONTRACTOR (As Shown on License)… License #… Class") and printed note "City Business License required. All contractors, including subcontractors, will need to obtain a city business license pursuant to section 5.08.200 of the Laguna Beach Municipal Code" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: PU: Checklist for a Complete Application; Contractor information to match CSLB records; WH: Checklist for a Complete Application; Contractor information to match CSLB records; RR: Applicant Requirements; BPA: Contractor (City handouts by code: `../sources/README.md`)
 
 ### Contractor's CSLB license and City business license
 
@@ -26,14 +26,14 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: Staff read the City business-license register and the CSLB record for the contractor named on the application, and for any named subcontractors.
   - If no: There is no contractor license or City business license to look up on an Owner-Builder permit. The Owner-Builder rows govern on the scopes where the City publishes them.
 - What the City asks for: The Building Permit Application names the contractor as shown on the CSLB license, with the license number and class, and the form's printed note requires a current City business license for that contractor AND for every subcontractor, under LBMC 5.08.200. Both facts live in registers the City holds, not in the applicant's drawings: the City's own business-license register, and the CSLB record. A license PDF or a letterhead in the packet is supporting evidence and is never conclusive — it can be expired, superseded, or issued to a different entity than the one on the application. Outside the panel-upgrade, water-heater and reroof permits, no Laguna checklist asks the applicant to submit these documents, so a submittal that omits them is not incomplete. LICENSE CLASS: state law lets a contractor take only work within the classifications the license holds (B&P Code §7059; the B General Building scope is §7057), the same CSLB record lists those classifications, and a good license can still be the wrong kind for the work. A blank contractor field is never asked about here.
-- Source: Building Permit Application form, contractor block ("CONTRACTOR (As Shown on License)… License #… Class") and printed note "City Business License required. All contractors, including subcontractors, will need to obtain a city business license pursuant to section 5.08.200 of the Laguna Beach Municipal Code" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: BPA: Contractor (City handouts by code: `../sources/README.md`)
 
 ### Contractor or Owner-Builder listed correctly on the application
 
 - id: `laguna_applicant_designation`
 - Scopes: Residential panel upgrade e-permit (to 400A / 2 meters); Residential interior water heater replacement e-permit
 - What the City asks for: The application declares one of the two — contractor or Owner-Builder — and the rest of the packet matches that declaration.
-- Source: Laguna Beach Panel Upgrade E-Permit guide and Water Heater Replacement E-Permit guide, "Checklist for a Complete Application": "Contractor or Owner-Builder listed correctly on your application" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: PU: Checklist for a Complete Application; WH: Checklist for a Complete Application (City handouts by code: `../sources/README.md`)
 
 ### Owner-Builder package, government ID and ownership documents
 
@@ -42,7 +42,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Applies when: Is the property owner applying as an Owner-Builder rather than through a licensed contractor?
   - If yes: Upload the completed Property Owner's Package, current government-issued ID, deed or ownership documentation, and Registered Agent documentation where the owner of record is an entity.
 - What the City asks for: Four uploads: the completed Property Owner's Package, current government-issued identification, a copy of the deed or other ownership documentation, and — where the owner of record is an entity acting through a registered agent — the Registered Agent documentation.
-- Source: Laguna Beach Panel Upgrade E-Permit guide and Water Heater Replacement E-Permit guide, "Owner-Builder Requirements (If Applicable)"; Reroofing guide, "Owner-Builders (or Agent): Must provide a Property Owner's Package, government ID and ownership documents" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: PU: Owner-Builder Requirements (If Applicable); WH: Owner-Builder Requirements (If Applicable); RR (City handouts by code: `../sources/README.md`)
 
 ### Owner-Builder authorization of an agent
 
@@ -50,28 +50,28 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Scopes: Residential panel upgrade e-permit (to 400A / 2 meters); Residential interior water heater replacement e-permit
 - Applies when: Is someone other than the property owner filing this Owner-Builder application on the owner's behalf?
   - If yes: The owner completes the authorization section within the Property Owner's Package, and the agent is entered as both Applicant and Agent in the online application.
-- Source: Laguna Beach Panel Upgrade E-Permit guide and Water Heater Replacement E-Permit guide, "Authorized Agent Requirements"; "If applying on behalf of an Owner-Builder" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: PU: Authorized Agent Requirements; WH: Authorized Agent Requirements (City handouts by code: `../sources/README.md`)
 
 ### Owner-Builder and contractor roles kept separate on the application
 
 - id: `laguna_owner_builder_applicant_consistency`
 - Scopes: Residential panel upgrade e-permit (to 400A / 2 meters); Residential interior water heater replacement e-permit; Residential reroof; Commercial reroof
 - What the City asks for: Two City rules, checked on the face of the application: a property owner cannot pull a permit on behalf of a contractor without an authorization letter, and a contractor is not listed on an Owner-Builder permit. An application naming both an Owner-Builder and a contractor is the common failure.
-- Source: Laguna Beach Panel Upgrade E-Permit guide and Water Heater Replacement E-Permit guide, "Important" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: PU: Important; WH: Important (City handouts by code: `../sources/README.md`)
 
 ### Correct addressing including unit numbers
 
 - id: `laguna_correct_addressing`
 - Scopes: Residential panel upgrade e-permit (to 400A / 2 meters); Residential interior water heater replacement e-permit
 - What the City asks for: The application carries the full site address and the unit number. The panel-upgrade guide goes further: a panel serving more than one address lists every property address it serves, not just the one where the panel hangs.
-- Source: Laguna Beach Panel Upgrade E-Permit guide, "Correct addressing, including all property addresses and unit numbers"; Water Heater Replacement E-Permit guide, "Correct addressing, including unit numbers" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: PU: "Correct addressing, including all property addresses…"; WH: Correct addressing, including unit numbers (City handouts by code: `../sources/README.md`)
 
 ### Utility approval documentation
 
 - id: `laguna_panel_utility_approval`
 - Scopes: Residential panel upgrade e-permit (to 400A / 2 meters)
 - What the City asks for: Upload one of the two, whichever utility serves the property: a Southern California Edison **Meter Spot**, or a San Diego Gas & Electric **Work Order**. The e-permit does not issue without one of them.
-- Source: Laguna Beach Panel Upgrade E-Permit guide, "Utility Approval Required" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: PU: Utility Approval Required (City handouts by code: `../sources/README.md`)
 
 ### Panel upgrade within the 400-amp, 2-meter e-permit scope
 
@@ -81,7 +81,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: The work is inside the e-permit scope and the checklist above is the whole packet.
   - If no: The work is outside the e-permit scope. It is not issuable as an e-permit; it goes in as a standard building permit application with plan review, and this express checklist does not describe what that submittal needs.
 - What the City asks for: "This permit is limited to residential main panel upgrades up to 400 amps and 2 meters. Work outside this scope may require additional permits, plan review, fees, or approvals." This is an eligibility gate, checked before anything else in the packet.
-- Source: Laguna Beach Panel Upgrade E-Permit guide, "Before You Apply" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: PU: Before You Apply (City handouts by code: `../sources/README.md`)
 
 ### Water heater replacement within the in-kind e-permit scope
 
@@ -91,47 +91,47 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: The work is inside the e-permit scope and the checklist above is the whole packet.
   - If no: The work is outside the e-permit scope. It is not issuable as an e-permit; it goes in as a standard permit application, and this express checklist does not describe what that submittal needs.
 - What the City asks for: The e-permit covers the in-kind replacement of a tank-type residential interior water heater in the same location, of the same type, size and rating as the unit being replaced. Anything else — a tankless conversion, a relocation, an exterior or garage-to-interior move, a capacity increase, a fuel change — is outside it.
-- Source: Laguna Beach Water Heater Replacement E-Permit guide, "Before You Apply" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: WH: Before You Apply (City handouts by code: `../sources/README.md`)
 
 ### Unit type stated in the application description
 
 - id: `laguna_water_heater_description_unit_type`
 - Scopes: Residential interior water heater replacement e-permit
 - What the City asks for: The description names the unit type — the City's own examples are "tank-type gas" and "tank-type electric." A description reading only "water heater replacement" is incomplete.
-- Source: Laguna Beach Water Heater Replacement E-Permit guide, "Checklist for a Complete Application" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: WH: Checklist for a Complete Application (City handouts by code: `../sources/README.md`)
 
 ### Interior location of the water heater notated on the application
 
 - id: `laguna_water_heater_interior_location`
 - Scopes: Residential interior water heater replacement e-permit
 - What the City asks for: The application says where inside the dwelling the unit sits — the closet, hall, laundry room or interior garage wall. The e-permit is an interior-replacement permit, so the stated location is what establishes eligibility.
-- Source: Laguna Beach Water Heater Replacement E-Permit guide, "Notate the interior location of water heater on the application" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: WH: "Notate the interior location of water…" (City handouts by code: `../sources/README.md`)
 
 ### Reroof application using the City's standard description format
 
 - id: `laguna_reroof_application_description`
 - Scopes: Residential reroof; Commercial reroof
 - What the City asks for: The City publishes the exact description text to copy onto the application, swapping in the project's own details: "Tear off and reroof with GAF Timberline composition shingles ESR-1475 (Color: Charcoal Gray): 2811 SF. (1) layer of synthetic underlayment. *No light or white colors in Laguna Beach* CO/Smoke Detectors Required* Sheathing Inspection Required * Class A Fire Rated Materials Required". A complete description therefore names: tear-off or overlay, manufacturer and product, the evaluation report number, the color, the roof area in square feet, the number and type of underlayment layers, and the four standard notes. The COLOR NAME is what the Building counter needs at intake, because Planning approves the color itself and the technician has nothing to forward without a name. City permit staff, 2026-09-01: "they need ESR for roofing material, need name of color for planning." A description reading "color: TBD" is incomplete on that ground, and she confirmed it happens often.
-- Source: Laguna Beach Reroofing guide, "3 Steps to Apply" and "Standard Description Example" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: RR: 3 Steps to Apply; Standard Description Example (City handouts by code: `../sources/README.md`)
 
 ### Reroof site plan
 
 - id: `laguna_reroof_site_plan`
 - Scopes: Residential reroof; Commercial reroof
-- Source: Laguna Beach Reroofing guide, "3 Steps to Apply"; "Gather Materials" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: RR: 3 Steps to Apply; Gather Materials (City handouts by code: `../sources/README.md`)
 
 ### Roof specifications
 
 - id: `laguna_reroof_roof_specifications`
 - Scopes: Residential reroof; Commercial reroof
-- Source: Laguna Beach Reroofing guide, "3 Steps to Apply"; "Gather Materials" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: RR: 3 Steps to Apply; Gather Materials (City handouts by code: `../sources/README.md`)
 
 ### Third-party evaluation report number from an approved testing agency
 
 - id: `laguna_reroof_evaluation_report_number`
 - Scopes: Residential reroof; Commercial reroof
 - What the City asks for: "A third party verified evaluation report number from an approved testing agency is required (Example: ICC, PRI, UL product IQ, QAI, IAPMO, etc.)." The number appears in the application description alongside the product — the City's own example is "GAF Timberline composition shingles ESR-1475".
-- Source: Laguna Beach Reroofing guide, note under "Standard Description Example" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: RR: Standard Description Example (City handouts by code: `../sources/README.md`)
 
 ### Coastal Development Permit Exemption and 10-working-day appeal period
 
@@ -139,7 +139,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Scopes: Residential reroof; Commercial reroof
 - Site condition: The site is in the Coastal Commission appeal jurisdiction.
 - What the City asks for: The parcel is in the City's Coastal Appealable Area. File a Coastal Development Permit Exemption and wait out the 10-working-day appeal period; the reroof permit does not issue inside that window. The City directs applicants to confirm the zone on the Laguna Beach Public GIS Map Viewer.
-- Source: Laguna Beach Reroofing guide, "Coastal Appealable & Deferred Area": "Coastal Appealable Area: file a CDP Exemption and wait out a 10 working day appeal" (https://gis.lagunabeachcity.net/Html5Viewer/index.html?viewer=LagunaBeachPublicGIS)
+- Source: RR: Coastal Appealable & Deferred Area (City handouts by code: `../sources/README.md`)
 
 ### Coastal Commission Appendix B filing in the Deferred Certification Zone (Planning lane pointer)
 
@@ -148,21 +148,22 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Checked against: the City permit record, not the plan set
 - Site condition: The site is in an area of deferred certification (the Coastal Commission issues the CDP).
 - What the City asks for: The parcel is in a Deferred Certification Zone, which is under the direct jurisdiction of the State rather than the City. All Appendix B forms and the application fees go directly to the California Coastal Commission, not to Laguna Beach. Planning looks at every reroof, so the route determination is where the filing is recorded. The applicant must not wait for it to move through Building intake.
-- Source: Laguna Beach Reroofing guide, "Coastal Appealable & Deferred Area": "Deferred Certification Zone: This is under the direct jurisdiction of the State. Complete and submit all Appendix B forms and send the required application fees directly to the California Coastal Commission"; a Planning requirement, not a Building one (https://www.coastal.ca.gov/)
+- Source: RR: Coastal Appealable & Deferred Area (City handouts by code: `../sources/README.md`)
+- Also cited: a Planning requirement, not a Building one (https://www.coastal.ca.gov/)
 
 ### Reroof submittal sets and intake channel
 
 - id: `laguna_reroof_submittal_sets`
 - Scopes: Residential reroof; Commercial reroof
 - What the City asks for: The guide states two sets in person or one digital set online, then overrides itself with a dated note: as of 2026-06-23 all reroof permits are issued in person at the counter. Treat the counter-only note as current, and treat both as process routing with a shelf life — verify with the Building Division before repeating it.
-- Source: Laguna Beach Reroofing guide, "3 Steps to Apply"; "Submit Documents: Submit (2) sets in person or (1) digital set online"; and the dated note "As of 6/23/26, all reroof permits are issued in person at the counter" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: RR: 3 Steps to Apply (City handouts by code: `../sources/README.md`)
 
 ### Licensed contractor required on commercial reroof permits
 
 - id: `laguna_commercial_reroof_licensed_contractor`
 - Scopes: Commercial reroof
 - What the City asks for: There is no Owner-Builder path on a commercial property reroof. An application filed by an Owner-Builder for a commercial property is not issuable as filed.
-- Source: Laguna Beach Reroofing guide, "Applicant Requirements": "Commercial Properties: Permits will only be issued to a licensed contractor" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: RR: Applicant Requirements (City handouts by code: `../sources/README.md`)
 
 ## Due before the permit issues
 
@@ -173,7 +174,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Applies when: Is a licensed contractor pulling this permit, rather than the property owner as an Owner-Builder?
   - If yes: The contractor's current City business license is on file or submitted with the application.
 - What the City asks for: The contractor holds a current Laguna Beach business license, issued in the same name as the CSLB record. The Building Permit Application form states the rule for every building permit and extends it past the general contractor: "All contractors, including subcontractors, will need to obtain a city business license pursuant to section 5.08.200 of the Laguna Beach Municipal Code." It is due at ISSUANCE, not at submittal. City permit staff ruled this on 2026-09-01: Laguna issues these simple permits only at the counter, and the technician asks for the license there. An applicant who cannot produce one is sent to the Finance counter, which is where the license is verified. Its absence therefore never makes a submittal incomplete.
-- Source: Laguna Beach Panel Upgrade E-Permit guide and Water Heater Replacement E-Permit guide, "Contractors to possess a current city business license"; Reroofing guide, "Contractors: Must have a valid City Business License matching CSLB records"; Building Permit Application form, contractor block ("CONTRACTOR (As Shown on License)… License #… Class") and printed note "City Business License required. All contractors, including subcontractors, will need to obtain a city business license pursuant to section 5.08.200 of the Laguna Beach Municipal Code" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: PU: "Contractors to possess a current city…"; WH; RR; BPA: Contractor (City handouts by code: `../sources/README.md`)
 
 ### Authorization letter for an agent applying for a contractor
 
@@ -183,7 +184,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: Upload the authorization letter on company letterhead with the agent's name, the license holder's printed name, signature and date, and the CSLB license number.
   - If no: No authorization letter is submitted when the license holder files the application directly.
 - What the City asks for: The letter is on company letterhead and carries four things: the name of the authorized agent, the license holder's printed name, the license holder's signature and date, and the CSLB license number. It is due at ISSUANCE, not at submittal. City permit staff ruled this on 2026-09-01: Laguna issues these simple permits only at the counter, so the technician collects the letter when the permit issues. Its absence never makes a submittal incomplete.
-- Source: Laguna Beach Panel Upgrade E-Permit guide and Water Heater Replacement E-Permit guide, "Authorized Agent Requirements"; Reroofing guide, "Authorized Agent (contractor): Must provide an authorization letter on company letter head" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: PU: Authorized Agent Requirements; WH: Authorized Agent Requirements; RR (City handouts by code: `../sources/README.md`)
 
 ### Waste Management Plan and security deposit for tear-off reroofs
 
@@ -193,7 +194,8 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: A tear-off requires the Waste Management Plan and the separate security deposit, by check or cash, under LBMC 7.19.
   - If no: An overlay with no tear-off is expressly exempt: no Waste Management Plan and no security deposit.
 - What the City asks for: Two deliverables, not one: the Waste Management Plan, and a separate security deposit paid by check or cash. The City's Solid Waste Division administers the C&D requirements at (949) 464-6677 or Recycle@LagunaBeachCity.net; deposit amounts changed effective 2026-07-01, so read the current fee schedule rather than quoting a figure. Both are due at ISSUANCE, not at submittal. City permit staff ruled this on 2026-09-01: the Solid Waste Division takes the plan and the deposit at a different counter, the deposit is paid in cash or by check there, and Laguna issues reroof permits only in person. Their absence never makes a submittal incomplete. A PARTIAL reroof is still a reroof: the City files it as a Residential - Reroof permit, and the guide's only exemption is "no tear-off". Whether LBMC 7.19 itself exempts a small project by size or valuation is not in our sources: UNSETTLED, confirm with the Solid Waste Division. Never treat a small tear-off as exempt on our own reading.
-- Source: Laguna Beach Reroofing guide, "Rules & Color Restrictions": "Submit a Waste Management Plan and separate security deposit (check or cash) for tear-off reroofs, per Municipal Code 7.19 (exempt if no tear-off)"; LBMC Ch. 7.19, Construction and Demolition Waste Disposal; § 7.19.050 submission of waste management plan, § 7.19.070 security deposit (https://ecode360.com/42886987)
+- Source: RR: Rules & Color Restrictions (City handouts by code: `../sources/README.md`)
+- Also cited: LBMC Ch. 7.19, Construction and Demolition Waste Disposal; § 7.19.050 submission of waste management plan, § 7.19.070 security deposit (https://ecode360.com/42886987)
 
 ### Materials and colors approved before permit issuance
 
@@ -201,4 +203,4 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Scopes: Residential reroof; Commercial reroof
 - Checked against: the City permit record, not the plan set
 - What the City asks for: An issuance gate, not a packet item: the City approves the submitted materials and colors before the permit issues. Planning does that approving — City permit staff, 2026-09-01: "Planning reviews/approves color samples" — and it judges the material details and the color samples against the photographs the City publishes at the end of its reroofing guide: light roof colors to avoid, acceptable and not-acceptable shingle colors, metal roofs (acceptable with a matte finish), and acceptable and not-acceptable flat-roof membrane colors.
-- Source: Laguna Beach Reroofing guide, "Overview": "Materials and colors must be approved prior to permit issuance", and the color guide at the end of the packet; the photographs of light roof colors to avoid, acceptable and not-acceptable shingle colors, metal roofs, and acceptable and not-acceptable flat-roof membrane colors (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: RR: Overview (City handouts by code: `../sources/README.md`)

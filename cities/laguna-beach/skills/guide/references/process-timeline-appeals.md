@@ -51,10 +51,20 @@ process page and application list (`../../city-website/references/planning-appli
    say this (the City source document (not included in this plugin)). UNSETTLED for
    pre-July files; confirm with the planner. The City's process page still says "six months"; that
    is out of date.
-7. **Staking (story poles).** Design Review: poles and ribbons showing the full building, certified by
-   a licensed surveyor or civil engineer, at least 21 calendar days before the first hearing; ADR: 14
-   days, only if the Director requires staking; re-staking for redesign: 14 days. Poles come down
-   within 20 days after the final decision (25.05.040(C)(2)). Zone Clearance has no staking.
+7. **Staking (story poles).** Design Review: poles and ribbons showing the full building, in place and
+   certified at least 21 calendar days before the first hearing; ADR: 14 days, only if the Director
+   requires staking; re-staking for redesign: 14 days. Poles come down within 20 days after the final
+   decision (25.05.040(C)(2)). Zone Clearance has no staking.
+   **Who may certify the staking:** the location and height of the poles (what the City's "Certified
+   Staking Plan" shows) "must be certified as accurate by a registered land surveyor or registered
+   civil engineer licensed to conduct land surveys in the State of California" (25.05.040(C)(2)(a)).
+   The applicant, a relative, or anyone with a financial interest in the property or the project may
+   not certify it, even if licensed.
+   Under the Land Surveyors' Act (Bus. & Prof. Code 8731) a civil engineer may survey only if licensed
+   on or before January 1, 1982; one licensed later needs a land surveyor license. The state Board
+   (BPELSG) puts the cutoff at civil engineer license number C 33965 and lower. So: any licensed land
+   surveyor (PLS, or LS number), or a civil engineer with an RCE number of C 33965 or lower. Read
+   `lookup_code("B&P Code § 8731")` to quote it; 8726 says what counts as land surveying.
 8. **Notice.** Mailed at least 21 calendar days before a Design Review hearing, 14 days before an ADR
    hearing, 10 days for most others, to owners within 300 ft, tenants within 100 ft, and HOAs within
    300 ft (25.05.065(D)). Posted in three public places, including the site, at least 10 days before
