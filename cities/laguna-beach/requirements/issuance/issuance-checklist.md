@@ -26,7 +26,7 @@ These items come after Building plan check approval and before the permit issues
 | 9 | Engineer signature on each applicable page of plans | Not stated by the City | Decided from the project scope |
 | 10 | Geotechnical Engineer signature on grading and foundation plans | ONLY WHEN SCOPE REQUIRES A GEOTECHNICAL REPORT (SOILS) | Decided from the project scope |
 | 11 | Geotechnical Soils Report approved by the City's consultant (3rd party review) | TBD BY PLANS EXAMINER | The plans examiner decides |
-| 12 | Record of Survey | IMPROVEMENT WITHIN 3' OF PL, ALL NEW CONSTRUCTION | Decided from the project scope |
+| 12 | Record of Survey | IMPROVEMENT WITHIN 3' OF PL, ALL NEW CONSTRUCTION | The plans examiner decides |
 | 13 | Construction Staging Plan and Affidavit (includes neighbor notification process) | NEW CONSTRUCTION (ALWAYS); SOME LARGE ADDITIONS (TBD BY PLANS EXAMINER) | The plans examiner decides |
 | 14 | Assessor set of plans (old submittal red line set accepted) | ONLY APPLIES TO PAPER SUBMITTALS | Decided from the project scope |
 

@@ -11,7 +11,7 @@
 import { ALTERATION_EXTENTS, ICC_BVD, ICC_BVD_EDITIONS, ICC_CONSTRUCTION_TYPES, ICC_OCCUPANCY_GROUPS, ICC_FLAG_BAND, compareToIcc, defaultIccOccupancy, iccLineMath, iccOccupancyRow, normalizeConstructionType, iccValuation, validateIccMinimum, valuationFromArea } from './icc-bvd.mjs';
 
 // ── Cities with an authored fee schedule ──
-export const FEE_CITIES = ['laguna-beach', 'buena-park', 'newport-beach', 'costa-mesa', 'anaheim', 'los-altos-hills', 'stanislaus-county', 'denver', 'corona', 'orange', 'lancaster', 'yorba-linda', 'hermosa-beach'];
+export const FEE_CITIES = ['laguna-beach', 'buena-park', 'newport-beach', 'costa-mesa', 'anaheim', 'los-altos-hills', 'stanislaus-county', 'denver', 'corona', 'orange', 'lancaster', 'yorba-linda', 'hermosa-beach', 'frisco-co', 'la-county', 'los-alamitos', 'orange-county', 'la-mirada', 'santa-clarita', 'huntington-beach', 'laguna-niguel', 'marina', 'san-clemente', 'thousand-oaks', 'las-vegas', 'clark-county', 'north-las-vegas', 'boulder-city', 'mesquite', 'henderson', 'union-city', 'livermore', 'oakland', 'hayward', 'new-rochelle', 'new-york-city', 'el-cerrito', 'burbank', 'los-angeles', 'calabasas', 'beverly-hills', 'charleston-sc', 'charleston-county-sc', 'mount-pleasant-sc', 'boston', 'cambridge'];
 
 // ── ICC Building Valuation Data: the full table lives in icc-bvd.mjs ──
 export { valuationFromArea };
@@ -36,9 +36,10 @@ export const FEE_CAPTURE_BUILT_INS = {
   occupancy_group: { field: 'occupancy', kind: 'choice', label: 'Occupancy group of the new area (cover sheet code data)', choices: ICC_OCCUPANCY_GROUPS, normalize: iccOccupancyRow, feeds: 'icc_valuation' },
   icc_new_area_sqft: { field: 'iccNewAreaSqft', kind: 'number', label: 'New enclosed floor area at that occupancy (not garage, deck or porch)', unit: 'sq ft', feeds: 'icc_valuation' },
   icc_garage_area_sqft: { field: 'iccGarageAreaSqft', kind: 'number', label: 'New private garage or carport area', unit: 'sq ft', feeds: 'icc_valuation' },
+  icc_porch_area_sqft: { field: 'iccPorchAreaSqft', kind: 'number', label: 'New porch area (its footprint)', unit: 'sq ft', feeds: 'icc_valuation' },
   icc_conversion_area_sqft: { field: 'iccConversionAreaSqft', kind: 'number', label: 'Existing non-habitable area converted to habitable space', unit: 'sq ft', feeds: 'icc_valuation' },
   icc_hardscape_area_sqft: { field: 'iccHardscapeAreaSqft', kind: 'number', label: 'Total hardscape area of site work on this application', unit: 'sq ft', feeds: 'icc_valuation' },
-  icc_alteration_area_sqft: { field: 'iccAlterationAreaSqft', kind: 'number', label: 'Existing floor area a remodel, or an ADU or JADU inside existing living space, works on (not new or converted area)', unit: 'sq ft', feeds: 'icc_valuation' },
+  icc_alteration_area_sqft: { field: 'iccAlterationAreaSqft', kind: 'number', label: 'Existing floor area a remodel or tenant improvement, or an ADU or JADU inside existing living space, works on (not new or converted area)', unit: 'sq ft', feeds: 'icc_valuation' },
   alteration_extent: { field: 'alterationExtent', kind: 'choice', label: 'Extent of the remodel (minor, medium, major, full)', choices: ALTERATION_EXTENTS, feeds: 'icc_valuation' },
   is_combination_permit: { field: 'isCombinationPermit', kind: 'boolean', label: 'Combination M/E/P permit' },
 };
@@ -498,6 +499,7 @@ function validatePlanReviewOptions(building, permitTypes) {
   if (building.plan_review_exempt_through_valuation !== undefined &&
       typeof building.plan_review_exempt_through_valuation !== 'number')
     throw new Error('building.plan_review_exempt_through_valuation must be numeric');
+  validatePlanReviewSchedule(building.plan_review_schedule);
   for (const [permitType, cfg] of Object.entries(permitTypes ?? {})) {
     if (cfg?.label !== undefined && (typeof cfg.label !== 'string' || !cfg.label.trim()))
       throw new Error(`permit_types.${permitType}.label must be a non-empty string`);
@@ -515,6 +517,43 @@ function validatePlanReviewOptions(building, permitTypes) {
       if (!Array.isArray(lineIds) || lineIds.some((id) => typeof id !== 'string'))
         throw new Error(`permit_types.${permitType}.surcharge_bases.${surchargeId} must be a list of fee line ids`);
     }
+  }
+}
+
+/** `unresolved_bands`: valuation ranges an adopted table leaves unpriced; each needs a note. */
+function validateUnresolvedBands(bands, path) {
+  for (const band of bands ?? []) {
+    if ((band.from !== undefined && typeof band.from !== 'number') ||
+        (band.up_to !== null && typeof band.up_to !== 'number') || !band.note)
+      throw new Error(`${path}.unresolved_bands entries require numeric/null bounds and a note`);
+  }
+}
+
+/** The band a valuation falls in, or undefined. */
+function unresolvedBandFor(bands, valuation) {
+  return (bands ?? []).find((band) =>
+    valuation > (band.from ?? 0) && (band.up_to === null || valuation <= band.up_to));
+}
+
+/** `building.plan_review_schedule`: plan review priced from the city's own valuation table. */
+function validatePlanReviewSchedule(schedule) {
+  if (schedule === undefined) return;
+  if (schedule?.method !== 'stepped' || !Array.isArray(schedule.brackets) || !schedule.brackets.length)
+    throw new Error('building.plan_review_schedule must be method stepped with brackets');
+  for (const bracket of schedule.brackets) {
+    if (typeof bracket?.floor !== 'number' || (bracket.up_to !== null && typeof bracket.up_to !== 'number') ||
+        typeof bracket.base !== 'number' || typeof bracket.per !== 'number' || typeof bracket.unit !== 'number')
+      throw new Error('building.plan_review_schedule brackets require numeric floor, base, per, unit and a numeric/null up_to');
+  }
+  validateUnresolvedBands(schedule.unresolved_bands, 'building.plan_review_schedule');
+  // A valuation between two brackets would otherwise price at the top bracket.
+  for (let i = 1; i < schedule.brackets.length; i++) {
+    const gapFrom = schedule.brackets[i - 1].up_to;
+    const gapTo = schedule.brackets[i].floor;
+    if (gapFrom === gapTo) continue;
+    if (gapFrom === null || gapFrom > gapTo ||
+        !(schedule.unresolved_bands ?? []).some((band) => (band.from ?? 0) <= gapFrom && band.up_to !== null && band.up_to >= gapTo))
+      throw new Error(`building.plan_review_schedule brackets must be ascending, with any gap (${gapFrom} to ${gapTo}) covered by an unresolved band`);
   }
 }
 
@@ -565,11 +604,7 @@ export function validateFeeSchedule(input) {
   if (m === 'stepped' && !obj.building.permit_fee.brackets?.length)
     throw new Error('stepped permit_fee missing brackets');
   validatePermitFeeOptions(obj.building.permit_fee);
-  for (const band of obj.building.permit_fee.unresolved_bands ?? []) {
-    if ((band.from !== undefined && typeof band.from !== 'number') ||
-        (band.up_to !== null && typeof band.up_to !== 'number') || !band.note)
-      throw new Error('building.permit_fee.unresolved_bands entries require numeric/null bounds and a note');
-  }
+  validateUnresolvedBands(obj.building.permit_fee.unresolved_bands, 'building.permit_fee');
   if (m === 'area_band') {
     const pf = obj.building.permit_fee;
     if (!pf.area_tables || typeof pf.area_tables !== 'object')
@@ -830,6 +865,7 @@ const RESIDENTIAL_TYPES = new Set([
   'remodel',
   'residential-remodel',
   'residential-addition',
+  'kitchen-bath-remodel',
 ]);
 
 export function normalizePermitType(value) {
@@ -930,7 +966,7 @@ function inferredScopes(permitType, inputs) {
     for (const scope of ['jadu', 'new_residential_unit', 'new_floor_area', 'construction_demolition']) scopes.add(scope);
   } else if (permitType === 'addition') {
     for (const scope of ['addition', 'new_floor_area', 'construction_demolition']) scopes.add(scope);
-  } else if (permitType === 'remodel') {
+  } else if (permitType === 'remodel' || permitType === 'kitchen-bath-remodel') {
     for (const scope of ['remodel', 'construction_demolition']) scopes.add(scope);
   } else if (permitType === 'commercial-ti') {
     for (const scope of ['commercial_tenant_improvement', 'remodel', 'construction_demolition']) scopes.add(scope);
@@ -938,6 +974,10 @@ function inferredScopes(permitType, inputs) {
     for (const scope of ['reroof', 'construction_demolition']) scopes.add(scope);
   } else if (permitType === 'solar') {
     scopes.add('residential_solar');
+  } else if (permitType === 'restaurant-ti') {
+    // Its own scope, so a schedule can price restaurant work without reaching the
+    // commercial-ti lines that key on commercial_tenant_improvement or remodel.
+    scopes.add('restaurant_tenant_improvement');
   } else if (permitType === 'commercial-solar') {
     scopes.add('commercial_solar');
   } else if (permitType === 'swimming-pool') {
@@ -1342,7 +1382,8 @@ function issuanceLine(b, ptCfg, rawPermitCount, buildingFeeAtIntake) {
 /**
  * The valuation a record is priced on. The applicant's figure whenever one is
  * stated; a schedule whose ICC rule says `prices_on: higher` raises it to the
- * ICC figure. With no applicant figure the ICC figure fills in, so the estimate
+ * ICC figure, and `prices_on: table` always prices on the city's table figure.
+ * With no applicant figure the ICC figure fills in, so the estimate
  * keeps moving; the applicant can replace it with their own. With no ICC rule,
  * the area at the ICC rate stands in. `icc` and `valuationCheck` carry the
  * comparison the Fees tab shows.
@@ -1366,7 +1407,9 @@ function resolveValuation(schedule, inputs, permitType) {
       valuation: icc.total,
       valuationSource: applicant > 0 ? 'icc_floor' : 'derived',
       valuationBasisNote: applicant > 0
-        ? `The applicant valuation (${formatDollars(applicant)}) is below the city's ICC minimum, which the city applies, so the estimate uses ${priced}.`
+        ? (schedule.valuation.minimum_icc_bvd.prices_on === 'table'
+          ? `The city values this work from its own table, not the applicant's figure (${formatDollars(applicant)}), so the estimate uses ${priced}.`
+          : `The applicant valuation (${formatDollars(applicant)}) is below the city's ICC minimum, which the city applies, so the estimate uses ${priced}.`)
         : `No valuation was given, so the estimate uses the ICC figure: ${priced}. The applicant can give their own valuation to replace it.`,
       icc,
       valuationCheck,
@@ -1457,8 +1500,7 @@ export function calcFees(schedule, rawInputs) {
   const ptCfg = schedule.permit_types?.[permitType];
   const buildingOwner = b.owner_division;
   const scopedOnly = ptCfg?.building_fee_rule === 'scope_addons_only';
-  const unresolvedBuildingBand = (b.permit_fee.unresolved_bands ?? []).find((band) =>
-    valuation > (band.from ?? 0) && (band.up_to === null || valuation <= band.up_to));
+  const unresolvedBuildingBand = unresolvedBandFor(b.permit_fee.unresolved_bands, valuation);
   const publishedBuildingRows = Array.isArray(b.permit_fee.published_rows)
     ? b.permit_fee.published_rows
     : [];
@@ -1591,7 +1633,13 @@ export function calcFees(schedule, rawInputs) {
     const planRate = ptCfg?.plan_review_pct ?? b.plan_review_pct;
     const planReviewCharged = planRate > 0 &&
       !(typeof b.plan_review_exempt_through_valuation === 'number' && valuation <= b.plan_review_exempt_through_valuation);
-    if (planReviewCharged) {
+    const planSchedule = b.plan_review_schedule;
+    if (planSchedule && ptCfg?.plan_review_pct !== 0) {
+      const planLine = { id: 'plan_review', label: 'Plan review (valuation table)', cite: planSchedule.cite, ownerDivision: buildingOwner };
+      const unresolvedPlanBand = unresolvedBandFor(planSchedule.unresolved_bands, valuation);
+      if (unresolvedPlanBand) confirm.push({ ...planLine, note: unresolvedPlanBand.note });
+      else firm.push({ ...planLine, amount: steppedSchedule(valuation, planSchedule.brackets), tag: 'computable_now' });
+    } else if (planReviewCharged) {
       let planFee = round2(permitFee * planRate);
       if (b.plan_review_min) planFee = Math.max(planFee, b.plan_review_min);
       firm.push({ id: 'plan_review', label: `Plan review (${Math.round(planRate * 100)}% of permit fee)`, amount: planFee, tag: 'percent_of_base', cite: b.plan_review_cite, ownerDivision: buildingOwner });

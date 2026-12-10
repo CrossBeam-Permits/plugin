@@ -133,7 +133,7 @@
               "key": "geotechnical_study",
               "title": "Geological, soils, or geotechnical study",
               "required": "conditional",
-              "detail": "trigger: vacant and oceanfront sites. This application folds the bluff-edge content into this item: coastal bluff lots identify the bluff edge location (Land Use Element Definitions 101 and 102), any geologic hazards, any necessary mitigation measures, and statements that the site is suitable and the development will be safe from geologic hazard for its economic life. For development on oceanfront bluffs the report includes slope stability analyses and estimates of the long-term average bluff retreat or erosion rate over the expected life of the development. A licensed professional Engineering Geologist or Geotechnical Engineer prepares and signs it."
+              "detail": "trigger: vacant and oceanfront sites (both: not a vacant inland lot). This application folds the bluff-edge content into this item: coastal bluff lots identify the bluff edge location (Land Use Element Definitions 101 and 102), any geologic hazards, any necessary mitigation measures, and statements that the site is suitable and the development will be safe from geologic hazard for its economic life. For development on oceanfront bluffs the report includes slope stability analyses and estimates of the long-term average bluff retreat or erosion rate over the expected life of the development. A licensed professional Engineering Geologist or Geotechnical Engineer prepares and signs it."
             },
             {
               "key": "hydraulic_report",
@@ -259,7 +259,7 @@
               "key": "geotechnical_study",
               "title": "Geological, soils, or geotechnical study",
               "required": "conditional",
-              "detail": "trigger: vacant and oceanfront sites. A licensed professional Engineering Geologist or Geotechnical Engineer prepares and signs it."
+              "detail": "trigger: vacant and oceanfront sites (both: not a vacant inland lot). A licensed professional Engineering Geologist or Geotechnical Engineer prepares and signs it."
             },
             {
               "key": "hydraulic_report",
@@ -761,7 +761,7 @@
               "key": "geotechnical_study",
               "title": "Geological, soils, or geotechnical study",
               "required": "conditional",
-              "detail": "trigger stated by the City: vacant and oceanfront sites. A licensed professional Engineering Geologist or Geotechnical Engineer prepares and signs it."
+              "detail": "trigger stated by the City: vacant and oceanfront sites (both: not a vacant inland lot). A licensed professional Engineering Geologist or Geotechnical Engineer prepares and signs it."
             },
             {
               "key": "hydraulic_report",
@@ -1014,7 +1014,7 @@
               "key": "geotechnical_study",
               "title": "Geological, soils, or geotechnical study",
               "required": "conditional",
-              "detail": "trigger: vacant and oceanfront sites. A licensed professional Engineering Geologist or Geotechnical Engineer prepares and signs it."
+              "detail": "trigger: vacant and oceanfront sites (both: not a vacant inland lot). A licensed professional Engineering Geologist or Geotechnical Engineer prepares and signs it."
             },
             {
               "key": "hydraulic_report",
@@ -1175,7 +1175,7 @@
               "key": "design_review_application",
               "title": "Design Review Permit Application",
               "required": "conditional",
-              "detail": "item 3. The City states: \"Design Review Permit Application. Submit concurrent, if required.\" Do not decide from this file whether Design Review is required."
+              "detail": "item 3. The City states: \"Design Review Permit Application. Submit concurrent, if required.\""
             }
           ]
         },
@@ -1241,6 +1241,97 @@
       ]
     },
     {
+      "id": "lot-line-adjustment",
+      "title": "Lot Line Adjustment Application",
+      "source": "City of Laguna Beach Lot Line Adjustment Application, \"Updated July 2026\" (City doc 26467), the section headed APPLICATION SUBMITTAL REQUIREMENTS, items 1 through 7, the application form and the List of Exhibits A through E. Transcribed 2026-11-29.",
+      "when_to_file": "The City states the trigger on page 1: \"an application for Lot Line Adjustment ('LLA').\" Lot line adjustments are regulated by LBMC 21.08.030, which requires the application to be filed by the legal owner(s) of every parcel, drawn \"in a clear, legible and professional manner using conventional surveying or civil engineering techniques\" because the approved forms are recorded, and accompanied by \"an acceptable current title report, excerpt or lot book report that verifies the legal ownership of the parcels under consideration.\" The City states: \"Additional applications are required when an applicant requests additional entitlements, such as Coastal Development Permit.\"",
+      "sections": [
+        {
+          "heading": "APPLICATION AND FEES",
+          "sheet": null,
+          "items": [
+            {
+              "key": "lot_line_adjustment_application",
+              "title": "Lot Line Adjustment Application",
+              "required": "baseline",
+              "detail": "page 2: one block per parcel (address, APN, property owner, mailing address, phone, email) for every parcel the adjustment touches, and the owners' certification signed by the owners of each of those parcels. The form has no applicant block and no description box. The City files it through the Public Permit Portal and states \"Applications without the required application fees will not be accepted.\""
+            }
+          ]
+        },
+        {
+          "heading": "OWNERSHIP AND LEGAL DESCRIPTIONS",
+          "sheet": null,
+          "items": [
+            {
+              "key": "grant_deed",
+              "title": "Grant Deed",
+              "required": "baseline",
+              "detail": "item 2: \"A grant deed providing full, legal descriptions for the existing parcels.\" One deed per existing parcel unless one deed describes them all."
+            },
+            {
+              "key": "title_report",
+              "title": "Preliminary Title Report",
+              "required": "baseline",
+              "detail": "item 3: \"Not more than 30 calendar days old from the date the application will be submitted that identifies the legal description of property.\" LBMC 21.08.030 requires it to verify the legal ownership of the parcels under consideration, so it covers every parcel. This is the lot line adjustment's own requirement; the topographic-survey condition that governs a title report on other Planning applications does not apply here."
+            },
+            {
+              "key": "lla_legal_description",
+              "title": "Exhibit C, Legal Description",
+              "required": "baseline",
+              "detail": "item 4: the City's form completed with the names of the current record owners, the assessor parcel numbers, and the legal descriptions of the proposed parcels. The City asks for it typed, because it is one of the recorded documents."
+            }
+          ]
+        },
+        {
+          "heading": "LOT LINE ADJUSTMENT MAP AND SITE PLAN",
+          "sheet": null,
+          "items": [
+            {
+              "key": "lla_map",
+              "title": "Exhibit D, Lot Line Adjustment Map",
+              "required": "baseline",
+              "detail": "item 5: drawn in black ink on the 8 ½\" x 11\" form provided, clear and readable, showing at least: - map scale and north arrow (item 5a); - the location of the project site in relation to existing streets and the distance to the nearest cross-street, detailed enough for someone unfamiliar with the area to find it (item 5b); - the existing and proposed lot layout, with bearings and distances for all parcel lines: a heavy solid line for the project boundary, solid lines for proposed property lines, and light dashed lines for the existing property lines to be adjusted (item 5c); - a number for each parcel (Parcel 1, Parcel 2,...) and the net area of each parcel, net of easements that restrict surface use (item 5d)."
+            },
+            {
+              "key": "site_plan",
+              "title": "Exhibit E, Site Plan",
+              "required": "baseline",
+              "detail": "item 6: a second map with the information needed to check City ordinances, on the City's Exhibit E form or an equivalent sheet: - the location and width of all existing or proposed easements or rights-of-way, public or private, for roads, drainage, sewers or flood control, each labeled existing or proposed and naming the grantee (item 6a); - the location of any aboveground or underground structures, with distances from the proposed property lines to the structures; or, when no structure stands on a lot being adjusted, a note on the map saying so (item 6b)."
+            }
+          ]
+        },
+        {
+          "heading": "COMPANION APPLICATION",
+          "sheet": null,
+          "items": [
+            {
+              "key": "coastal_development_permit_application",
+              "title": "Coastal Development Permit Application",
+              "required": "conditional",
+              "detail": "item 7: \"The Lot Line Adjustment application must be submitted with a Coastal Development Permit application, appropriate fees, and a proper public hearing noticing package.\" The trigger is the coastal zone (LBMC 21.08.020 makes every development subject to the coastal development permit requirements of Chapter 25.07); the path step decides it from the site facts. The noticing package is due before the hearing, not at intake."
+            }
+          ]
+        },
+        {
+          "heading": "AFFIDAVIT AND EXHIBITS",
+          "sheet": null,
+          "items": [
+            {
+              "key": "affidavit",
+              "title": "Affidavit",
+              "required": "baseline",
+              "detail": "Exhibit A: the property owner signs and certifies the seven statements the City prints. Acceptable signatures are a wet signature (a scan is acceptable) or an authenticated electronic signature; a typed name alone is not sufficient."
+            },
+            {
+              "key": "gov_code_65940_checklist",
+              "required": "baseline",
+              "detail": "Exhibit B: the applicant signs the statement on the criteria for completeness, the statement on the completeness review procedure, and the certification on hazardous waste and substance sites (Government Code Section 65962.5). Screen it as one deliverable with three applicant signatures."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "wireless-facility-permit",
       "title": "Wireless Facility Permit Application",
       "source": "Wireless Facility Permit Application, Updated April 2026, §VIII REQUIREMENTS, printed pages 5–8 (A.1–A.18), and §I. Verified 2026-09-08. The source repeats A.1 for fees and A.2 for noticing; stable keys distinguish those separate rows.",
@@ -1253,7 +1344,7 @@
               "key": "wireless_facility_permit_application",
               "title": "Wireless Facility Permit Application",
               "required": "baseline",
-              "detail": "— A.1 and A.18: completed application/checklist, with applicable sections answered (explained N/A allowed) and owner affidavit/drawing disclosure, Exhibits B and C. Record the exhibits' evidence within this application. §III requests representative authorization when representative and applicant differ, and an operator engineering/maintenance contact."
+              "detail": "— A.1 and A.18: completed application/checklist, with applicable sections answered (explained N/A allowed) and owner affidavit/drawing disclosure, Exhibits B and C."
             },
             {
               "key": "fee_signal",
@@ -1456,7 +1547,7 @@
       "key": "revocable_encroachment_permit_application",
       "title": "Revocable Encroachment Permit Application",
       "required": "conditional",
-      "detail": "trigger as the City states it: a REP \"may allow minor construction in an otherwise unimproved, unused public right-of-way,\" limited to minor structures such as low fences and retaining walls, walkways, stairs, and construction incidental to landscape activities. The City states the REP is a discretionary approval by the Community Development Director following a noticed public hearing, and that the application itself requires a Design Review Permit Application."
+      "detail": "trigger as the City states it: a REP \"may allow minor construction in an otherwise unimproved, unused public right-of-way,\" limited to minor structures such as low fences and retaining walls, walkways, stairs, and construction incidental to landscape activities. The City states the REP is a discretionary approval by the Community Development Director following a noticed public hearing. The REP is an Administrative Design Review item (25.05.040(B)(3)(a)(viii)) that the City processes itself after intake; the applicant files a Design Review application with it only when other scope triggers Design Review or the REP is part of a DRB or Planning Commission project."
     },
     {
       "key": "sign_permit_application",

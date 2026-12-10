@@ -20,7 +20,7 @@ the mirrored pull is the City source document (not included in this plugin).
 
 ## Before you start
 
-- **Download and sign the Building Permit Application** before you start: http://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf — this type asks for the same signed form as every other building permit, and the City requires it signed before upload.
+- **Download and sign the Building Permit Application** before you start: https://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf — this type asks for the same signed form as every other building permit, and the City requires it signed before upload.
 - **Have the plans as a single PDF.** The Plans slot takes one file.
 - **Commercial building?** File **Fire Commercial Permit (191)** instead — see `submit-fire-commercial.md`.
 - **A portal account.** See `how-to-submit.md` → "Before any of this".
@@ -70,7 +70,7 @@ Two, both PDF, one file each:
 
 | Attachment | The City's description |
 |---|---|
-| Permit Application | Building Application — the signed [Building Permit Application PDF](http://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf) |
+| Permit Application | Building Application — the signed [Building Permit Application PDF](https://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf) |
 | Plans | Project Plans for Reviews |
 
 The City's written instruction on this step, condensed: submit all required
@@ -96,7 +96,7 @@ matter here:
 - **Fuel Modification or Fire Study** — Laguna is a very-high fire hazard severity zone city.
 - **Hydraulic/structural backup:** **Structural Calculations** (and the addendum), **Revised Structural Calculations**.
 - **Fire Plan Check Response** and the general **Plan Check Responses** slot — where you upload your answers to a correction letter on a resubmittal. Per-division response slots also exist for Building, Planning, Public Works, and Water Quality.
-- **Revision Form** and **Revised Permit Application** — for changes after submittal. The Revision Form slot's description is now a link to the Building Division's Applications & Forms page, https://www.lagunabeachcity.net/government/departments/community-development/building-permits/applications-forms, which is where the portal points you for the form. [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/190/0/0, attachment setup read through the portal's public API, as of 2026-10-26]
+- **Revision Form** and **Revised Permit Application** — for changes after submittal. The Revision Form slot's description now links the City's **Building Plan Revision** form directly, https://www.lagunabeachcity.net/home/showpublisheddocument/23603/639274900407100000 (it pointed to the Applications & Forms page before). [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/190/0/0, attachment setup read through the portal's public API, as of 2026-11-24]
 - **Health Approval** and **Hydrant Flow Report** — two slots the City added between 2026-10-19 and 2026-10-26. Both are optional, and the portal describes each only by its name. Two City rules use the same names. A project with a fire sprinkler system needs an LBFD Hydrant Flow Report from a water-purveyor flow test no more than 6 months old (LBMC Title 15 §15.01.070, amending NFPA 13 §28.1.3). A project with a food operation or another Environmental Health-regulated use needs Orange County Environmental Health approval (the City's 2026 building issuance-requirements checklist). The portal does not tie either slot to those rules, so ask the Building Division, (949) 497-0715, before telling an applicant a slot is required. [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/190/0/0, attachment setup read through the portal's public API, as of 2026-10-26]
 - **Miscellaneous** — the catch-all; it is the only slot that also takes images.
 - Inherited-boilerplate slots you can ignore unless they genuinely apply: **Roof Material Color Swatch**, **Mechanical Equipment Guide**, **WQMP**, **WELO Calculations/Report**, **Grading Plans**, **Survey**, **Energy Calculations**, **Asbestos Report**.
@@ -136,6 +136,6 @@ CONDUCTED IN PERSON AT THE BUILDING COUNTER." Plan on a counter trip to
 
 > **Next step:** file a Fire Residential Permit in the City's permit portal —
 > [Fire Residential Permit (type 190)](https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/190/0/0).
-> Have the signed [Building Permit Application](http://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf) and your plans ready as PDFs.
+> Have the signed [Building Permit Application](https://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf) and your plans ready as PDFs.
 > You'll need a portal account first — [registration guide](https://www.lagunabeachcity.net/home/showpublisheddocument/20625/638678768735230000).
 > Questions: Building Division (949) 497-0715.

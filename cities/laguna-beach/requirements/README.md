@@ -14,7 +14,7 @@ This is a completeness reference. It does not check the design against the build
 | Which Planning application to file | `planning/application-index.md` |
 | What a Planning application must include | `planning/<application>.md` |
 | How Planning intake judges a submittal; what it takes later | `planning/counter-practice.md` (data: `planning/counter-practice.json`) |
-| What a Building submittal must include | `building/<checklist>.md` (data: `building/checklists.json`) |
+| What a Building submittal must include | `building/<checklist>.md` (data: `building/checklists/<checklist>.json`, indexed by `building/checklists.json`) |
 | What the Building counter requires before it accepts an application; what waits for plan check | `building/counter-practice.md` (data: `building/counter-practice.json`) |
 | Which Building permit type to file; one plan set with separate applications; valuation; resubmittals | `building/permit-type-classification.md`, `building/submittal-structure.md`, `building/valuation.md`, `building/resubmittal-mechanics.md` |
 | Outside reviews (grading, fire, geotechnical, water quality) | `building/review-triggers.md` |
@@ -24,7 +24,7 @@ This is a completeness reference. It does not check the design against the build
 
 ## Building checklists
 
-- `building/residential.md` — New homes, additions, ADUs and major remodels (39 items)
+- `building/residential.md` — New homes, additions, ADUs and major remodels (40 items)
 - `building/interior-alterations.md` — Interior alterations (kitchen, bath, room remodel) (16 items)
 - `building/grading.md` — Grading permit (more than 20 cubic yards outside the footprint) (5 items)
 - `building/demolition.md` — Standalone demolition (6 items)
@@ -35,7 +35,7 @@ This is a completeness reference. It does not check the design against the build
 - `building/ev-charging.md` — EV charging stations (14 items)
 - `building/solar.md` — Residential solar (8 items)
 - `building/walls-fences.md` — Fences, block walls and retaining walls (13 items)
-- `building/staff-reported.md` — Other counter requirements reported by City staff (5 items)
+- `building/staff-reported.md` — Other counter requirements reported by City staff (6 items)
 - `building/site-improvements.md` — New decks and patio covers, hardscape, retaining walls and accessory structures (full review) (5 items)
 - `building/deferred-submittals.md` — Deferred submittals (roof trusses, elevator, fire sprinklers) (2 items)
 - `building/multi-unit.md` — Multi-unit residential (3 or more units) (13 items)
@@ -50,6 +50,7 @@ This is a completeness reference. It does not check the design against the build
 - `planning/variance.md` — Variance Application
 - `planning/sign-permit.md` — Sign Permit Application
 - `planning/revocable-encroachment-permit.md` — Revocable Encroachment Permit Application
+- `planning/lot-line-adjustment.md` — Lot Line Adjustment Application
 - `planning/wireless-facility-permit.md` — Wireless Facility Permit Application
 - `planning/filing-context.md` — existing applications and public-owner authorization
 

@@ -8,6 +8,7 @@ key_code_sections:
   - "PRC §30601 — Additional Commission-permit categories before LCP certification"
   - "PRC §30601.3 — Consolidated permit applications"
   - "14 CCR §13576-13577 — Maps and criteria for permit/appeal jurisdiction boundaries"
+  - "Gov. Code §66329(c) — Local ADU CDP decisions are not appealable under §30603"
 ---
 
 # Appealable Development Areas
@@ -32,6 +33,9 @@ Development approved by a coastal county that is not designated as the principal
 Any **major public works project** or **major energy facility**, regardless of location within the coastal zone.
 
 The Commission's adopted maps depict the §30603(a)(1)-(2) boundaries but do not replace the additional §30603(a)(3)-(5) tests. (14 CCR §13576)
+
+### Exception: ADU CDPs
+A local government's decision on a CDP application for an accessory dwelling unit under Gov. Code §66329(a) "is not subject to appeal under Section 30603", whatever the parcel's appeal geography. (Gov. Code §66329(c), AB 462, effective October 10, 2025.) Details and limits: `cdp-appeals.md`.
 
 ## Commission Permit Jurisdiction — §30519(b), §30601
 
@@ -59,5 +63,6 @@ For any project in a certified-LCP local government, whether a city or county:
 4. If on tidelands/submerged lands → **Commission original jurisdiction** (not just appeal)
 5. If it is a coastal-county approval, test the non-principal-use and residential-project qualifications in §30603(a)(4); do not assume every county action is appealable.
 6. If a major public works or energy project → **appealable under §30603(a)(5)**.
+7. If the local decision is on an ADU CDP under Gov. Code §66329(a) → **not appealable** to the Commission, even inside the mapped appeal area (§66329(c)).
 
 > City-specific appeal jurisdiction boundaries are in the city overlay skill. This file covers the state-level rules that define those boundaries.
