@@ -13,7 +13,8 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - id: `laguna_pool_building_permit_application`
 - Scopes: Pool or spa permit
 - What the City asks for: Submit the pool/spa's own Building Permit Application and state the valuation for this scope on that application.
-- Source: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Building Permit Application(s)": pool or spa is its own Building Permit Application with its own valuation; the primary source
+- Source: EP: Building Permit Application(s) (City handouts by code: `../sources/README.md`)
+- Also cited: City of Laguna Beach Building Division staff guidance
 - Note: Reported by City staff. It is not printed in a published City handout. Confirm with the Building Division.
 
 ### Pool or spa plan set for Building and Planning review

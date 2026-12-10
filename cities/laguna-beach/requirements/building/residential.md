@@ -13,14 +13,15 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - id: `laguna_separate_application_per_scope`
 - Scopes: Residential new dwelling; Residential addition; Accessory dwelling unit or JADU; Residential major remodel or structural alteration; Residential solar; New, extended or replaced deck, balcony or patio cover; Hardscape, flatwork, site stairs, or outdoor kitchen and site utilities; Engineered retaining wall; Detached accessory or storage structure, shed or container; Pool or spa permit; Minor mechanical, plumbing or temporary-power permit
 - What the City asks for: Laguna files one application per scope off one complete plan set, each with its own description and valuation. The baseline scopes are: new SFR/addition/remodel with site work and grading of 20 CY or less outside the building footprint; demolition; ADU/JADU; grading of more than 20 CY outside the building footprint; and pool/spa. Each ADU or JADU normally has its own permit, but a JADU may ride with the main house; main house + JADU + ADU is two applications. Demolishing a unit requires its own demolition permit; demo-only normally also needs a construction submittal on file or Building Official approval. GRADING TEST: count only grading OUTSIDE the building footprint, using the greater of cut or fill. More than 20 CY outside the footprint needs its own grading application, valuation, permit and plan submittal; 20 CY or less rides with construction. Grading inside the footprint never counts toward the 20 CY, though it still gets review and a fee. Apply the test in one of three cases. (1) The plans or application state the inside and outside quantities: apply the test to the outside quantity. Decide which case applies by reading the plans; never from a keyword. Shoring may issue with grading, but the plan checker decides which permit carries it. A house with an ADU may share one plan check but issues as two permits, one per address. POOL OR SPA: every pool or spa in the work is its own application with its own description and valuation, and the main application's description and valuation leave it out. A pool or spa drawn only as a future outline marked not part of this work, with no design, is not in this filing's scope. TEMPORARY POWER: temporary construction power is its own Electrical permit on the City's MEP application, one pole per parent permit, naming the permit it serves. Temporary power written into the main application's description is the same failure. Application pages may be combined into one PDF. A COVER NOTE IS NOT A FILING. A note on the cover or in the scope that a listed scope (a pool or spa, grading over 20 CY, demolition, an ADU, temporary power) is "under separate permit", "by others" or "separate application" does not file it. The City breaks every permit off this one plan set, so a listed scope drawn in this set has its application uploaded with this submittal. Work outside the list that the cover sends to its own or a deferred permit (site walls that ride with the house's site work, PV panels, fire sprinklers) is not asked for here. A listed scope already filed on its own Building record for this parcel counts as a named record and is compared the same way. When the City record for the named permit is available, compare its description with this filing's scope, the way a Planning record is compared: a grading record opened for another permit's work does not cover this filing's grading. On a pool/spa-only filing the grading split needs a STATED quantity of more than 20 CY outside the footprint apart from the pool and spa's own shell excavation, such as deck or terrace fill or cut for walls; the shell excavation rides with the pool application. Add the MEP application for temporary power when the packet shows it, and in grading case (2) the grading summary table.
-- Source: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Building Permit Application(s)"; Laguna Beach 2026 Building Requirement Sheet, GENERAL INFORMATION row 4 (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: EP: Building Permit Application(s) (City handouts by code: `../sources/README.md`)
+- Also cited: Laguna Beach 2026 Building Requirement Sheet, GENERAL INFORMATION row 4 (https://www.lagunabeachcity.net/departments/community-development/building-division)
 
 ### Each application's valuation covers its own scope and only its own scope
 
 - id: `laguna_unique_valuation_per_application`
 - Scopes: Residential new dwelling; Residential addition; Accessory dwelling unit or JADU; Residential major remodel or structural alteration; New, extended or replaced deck, balcony or patio cover; Hardscape, flatwork, site stairs, or outdoor kitchen and site utilities; Engineered retaining wall; Detached accessory or storage structure, shed or container
 - What the City asks for: The City settled the amount question on 2026-08-19: it computes its own minimum from the Occupancy Group, construction type and square footage of NEW square footage, and applies "either the city minimum or the valuation provided by the applicant, whichever of the two is higher."
-- Source: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Each permit application must include its own valuation" and "Checklist for a Complete Submittal" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: EP: Checklist for a Complete Submittal (City handouts by code: `../sources/README.md`)
 
 ### Planning approval completed before the Building submittal
 
@@ -30,7 +31,8 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Applies when: Does this project need any Laguna Beach Planning Division approval — design review, administrative design review, a coastal development permit, a variance, a conditional use permit, or a Zone Clearance for work that changes the exterior — before it can be built?
   - If yes: The Planning approval must already be granted when the Building application is filed. Include the approval and its conditions with the Building submittal.
 - What the City asks for: "Planning approval must be completed prior to Building submittal (if required)." Laguna sequences the lanes: the Building packet is filed after the Planning entitlement or design review is approved, not alongside it. A packet can carry affirmative evidence that an approval exists — a DRB or CDP reference, a conditions sheet, a plan-check redline naming the approved plans — and that evidence is supporting, never conclusive. No packet can show that no Planning record exists. A reroof is (B)(2)(e) exterior work (Administrative Design Review, not Design Review, when the roof is white or light colored and may glare — LBMC 25.05.040(B)(3)(a)(ix) — or when the roof changes dimension, square footage or pitch — (B)(3)(a)(x); Ord. 1732), and Planning reviews every reroof. Commercial interior work that changes the use or its intensity (retail to food, added seats) is not an interior-only (B)(2)(d) scope. Code 65850.5, 65850.7).
-- Source: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Before You Submit" and "Checklist for a Complete Submittal"; Laguna Beach Building Plan Review Services (06/08/2026): "Zoning/Planning approval, including the 14-day Design Review appeal period (if applicable), is required for all submittal plan reviews", and the OTC process: "Sign in for Zoning/Planning first (if applicable)" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: EP: Before You Submit; Checklist for a Complete Submittal (City handouts by code: `../sources/README.md`)
+- Also cited: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Before You Submit" and "Checklist for a Complete Submittal"; Laguna Beach Building Plan Review Services (06/08/2026): "Zoning/Planning approval, including the 14-day Design Review appeal period (if applicable), is required for all submittal plan reviews", and the OTC process: "Sign in for Zoning/Planning first (if applicable)" (https://www.lagunabeachcity.net/departments/community-development/building-division)
 
 ### ZPC description matches this Building filing
 
@@ -40,28 +42,28 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Applies when: Did this project receive a Laguna Beach Planning approval for THIS work, and does the Building application description match that record's description?
   - If yes: The descriptions are fairly close; proceed. Status on the record is the approval, not the form name.
 - What the City asks for: Where a Planning approval exists, it must be the Planning record for THIS work, not a sibling on the parcel. The counter compares descriptions: the cleared ZPC (or governing child) description against the Building application description. Fairly close is acceptable. Status on the record is the approval signal; a type or form name such as Zone Clearance Application is not an approval.
-- Source: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Before You Submit": "Plans must match approved Planning plans"; Laguna Beach Building Plan Check Submittal Requirements (2025), DESIGN REVIEW: "BPC plans must be consistent with the approved plans" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: EP: Before You Submit; Plans must match approved Planning plans; NM: Design Review (City handouts by code: `../sources/README.md`)
 
 ### Site or plot plan
 
 - id: `crc_site_plan`
 - Scopes: Residential new dwelling; Residential addition; Accessory dwelling unit or JADU; Residential major remodel or structural alteration
 - What the City asks for: The building official may waive or modify it for alteration or repair work.
-- Source: Laguna Beach New and Major Building Submittal Requirements (2025), "SITE/PLOT PLAN" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM: Site/Plot Plan (City handouts by code: `../sources/README.md`)
 
 ### Current code cycle stated on the cover sheet
 
 - id: `laguna_cover_sheet_code_cycle`
 - Scopes: Residential new dwelling; Residential addition; Accessory dwelling unit or JADU; Residential major remodel or structural alteration; New, extended or replaced deck, balcony or patio cover; Hardscape, flatwork, site stairs, or outdoor kitchen and site utilities; Engineered retaining wall; Detached accessory or storage structure, shed or container; Commercial new construction; Commercial addition; Commercial structural alteration; Commercial interior alteration (office, shop, hotel); Commercial or restaurant tenant improvement; Multi-unit residential addition; Multi-unit residential structural alteration, major remodel, or deck, balcony, stair or guard replacement
 - What the City asks for: The title or cover sheet states that the project complies with the codes in force on the Building application date. For an application received on or after 2026-01-01 that is the 2025 cycle, as the City prints it: the 2025 CBC, CRC, CMC, CPC and CEC; the 2025 California Green Building Standards Code; the 2025 California Energy Efficiency Standards; and City of Laguna Beach regulations and ordinances. Name the edition the plans state now and the sheet it is on.
-- Source: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Building Plan Set": "Include current code cycle on cover sheet"; Laguna Beach New and Major Building Submittal Requirements (2025), "PLAN INFORMATION" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: EP: Building Plan Set; NM: Plan Information (City handouts by code: `../sources/README.md`)
 
 ### Unlocked digital files
 
 - id: `laguna_unlocked_digital_files`
 - Scopes: Residential new dwelling; Residential addition; Accessory dwelling unit or JADU; Residential major remodel or structural alteration; New, extended or replaced deck, balcony or patio cover; Hardscape, flatwork, site stairs, or outdoor kitchen and site utilities; Engineered retaining wall; Detached accessory or storage structure, shed or container; Residential deferred submittal (roof trusses, elevator, fire sprinklers); Commercial or multi-unit deferred submittal (roof trusses, elevator, fire sprinklers)
 - What the City asks for: Every uploaded file opens without a password and carries no security restrictions. Laguna's E-Plan review stamps and marks up the PDFs, so a locked or permission-restricted file stops the review before it starts.
-- Source: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Checklist for a Complete Submittal": "Submit unlocked files without security restrictions or passwords" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: EP: Checklist for a Complete Submittal (City handouts by code: `../sources/README.md`)
 
 ### Structural calculations
 
@@ -71,7 +73,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Applies when: Does any part of this design depend on engineering rather than the prescriptive code tables — an engineered lateral system, a moment frame, a beam or header outside the span tables, manufactured trusses, a retaining wall, or a hillside or pile foundation?
   - If yes: Submit the signed structural calculations for those elements, and detail their results on the plans.
   - If no: A fully prescriptive design is carried on the drawings alone.
-- Source: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Additional Documents (If Required)" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: EP: Additional Documents (If Required) (City handouts by code: `../sources/README.md`)
 
 ### Soils report
 
@@ -91,7 +93,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: Submit the grading and drainage plans showing existing and proposed grades, earthwork quantities, and the drainage path to its point of discharge.
   - If no: No grading or drainage plan is submitted for work that moves no earth and leaves site drainage unchanged.
 - What the City asks for: Only grading outside the building footprint counts toward the 20 cubic yard line, using the greater of cut or fill. Either way, the earthwork, including grading inside the footprint, and the drainage it changes are drawn.
-- Source: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Additional Documents (If Required)" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: EP: Additional Documents (If Required) (City handouts by code: `../sources/README.md`)
 
 ### Erosion control plans
 
@@ -100,7 +102,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Applies when: Will the project leave soil exposed or stockpiled on the site — from grading, trenching, foundation excavation, or demolition?
   - If yes: Submit the erosion control plan showing the perimeter controls, inlet protection and stabilized access for the disturbed area.
   - If no: No erosion control plan is submitted for work that disturbs no soil.
-- Source: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Additional Documents (If Required)" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: EP: Additional Documents (If Required) (City handouts by code: `../sources/README.md`)
 
 ### Fire access plan
 
@@ -109,7 +111,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Applies when: Is this a new dwelling or ADU, or does the project change fire apparatus access, the driveway, the address or unit numbering, or the water supply and hydrant serving the site?
   - If yes: Submit the fire access plan showing apparatus access, driveway width and grade, turnaround, hydrant location and address visibility.
   - If no: No fire access plan is submitted where access, water supply and addressing are unchanged.
-- Source: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Additional Documents (If Required)" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: EP: Additional Documents (If Required) (City handouts by code: `../sources/README.md`)
 
 ### Construction staging plan
 
@@ -119,7 +121,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: Submit the scaled construction staging and management plan with the construction drawings, including on-site delivery, storage, parking, dumpster, toilet, traffic, erosion, fencing and emergency-access arrangements.
   - If no: No staging plan is submitted only when none of the published site triggers applies and the Building Official has not required one.
 - What the City asks for: The scaled staging/management program is submitted with the construction plans. Triggers include steep or hillside sites, narrow/tight access, tight road bends, a rear-lot crane from the street, a busy intersection, limited frontage or on-site storage, excessive grading/heavy equipment, or a Building Official determination that the project could affect the neighborhood or public.
-- Source: Laguna Beach Construction Staging Management handout, "When a staging program is required" and "Neighbor notification and the affidavit" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: CSM (City handouts by code: `../sources/README.md`)
 
 ### Water Quality Management Plan (WQMP)
 
@@ -140,7 +142,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: Staff look up the Planning record. Record the Planning call when it is clear (prescriptive or performative). Cover-sheet landscape area rides along as supporting evidence.
   - If no: Planning clearly did not call WELO for this work, and the packet does not state a landscape area that could meet a section 491(a) threshold. Omit. A rehabilitated landscape of 1,768.7 sq. ft. is below the 2,500 sq. ft. section 491(a)(2) threshold and is supporting context only.
 - What the City asks for: The published thresholds remain the legal context and match current MWELO at 23 CCR section 491(a), effective 2025-01-02 (the same state text was numbered section 490.1 before that amendment; section 490.1 is now General Provisions): (a)(1) a NEW CONSTRUCTION project — a new building with a landscape area, or another new landscape project — with a landscape area of 500 sq. ft. or more requiring a building permit, plan check or design review; (a)(2) a REHABILITATED LANDSCAPE project with a modified landscape area of 2,500 sq. ft. or more. Section 490.2(a)(41) defines landscape area as the irrigated planting, turf and water-feature areas only; it excludes building and structure footprints, hardscape, and non-irrigated areas. Section 491(b) lets any project at or under 2,500 sq. ft. of landscape area choose the prescriptive option in section 492 rather than the performance path.
-- Source: Laguna Beach Water Efficient Landscape Requirements Information Guide, Applicability (https://www.lagunabeachcity.net/home/showpublisheddocument/14294/638121479980870000)
+- Source: WELO (City handouts by code: `../sources/README.md`)
 
 ### Deferred submittals are identified on the cover sheet
 
@@ -150,7 +152,8 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: List the eligible deferred item on the cover sheet and state that it will be approved and permitted before framing inspection.
   - If no: No deferred-submittal schedule is demanded merely to say that nothing is deferred.
 - What the City asks for: Fire sprinklers, structural roof trusses and elevators may be legitimate deferred submittals. The cover sheet must identify each deferred item, and it must be submitted, approved and separately permitted before framing inspection. Life-safety items other than fire sprinklers and roof trusses are not eligible. The deferred package itself goes through full plan review when it arrives, never over-the-counter: the City lists roof trusses (for deferred submittal) and elevators among its full plan review submittal projects.
-- Source: Laguna Beach New and Major Building Submittal Requirements (2025), "Deferred Submittal"; Laguna Beach 2026 Building Requirement Sheet, GENERAL INFORMATION row 2; Laguna Beach Building Plan Review Services (06/08/2026), Plan Review Submittal Projects; Residential: "Roof Trusses (for deferred submittal)" and "Elevator" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM: Deferred Submittal (City handouts by code: `../sources/README.md`)
+- Also cited: Laguna Beach New and Major Building Submittal Requirements (2025), "Deferred Submittal"; Laguna Beach 2026 Building Requirement Sheet, GENERAL INFORMATION row 2; Laguna Beach Building Plan Review Services (06/08/2026), Plan Review Submittal Projects; Residential: "Roof Trusses (for deferred submittal)" and "Elevator" (https://www.lagunabeachcity.net/departments/community-development/building-division)
 
 ### Residential automatic-sprinkler documentation or a valid Laguna deferral
 
@@ -160,14 +163,15 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: Submit the sprinkler design or the Laguna deferred-submittal cover note committing to approval and a separate permit before framing inspection.
   - If no: No sprinkler documentation is required.
 - What the City asks for: Show the applicable sprinkler design or exception. The cover still states whether sprinklers exist and carries the notation "FIRE SPRINKLERS REQUIRED" when applicable. An ADU is exempt when the primary residence has no automatic sprinkler system: Government Code section 66314(d)(12) forbids conditioning an ADU permit on installing sprinklers that are not required for the primary dwelling, and LBMC 25.17.010(f)(3) (Urgency Ord.
-- Source: Laguna Beach New and Major Building Submittal Requirements (2025), "FIRE SPRINKLER PLANS (DEFERRED SUBMITTAL)" and "Deferred Submittal"; Laguna Beach 2026 Building Requirement Sheet, GENERAL INFORMATION row 2 (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM: Fire Sprinkler Plans (Deferred Submittal) (City handouts by code: `../sources/README.md`)
+- Also cited: Laguna Beach 2026 Building Requirement Sheet, GENERAL INFORMATION row 2 (https://www.lagunabeachcity.net/departments/community-development/building-division)
 
 ### Cover sheet with the Building Data Legend
 
 - id: `laguna_cover_sheet_building_data`
 - Scopes: Residential new dwelling; Residential addition; Accessory dwelling unit or JADU; Residential major remodel or structural alteration; Commercial new construction; Commercial addition; Commercial structural alteration; Commercial interior alteration (office, shop, hotel); Commercial or restaurant tenant improvement; Multi-unit residential addition; Multi-unit residential structural alteration, major remodel, or deck, balcony, stair or guard replacement
 - What the City asks for: The cover sheet contains the project address; owner; designer, architect, engineer of record and consultant contacts; plan preparer; APN/legal description; occupancy group; construction type; existing and new floor-area calculations; lot area and coverage percentage; and whether a fire-sprinkler system is installed. When a new sprinkler system is required, the cover is notated "FIRE SPRINKLERS REQUIRED". The vicinity map, north arrow and index are their own row.
-- Source: Laguna Beach New and Major Building Submittal Requirements (2025), "Building Data Legend" and "Provide the following with each set of plans" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM: Building Data Legend (City handouts by code: `../sources/README.md`)
 
 ### Applicable Planning conditions of approval on the first plan sheet
 
@@ -178,14 +182,14 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: Place the conditions of approval on the first sheet and show the plans' compliance with them.
   - If no: No conditions-of-approval sheet content is required when no Planning approval imposed conditions.
 - What the City asks for: Conditions imposed by Administrative Design Review, the Design Review Board or the Planning Commission must be stated on the first sheet of the plan set, and the plans must show compliance. WHICH conditions apply is a CITY RECORD question — it is read off the approval, not off the packet.
-- Source: Laguna Beach New and Major Building Submittal Requirements (2025), "DESIGN REVIEW" and "Conditions of Approval" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM: Design Review; Conditions of Approval (City handouts by code: `../sources/README.md`)
 
 ### Existing, demolished and new-wall legend for remodel work
 
 - id: `laguna_wall_legend_and_renovation_area`
 - Scopes: Residential addition; Residential major remodel or structural alteration; Commercial addition; Commercial structural alteration; Commercial interior alteration (office, shop, hotel); Commercial or restaurant tenant improvement; Multi-unit residential addition; Multi-unit residential structural alteration, major remodel, or deck, balcony, stair or guard replacement
 - What the City asks for: Existing and proposed floor plans distinguish walls to remain, walls to be demolished and new walls. For Laguna's area accounting, an existing wall with a structural upgrade affecting the foundation or lateral support counts as new, and an existing wall with drywall removed counts in the area of renovation.
-- Source: Laguna Beach New and Major Building Submittal Requirements (2025), "Show the existing and proposed floor plan" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM: "Show the existing and proposed floor…" (City handouts by code: `../sources/README.md`)
 
 ### Window and door schedule or notes identify Laguna glazing
 
@@ -194,7 +198,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Applies when: Does the project install or replace windows or glazed doors?
   - If yes: Show the window/door schedule or plan note identifying dual-pane glazing with one pane tempered.
 - What the City asks for: Where windows or doors are in scope, the schedule or plan notes identify dual-pane glazing with one pane tempered. This is checked as content of the plan set, not as a separate standalone document.
-- Source: Laguna Beach New and Major Building Submittal Requirements (2025), "WINDOWS & DOORS" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM: Windows & Doors (City handouts by code: `../sources/README.md`)
 
 ### Construction documents
 
@@ -231,7 +235,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Applies when: Does the project change the volume or the path of storm runoff leaving the site — new or enlarged roof area, new paving, a new or resized storm drain, or a detention or infiltration device?
   - If yes: Submit the hydrology calculations supporting the drainage design.
   - If no: No hydrology calculations are submitted where runoff volume and path are unchanged.
-- Source: Laguna Beach Digital Plan Submittal Guide (E-Plan), "Additional Documents (If Required)" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: EP: Additional Documents (If Required) (City handouts by code: `../sources/README.md`)
 
 ### Special-inspection documents identify an independent inspector
 
@@ -271,7 +275,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - id: `laguna_floor_plans_elevations_sections`
 - Scopes: Residential new dwelling; Residential addition; Accessory dwelling unit or JADU; Residential major remodel or structural alteration
 - What the City asks for: The plan sheets the City lists for each set: floor plans and a roof plan, construction sections, elevations of all affected sides, foundation and framing plans, and architectural and structural details.
-- Source: New and Major Building Submittal Requirements (2025), "Provide the following with each set of plans" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM: "Provide the following with each set…" (City handouts by code: `../sources/README.md`)
 
 ### Demolition plan
 
@@ -281,19 +285,19 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: Show it.
   - If no: Not needed.
 - What the City asks for: Demolition on a floor plan, roof plan and elevations.
-- Source: New and Major Building Submittal Requirements (2025), "Demolition Plan" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM: Demolition Plan (City handouts by code: `../sources/README.md`)
 
 ### Vicinity map, north arrow and sheet index
 
 - id: `laguna_cover_sheet_vicinity_map_index`
 - Scopes: Residential new dwelling; Residential addition; Accessory dwelling unit or JADU; Residential major remodel or structural alteration
-- Source: New and Major Building Submittal Requirements (2025), cover sheet (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM (City handouts by code: `../sources/README.md`)
 
 ### Cover sheet notes: unpermitted work; storm drain
 
 - id: `laguna_cover_sheet_required_notes`
 - Scopes: Residential new dwelling; Residential addition; Accessory dwelling unit or JADU; Residential major remodel or structural alteration
-- Source: New and Major Building Submittal Requirements (2025), cover sheet notes (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM (City handouts by code: `../sources/README.md`)
 
 ### Projecting elements dimensioned to property lines
 
@@ -303,13 +307,13 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: Show them.
   - If no: Not needed.
 - What the City asks for: Eaves, balconies, decks, bays, chimneys and stairs, dimensioned.
-- Source: New and Major Building Submittal Requirements (2025), projecting elements (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM (City handouts by code: `../sources/README.md`)
 
 ### MEP plan details
 
 - id: `laguna_mep_plan_details`
 - Scopes: Residential new dwelling; Residential addition; Accessory dwelling unit or JADU; Residential major remodel or structural alteration
-- Source: New and Major Building Submittal Requirements (2025), MEP plans (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM (City handouts by code: `../sources/README.md`)
 
 ### Energy analysis special conditions on the cover
 
@@ -319,7 +323,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: Repeat its conditions.
   - If no: Not needed.
 - What the City asks for: HERS, cool roof and the like, repeated on the cover.
-- Source: New and Major Building Submittal Requirements (2025), energy analysis (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: NM (City handouts by code: `../sources/README.md`)
 
 ## Due before the permit issues
 
@@ -331,7 +335,8 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Applies when: Is a soils report or accepted update letter part of this project's design basis?
   - If yes: Provide the soils engineer's review, stamp and signature on the foundation and earth-retaining plans and details, or the specifically approved waiver letter.
 - What the City asks for: When a soils report governs, the geotechnical engineer reviews, stamps and signs the foundation plans and every earth-retaining structure and detail. A soils-report update letter is acceptable.
-- Source: Laguna Beach 2026 Building Requirement Sheet, STRUCTURAL rows 5-7; Laguna Beach 2026 Issuance Requirements Checklist, DESIGN PROFESSIONAL SIGNATURES/DOCUMENTS (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: IS (City handouts by code: `../sources/README.md`)
+- Also cited: Laguna Beach 2026 Building Requirement Sheet, STRUCTURAL rows 5-7; Laguna Beach 2026 Issuance Requirements Checklist, DESIGN PROFESSIONAL SIGNATURES/DOCUMENTS (https://www.lagunabeachcity.net/departments/community-development/building-division)
 
 ### Construction-staging neighbor-notification affidavit before issuance
 
@@ -341,7 +346,8 @@ Each item names when it is due and what triggers it. A conditional item applies 
   - If yes: Staff verifies the approved notice, 300-foot canvass and signed affidavit before issuance; these do not block initial submittal completeness.
   - If no: No staging affidavit applies when no staging program is required.
 - What the City asks for: This is an issuance gate, separate from the staging-plan submittal. Before canvassing, the Building Official approves the notice; the contractor or owner-builder canvasses neighbors within 300 feet (plus any added by the official) and signs the acknowledgement before permit issuance (Word revision of the procedures, 2026-03). Staff verify the approved notice, 300-foot canvass and signed affidavit before issuance.
-- Source: Laguna Beach Construction Staging Management handout, "Neighbor notification and the affidavit"; Laguna Beach 2026 Issuance Requirements Checklist, "Construction Staging Plan and Affidavit" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: CSM; IS (City handouts by code: `../sources/README.md`)
+- Also cited: Laguna Beach Construction Staging Management handout, "Neighbor notification and the affidavit"; Laguna Beach 2026 Issuance Requirements Checklist, "Construction Staging Plan and Affidavit" (https://www.lagunabeachcity.net/departments/community-development/building-division)
 
 ### Unpermitted work and expired permits cleared or included in the current submittal
 
@@ -349,11 +355,13 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Scopes: Residential new dwelling; Residential addition; Accessory dwelling unit or JADU; Residential major remodel or structural alteration; New, extended or replaced deck, balcony or patio cover; Hardscape, flatwork, site stairs, or outdoor kitchen and site utilities; Engineered retaining wall; Detached accessory or storage structure, shed or container; Commercial new construction; Commercial addition; Commercial structural alteration; Commercial interior alteration (office, shop, hotel); Commercial or restaurant tenant improvement; Commercial or public site work (parking lot, site walls, hardscape); Multi-unit residential addition; Multi-unit residential structural alteration, major remodel, or deck, balcony, stair or guard replacement
 - Checked against: the City permit record, not the plan set
 - What the City asks for: Any unpermitted work or expired permit found in City records must be cleared or included in the current submittal. The City does not hold up issuance of the new permit for an expired permit unless there are extenuating circumstances or the Building Official directs it, but an inspector may hold the final inspection while a permit on the parcel is still expired. The applicant calls the Building Division at (949) 497-0715 to bring expired permits into compliance, and staff go over the specifics of the project.
-- Source: Laguna Beach 2026 Issuance Requirements Checklist, REQUIRED REVIEWS rows "Unpermitted work" and "Expired permits" (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: IS (City handouts by code: `../sources/README.md`)
+- Also cited: Laguna Beach 2026 Issuance Requirements Checklist, REQUIRED REVIEWS rows "Unpermitted work" and "Expired permits" (https://www.lagunabeachcity.net/departments/community-development/building-division)
 
 ### Designer and engineer signatures
 
 - id: `laguna_design_professional_signatures`
 - Scopes: Residential new dwelling; Residential addition; Accessory dwelling unit or JADU; Residential major remodel or structural alteration
 - What the City asks for: Due before issuance, not at intake.
-- Source: 2026 Issuance Requirements Checklist, design professional signatures (https://www.lagunabeachcity.net/departments/community-development/building-division)
+- Source: IS (City handouts by code: `../sources/README.md`)
+- Also cited: 2026 Issuance Requirements Checklist, design professional signatures (https://www.lagunabeachcity.net/departments/community-development/building-division)

@@ -206,7 +206,7 @@ Access; Design Articulation; Environmental Context; General Plan Compliance; His
 
 ### Staking Requirements
 - All new construction, major remodels, additions subject to DRB: staking poles + ribbons representing full extent of proposed structure (including decks and eaves)
-- Must be certified by licensed surveyor or civil engineer
+- Pole location and height certified by a licensed land surveyor, or a civil engineer licensed on or before Jan 1, 1982 (license C 33965 or lower; Bus. & Prof. Code 8731); never the applicant, a relative or anyone with a financial interest (LBMC 25.05.040(C)(2)(a))
 - In place **21 calendar days** before first DRB hearing
 - Administrative design review: **14 calendar days** before hearing
 - Staking deposit required; removal within 20 days after final decision

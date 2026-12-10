@@ -123,7 +123,7 @@ reference topics.
 | A close call the lists do not settle; how far to rely on how the City has routed similar work | `city-practice` (the method for weighing practice) | after `planning-approvals` |
 | Who decides? DRB or Planning Commission? Heritage Committee? Coastal Commission? | `review-bodies` | |
 | Do I need a CDP? Coastal zone, appealable area, exclusion area, highly scenic? Three Arch Bay or Irvine Cove filing, beach event, emergency CDP, changing a CDP | `coastal-development-permits` | `../coastal-development/SKILL.md` for plan detail |
-| How do I apply? How long? Several applications at once? Staking, notice, hearing, appeals, approval life | `process-timeline-appeals` | the fee estimate for any dollar amount |
+| How do I apply? How long? Several applications at once? Staking (story poles, the Certified Staking Plan and who may certify the poles), notice, hearing, appeals, approval life | `process-timeline-appeals` | the fee estimate for any dollar amount |
 | Filing a Building permit on the portal: which applications, what the description says, ADU address, PV or sprinklers separate, geotechnical deposit, paying fees ("I paid, now what?"), resubmitting, picking up corrections | `building-counter-practice` | the fee estimate for fee amounts; `contacts-hours` for counter hours |
 | How long does Building review take? Where is my review? It is past the due date. Staff answering a status email | `review-times` | the record check for the record |
 | Do I need a permit at all? | `building-permit-exemptions` | |

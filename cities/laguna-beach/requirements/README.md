@@ -15,6 +15,7 @@ This is a completeness reference. It does not check the design against the build
 | What a Planning application must include | `planning/<application>.md` |
 | How Planning intake judges a submittal; what it takes later | `planning/counter-practice.md` (data: `planning/counter-practice.json`) |
 | What a Building submittal must include | `building/<checklist>.md` (data: `building/checklists/<checklist>.json`, indexed by `building/checklists.json`) |
+| The City handouts the Building items cite (`NM: Site/Plot Plan`), in the City's own words | `sources/README.md` (data: `sources/index.json`) |
 | What the Building counter requires before it accepts an application; what waits for plan check | `building/counter-practice.md` (data: `building/counter-practice.json`) |
 | Which Building permit type to file; one plan set with separate applications; valuation; resubmittals | `building/permit-type-classification.md`, `building/submittal-structure.md`, `building/valuation.md`, `building/resubmittal-mechanics.md` |
 | Outside reviews (grading, fire, geotechnical, water quality) | `building/review-triggers.md` |
