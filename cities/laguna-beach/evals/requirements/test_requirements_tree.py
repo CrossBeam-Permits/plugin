@@ -34,6 +34,19 @@ def building_checklists():
     return checklists
 
 
+def source_files():
+    """City handout codes that have a published file. A checklist item can cite a
+    handout by code ("NM: Site/Plot Plan") instead of quoting it; the generator
+    writes the library to requirements/sources/. Older output had no library."""
+    if not (REQ / "sources/index.json").is_file():
+        return {}
+    return {
+        doc["code"]: doc["file"]
+        for doc in load("sources/index.json")["documents"]
+        if doc.get("file") and (REQ / doc["file"]).is_file()
+    }
+
+
 class GeneratedTree(unittest.TestCase):
     def test_index_and_core_files_exist(self):
         for rel in [
@@ -53,7 +66,7 @@ class GeneratedTree(unittest.TestCase):
 
     def test_files_named_in_the_index_exist(self):
         index = (REQ / "README.md").read_text(encoding="utf-8")
-        for rel in re.findall(r"`((?:building|planning|plan-sheets|issuance|fees)/[\w./-]+\.(?:md|json))`", index):
+        for rel in re.findall(r"`((?:building|planning|plan-sheets|issuance|fees|sources)/[\w./-]+\.(?:md|json))`", index):
             self.assertTrue((REQ / rel).is_file(), rel)
 
     def test_brief_checklists_are_present(self):
@@ -69,7 +82,10 @@ class GeneratedTree(unittest.TestCase):
     def test_every_building_item_is_sourced_and_scoped(self):
         for checklist in building_checklists():
             for item in checklist["items"]:
-                self.assertTrue(item["source"].get("citation"), item["id"])
+                source = item["source"]
+                self.assertTrue(source.get("citation") or source.get("refs"), item["id"])
+                for ref in source.get("refs", []):
+                    self.assertIn(ref.split(":")[0], source_files(), f"{item['id']}: {ref}")
                 self.assertTrue(item["scopes"], item["id"])
                 self.assertIn(item["stage"], {"intake", "plan_check", "issuance"}, item["id"])
                 if not item["source"].get("published", True):
