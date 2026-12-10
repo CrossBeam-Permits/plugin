@@ -55,9 +55,14 @@ alternative is to remove it and restore the permitted condition, with a permit f
    legalized (the City's application drawing rules ask for as-built and proposed floor plans and
    elevations). Building decides how concealed work is verified (opening walls, special inspection,
    engineer's letter); that procedure is not in our sources, so say "Building will tell you what to
-   expose". Any unpermitted work or expired permit in City records must be cleared or included in
-   the current permit before issuance (City Issuance Requirements Checklist, rows "Unpermitted work"
-   and "Expired permits").
+   expose". Any unpermitted work in City records must be cleared or included in the current permit
+   before issuance (City Issuance Requirements Checklist, row "Unpermitted work"). An expired permit
+   must be cleared or included in the current submittal too (row "Expired permits"), but the City
+   does not hold up issuance for it unless there are extenuating circumstances or the Building
+   Official directs it; an inspector may hold the final while a permit on the parcel is still
+   expired. Tell the applicant to call the Building Division at (949) 497-0715 to bring expired
+   permits into compliance; staff go over the specifics of the project (City Permit Services,
+   2026-12-07).
 7. **Fees.** "Unpermitted work is charged double permit and plan check fees"; code enforcement and
    other investigations are billed hourly (Master Fee Schedule; `../../city-website/references/fees.md`). Amounts:
    the fee estimate.

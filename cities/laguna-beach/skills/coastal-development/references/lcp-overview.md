@@ -79,7 +79,7 @@ An LCP amendment must be found consistent with the Coastal Act (Chapter 3 polici
 
 ## ADU Guidance for LCPs — §30500.5
 
-By July 1, 2026, the Commission (with HCD) must develop guidance for local governments to facilitate LCP amendments that clarify and simplify the permitting process for ADUs and JADUs within the coastal zone. (Added by SB 1077, effective January 1, 2025.)
+By July 1, 2026, the Commission (with HCD) must develop guidance for local governments to facilitate LCP amendments that clarify and simplify the permitting process for ADUs and JADUs within the coastal zone. (Added by SB 1077, effective January 1, 2025.) The Commission issued that guidance on July 1, 2026 ("Guidance on Processing Local Coastal Program Amendments for Accessory Dwelling Units in the Coastal Zone"); see `commission-guidance.md`, Housing.
 
 ## Application to Development Review
 

@@ -28,6 +28,7 @@ Add `--json out.json` to also write the full breakdown. The agent decides the in
 | `constructionType` | Construction type from the code data, for example `V-B` (assumed when left out). |
 | `iccNewAreaSqft` | New area at that occupancy, without the garage. Defaults to the new floor area. |
 | `iccGarageAreaSqft` | New private garage area, priced at `U`. |
+| `iccPorchAreaSqft` | New porch area, priced at `U`. |
 | `iccConversionAreaSqft` | Existing non-habitable area made habitable. |
 | `iccHardscapeAreaSqft` | Site-work hardscape area. |
 | `isCombinationPermit` | `true` for a new-construction combination trade permit. |

@@ -57,12 +57,21 @@ export const ICC_BVD = {
     'R-4': { label: 'R-4 Residential, care/assisted living facilities', rates: [286.01, 275.76, 265.91, 255.86, 234.19, 227.89, 255.32, 210.91, 203.38] },
     'S-1': { label: 'S-1 Storage, moderate hazard', rates: [159.14, 150.81, 140.49, 134.61, 118.87, 112.59, 127.75, 98.40, 89.74] },
     'S-2': { label: 'S-2 Storage, low hazard', rates: [158.14, 149.81, 140.49, 133.61, 118.87, 111.59, 126.75, 98.40, 88.74] },
-    U: { label: 'U Utility, miscellaneous (private garages)', rates: [126.44, 119.24, 110.43, 105.97, 94.40, 88.43, 100.90, 75.13, 71.79] },
+    U: { label: 'U Utility, miscellaneous', rates: [126.44, 119.24, 110.43, 105.97, 94.40, 88.43, 100.90, 75.13, 71.79] },
   },
 };
 
 /** The occupancy row ids a capture may name, in table order. */
 export const ICC_OCCUPANCY_GROUPS = Object.keys(ICC_BVD.rows);
+
+/**
+ * What a broad occupancy group takes in, for a line priced on it as the
+ * comparison to a city's own figure. U is the building code's catch-all, so a
+ * line on it says so: its one rate prices a pergola like a garage.
+ */
+export const ICC_GROUP_ABOUT = {
+  U: 'the building code\'s catch-all for accessory structures nobody lives or works in (IBC 312.1 lists private garages, carports, sheds, greenhouses, fences over 7 ft and retaining walls), so one rate prices them all alike',
+};
 
 /**
  * The February 2026 edition, for a city whose valuation calculator has not
@@ -187,8 +196,8 @@ export function validateIccMinimum(rule) {
     throw new Error('valuation.minimum_icc_bvd requires enabled: true|false');
   if (rule.permit_types !== undefined && !Array.isArray(rule.permit_types))
     throw new Error('valuation.minimum_icc_bvd.permit_types must be a list');
-  if (rule.prices_on !== undefined && !['applicant', 'higher'].includes(rule.prices_on))
-    throw new Error('valuation.minimum_icc_bvd.prices_on must be applicant or higher');
+  if (rule.prices_on !== undefined && !['applicant', 'higher', 'table'].includes(rule.prices_on))
+    throw new Error('valuation.minimum_icc_bvd.prices_on must be applicant, higher or table');
   if (rule.edition !== undefined && !ICC_BVD_EDITIONS[rule.edition])
     throw new Error(`valuation.minimum_icc_bvd.edition must be one of ${Object.keys(ICC_BVD_EDITIONS).join(', ')}`);
   if (rule.multiplier !== undefined && !(typeof rule.multiplier === 'number' && rule.multiplier > 0 && rule.multiplier <= 5))
@@ -270,6 +279,11 @@ function validateUnitCosts(items) {
     if (item.rate !== undefined && !(typeof item.rate === 'number' && item.rate > 0)) throw new Error(`${path}.rate must be a number above 0`);
     if (item.calculator_share !== undefined && !(typeof item.calculator_share === 'number' && item.calculator_share > 0 && item.calculator_share <= 1))
       throw new Error(`${path}.calculator_share must be a number above 0 and at most 1`);
+    if (item.icc_occupancy !== undefined) {
+      if (!iccOccupancyRow(item.icc_occupancy)) throw new Error(`${path}.icc_occupancy must be an ICC table row (U, R-3, ...)`);
+      if (item.rate === undefined || item.unit !== 'sq ft') throw new Error(`${path}.icc_occupancy prices floor area on the ICC table, so the item needs a rate per sq ft`);
+      if (!item.icc_cite) throw new Error(`${path}.icc_occupancy requires icc_cite: who puts this work in that group`);
+    }
     if (item.range !== undefined && (item.rate === undefined || !validRange(item.range) || item.rate < item.range[0] || item.rate > item.range[1]))
       throw new Error(`${path}.range is a [low, high] rate around rate`);
     if (item.bands !== undefined) {
@@ -286,11 +300,51 @@ function validateUnitCosts(items) {
 }
 
 /**
+ * The same area priced on the ICC table, for a unit cost the schedule also
+ * places in an occupancy group (`icc_occupancy`: a patio cover or deck is U).
+ * The city's edition and multiplier, the record's construction type. Null when
+ * the item names no group or the cell is N.P.
+ */
+export function iccTableLine(item, quantity, constructionType, edition = ICC_BVD, multiplier = 1) {
+  const occupancy = item.icc_occupancy ? iccOccupancyRow(item.icc_occupancy) : null;
+  if (!occupancy || !(quantity > 0)) return null;
+  const nationalRate = iccRate(occupancy, constructionType, edition.edition);
+  if (nationalRate === null) return null;
+  const rate = round2(nationalRate * multiplier);
+  const label = edition.rows[occupancy].label;
+  // The row label leads with its group id ("U Utility, miscellaneous").
+  const name = label.slice(label.indexOf(' ') + 1);
+  return {
+    occupancy,
+    occupancyName: name,
+    about: ICC_GROUP_ABOUT[occupancy] ?? null,
+    constructionType,
+    rate,
+    iccRate: nationalRate,
+    multiplier,
+    amount: round2(quantity * rate),
+    math: iccLineMath({ sqft: quantity, rate, iccRate: nationalRate, multiplier, factor: 1, occupancy, constructionType }),
+    label: `ICC ${occupancy} · ${name} · Type ${constructionType}`,
+    cite: item.icc_cite,
+  };
+}
+
+/**
+ * The second calculation over priced lines: `base` plus every line, each one
+ * with an ICC group (`iccTable`) at its table amount. Null when no line has one.
+ */
+export function iccTableTotal(lines, base = 0) {
+  if (!lines.some((line) => line.iccTable)) return null;
+  return round2(base + lines.reduce((sum, line) => sum + (line.iccTable?.amount ?? line.amount), 0));
+}
+
+/**
  * The unit-cost lines for one record: each `unit_costs` item whose quantity
  * the record carries, at its rate, band or share of the calculator rate.
- * A line is an estimate for staff: it never feeds the fees.
+ * A line is an estimate for staff: it never feeds the fees. An item the
+ * schedule also places in an ICC group carries that figure too (`iccTable`).
  */
-function unitCostLines(rule, quantityOf, permitType, calculatorRate) {
+function unitCostLines(rule, quantityOf, permitType, calculatorRate, table = null) {
   const lines = [];
   for (const item of rule.unit_costs ?? []) {
     const quantity = quantityOf(item.input);
@@ -331,6 +385,7 @@ function unitCostLines(rule, quantityOf, permitType, calculatorRate) {
       cite: item.cite,
       note: item.note ?? null,
       ownApplication: item.own_application ?? null,
+      iccTable: table ? iccTableLine(item, quantity, table.constructionType, table.edition, table.multiplier) : null,
     });
   }
   return lines;
@@ -352,7 +407,7 @@ export function valuationFromArea(areaSqft, occupancy = 'R-3', constructionType 
 /**
  * One ICC line as text: "2,793 sq ft at $177.63/sq ft (R-3, V-B)", with "× 50%"
  * for a factored line and the city's multiplier when it has one:
- * "999 sq ft at $351.84/sq ft (R-3, V-B; 2 × ICC $175.92)".
+ * "999 sq ft at $245.13/sq ft (R-3, V-B; 1.38 × ICC $177.63)".
  */
 export function iccLineMath(line) {
   const factor = line.factor !== 1 ? ` × ${Math.round(line.factor * 100)}%` : '';
@@ -377,6 +432,8 @@ function alterationApplies(rule, permitType, newAreaType) {
  *     less the captured garage and, for an ADU's area, the converted part
  *     and any interior alteration already priced on its own line.
  *   - garage: new private garage area at U (ICC footnote a).
+ *   - porch: new porch area at U, on any permit type (a porch is new area
+ *     even on a remodel).
  *   - conversion: existing non-habitable area made habitable, at the
  *     schedule's occupancy × factor (a documented counter practice).
  *   - site_work: hardscape area at the schedule's site-work occupancy.
@@ -395,9 +452,13 @@ function alterationApplies(rule, permitType, newAreaType) {
  *
  * `reason` says why there is no figure: 'not_new_area' for work the table does
  * not price, 'no_new_area' when the packet shows zero new area, 'needs_area'
- * for a new-area record with no area captured yet. `partial` is true when the
- * figure is site work alone: the application's valuation also covers the
- * building work, so the figure says nothing about the whole valuation.
+ * for a new-area record with no area captured yet. 'needs_alteration_area'
+ * also stands on a remodel or tenant improvement when other lines are priced
+ * but the remodel is not. A new ADU or conversion is already priced, so a
+ * missing remodel area is not that gap. `partial` is true when the figure is
+ * site work alone, or a porch alone on a record that
+ * adds no floor area: the application's valuation also covers the main work,
+ * so the figure says nothing about the whole valuation.
  */
 export function iccValuation(rule, inputs, permitType, quantityOf = (id) => inputs.scopeQuantities?.[id] ?? null) {
   if (rule?.enabled !== true) return null;
@@ -408,6 +469,7 @@ export function iccValuation(rule, inputs, permitType, quantityOf = (id) => inpu
   const newAreaType = !rule.permit_types?.length || rule.permit_types.includes(permitType);
   const alterationType = alterationApplies(rule, permitType, newAreaType);
   const garage = area(inputs.iccGarageAreaSqft);
+  const porch = area(inputs.iccPorchAreaSqft);
   const conversion = area(inputs.iccConversionAreaSqft);
   const hardscape = area(inputs.iccHardscapeAreaSqft);
   const remodeled = area(inputs.iccAlterationAreaSqft);
@@ -462,6 +524,7 @@ export function iccValuation(rule, inputs, permitType, quantityOf = (id) => inpu
     push('new', newArea, occupancy, 1, 'icc', rule.cite);
     push('garage', garage, 'U', 1, 'icc', rule.cite);
   }
+  push('porch', porch, 'U', 1, 'icc', rule.cite);
   if (rule.conversion) push('conversion', conversion, iccOccupancyRow(rule.conversion.occupancy), rule.conversion.factor ?? 1, 'city_practice', rule.conversion.cite);
   if (rule.site_work) push('site_work', hardscape, iccOccupancyRow(rule.site_work.occupancy), rule.site_work.factor ?? 1, 'city_practice', rule.site_work.cite);
   if (alterationType) {
@@ -472,14 +535,18 @@ export function iccValuation(rule, inputs, permitType, quantityOf = (id) => inpu
 
   const total = round2(lines.reduce((sum, line) => sum + line.amount, 0));
   const nationalRecordRate = iccRate(occupancy, constructionType, edition.edition);
-  const unitLines = unitCostLines(rule, quantityOf, permitType, nationalRecordRate === null ? null : round2(nationalRecordRate * multiplier));
+  const unitLines = unitCostLines(rule, quantityOf, permitType, nationalRecordRate === null ? null : round2(nationalRecordRate * multiplier), { constructionType, edition, multiplier });
   const unitTotal = round2(unitLines.reduce((sum, line) => sum + line.amount, 0));
-  const areaKnown = [inputs.iccNewAreaSqft, inputs.newFloorAreaSqft, inputs.aduSqft, inputs.iccGarageAreaSqft, inputs.iccConversionAreaSqft, inputs.iccHardscapeAreaSqft, inputs.iccAlterationAreaSqft]
+  const areaKnown = [inputs.iccNewAreaSqft, inputs.newFloorAreaSqft, inputs.aduSqft, inputs.iccGarageAreaSqft, inputs.iccPorchAreaSqft, inputs.iccConversionAreaSqft, inputs.iccHardscapeAreaSqft, inputs.iccAlterationAreaSqft]
     .some((value) => typeof value === 'number' && Number.isFinite(value));
   let reason = null;
   if (!lines.length) {
     if (newAreaType) reason = areaKnown ? 'no_new_area' : 'needs_area';
     else reason = alterationType && remodeled === null ? 'needs_alteration_area' : 'not_new_area';
+  } else if (!newAreaType && alterationType && remodeled === null) {
+    // A porch or conversion on a remodel or TI is priced, but the remodel is not.
+    // A new ADU or a conversion ADU is already a complete figure: do not ask for a remodel there.
+    reason = 'needs_alteration_area';
   }
   return {
     edition: edition.edition,
@@ -493,7 +560,11 @@ export function iccValuation(rule, inputs, permitType, quantityOf = (id) => inpu
     lines,
     notPermitted,
     total,
-    partial: lines.length > 0 && lines.every((line) => line.kind === 'site_work'),
+    // Site work alone, or a porch alone on a record that adds no floor area,
+    // prices part of the job, never the whole of it.
+    partial: lines.length > 0 && lines.every((line) => line.kind === 'site_work' || (!newAreaType && line.kind === 'porch')),
+    // A remodel the permit type carries with no remodeled area captured: other lines may be priced, but not it.
+    alterationUnpriced: Boolean(alterationType) && remodeled === null,
     estimated: lines.some((line) => line.basis === 'estimate'),
     extentAssumed: extents !== null && lines.some((line) => line.kind === 'alteration') && capturedExtent === null,
     reason,
@@ -501,6 +572,9 @@ export function iccValuation(rule, inputs, permitType, quantityOf = (id) => inpu
     estimateTotal: round2(total + unitTotal),
     estimateLow: round2(total + unitLines.reduce((sum, line) => sum + line.low, 0)),
     estimateHigh: round2(total + unitLines.reduce((sum, line) => sum + line.high, 0)),
+    // The second calculation: the same estimate with each line the schedule
+    // places in an ICC group priced on the table instead. Null when none is.
+    iccTableTotal: iccTableTotal(unitLines, total),
   };
 }
 
@@ -509,7 +583,8 @@ export function iccValuation(rule, inputs, permitType, quantityOf = (id) => inpu
  *
  * `uses` is the figure the fees use: the applicant's whenever one is stated,
  * unless the schedule's rule says `prices_on: higher` and the ICC figure is
- * higher. With no applicant figure the ICC figure fills in, unless it is
+ * higher, or `prices_on: table` (the city values the work from its own table and
+ * a contract price never replaces it). With no applicant figure the ICC figure fills in, unless it is
  * `partial` (it would price part of the work as the whole), then null. An
  * `estimated` figure (a remodel graded by extent) never raises a stated one.
  * `flag` marks an applicant figure more than ICC_FLAG_BAND under the ICC
@@ -523,6 +598,7 @@ export function compareToIcc(applicant, icc, rule = null) {
   let uses = 'applicant';
   if (stated === null) uses = icc.partial ? null : 'icc';
   else if (rule?.prices_on === 'higher' && !icc.partial && !icc.estimated && stated < icc.total) uses = 'icc';
+  else if (rule?.prices_on === 'table' && !icc.partial && !icc.estimated) uses = 'icc';
   return { applicant: stated, icc: icc.total, uses, ...compareFigures(stated, icc.total, icc.partial) };
 }
 

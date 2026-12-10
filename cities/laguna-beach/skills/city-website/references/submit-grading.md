@@ -22,7 +22,7 @@ the mirrored pull is the City source document (not included in this plugin).
 
 ## Before you start
 
-- **Download and sign the Building Permit Application** before you start: http://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf — this type is one of the few whose written instruction links the form by name and adds, verbatim: "Please be sure to sign applications before uploading into the permit portal." [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/214/0/0, as of 2026-08-10]
+- **Download and sign the Building Permit Application** before you start: https://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf — this type is one of the few whose written instruction links the form by name and adds, verbatim: "Please be sure to sign applications before uploading into the permit portal." [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/214/0/0, as of 2026-08-10]
 - **Plans are required, not optional.** The instruction lists "Project plans" flatly, with no "if applicable" hedge, and the Plans slot is configured as required.
 - **Know the work-hour rule before you bid the job.** The City's published limit for grading is **8:00 a.m. to 4:00 p.m.** — narrower than the 7:30 a.m.–6:00 p.m. general construction window — with hauling hours 9:00 a.m. to 3:00 p.m. It is enforced by Code Enforcement. [source: https://www.lagunabeachcity.net/government/departments/community-development/building-permits, as of 2026-07-08]
 - **A portal account.** See `how-to-submit.md` → "Before any of this".
@@ -72,7 +72,7 @@ Two, both PDF, one file each:
 
 | Attachment | The City's description |
 |---|---|
-| Permit Application | Building Application — the signed [Building Permit Application PDF](http://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf) |
+| Permit Application | Building Application — the signed [Building Permit Application PDF](https://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf) |
 | Plans | Project Plans for Reviews |
 
 The City's written instruction, condensed: submit all required documents to
@@ -96,7 +96,7 @@ actually decide whether a grading submittal is complete:
 - **Asbestos Report** and **Asbestos Clearance Certification** — on demolition or older-structure work.
 - **Plan Check Responses** plus the per-division response slots — **Building**, **Fire**, **Planning**, **Public Works**, and **Water Quality Plan Check Response** — where you upload your answers to a correction letter on a resubmittal. All five divisions have their own slot on this type; that is a fair map of who reviews a grading permit.
 - **Health Approval** and **Hydrant Flow Report** — two slots the City added between 2026-10-19 and 2026-10-26. Both are optional, and the portal describes each only by its name. Two City rules use the same names. A project with a fire sprinkler system needs an LBFD Hydrant Flow Report from a water-purveyor flow test no more than 6 months old (LBMC Title 15 §15.01.070, amending NFPA 13 §28.1.3). A project with a food operation or another Environmental Health-regulated use needs Orange County Environmental Health approval (the City's 2026 building issuance-requirements checklist). The portal does not tie either slot to those rules, so ask the Building Division, (949) 497-0715, before telling an applicant a slot is required. [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/214/0/0, attachment setup read through the portal's public API, as of 2026-10-26]
-- **Revision Form** — its description is now a link to the Building Division's Applications & Forms page, https://www.lagunabeachcity.net/government/departments/community-development/building-permits/applications-forms, which is where the portal points you for the form. [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/214/0/0, attachment setup read through the portal's public API, as of 2026-10-26]
+- **Revision Form** — its description now links the City's **Building Plan Revision** form directly, https://www.lagunabeachcity.net/home/showpublisheddocument/23603/639274900407100000 (it pointed to the Applications & Forms page before). [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/214/0/0, attachment setup read through the portal's public API, as of 2026-11-24]
 - **Plans: Reference Only Digitized Paper (NO REVIEW)** and **For Reference Only** — exactly what they say; do not put review plans here.
 
 The rest of the set — AM&M, Address Assignment Request, Change of Registered
@@ -143,7 +143,7 @@ from `fees.md`.
 
 > **Next step:** file a Grading Permit in the City's permit portal —
 > [Grading Permit (type 214)](https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/214/0/0).
-> Have the signed [Building Permit Application](http://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf) and your plans ready as PDFs — both are required — plus the soils/geotechnical report, hydrology, WQMP and LID checklist, and survey.
+> Have the signed [Building Permit Application](https://gis.lagunabeachcity.net/MapsLinks/PublicGIS/BuildingPermitApplication.pdf) and your plans ready as PDFs — both are required — plus the soils/geotechnical report, hydrology, WQMP and LID checklist, and survey.
 > Grading work hours are 8:00 a.m.–4:00 p.m.; hauling 9:00 a.m.–3:00 p.m.
 > You'll need a portal account first — [registration guide](https://www.lagunabeachcity.net/home/showpublisheddocument/20625/638678768735230000).
 > Questions: Building Division (949) 497-0715.

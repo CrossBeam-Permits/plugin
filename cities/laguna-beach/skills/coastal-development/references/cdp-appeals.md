@@ -13,6 +13,7 @@ key_code_sections:
   - "14 CCR §13110-13120 — Commission appeal procedures"
   - "14 CCR §13111 — Appeal filing requirements"
   - "14 CCR §13115 — Substantial issue determination"
+  - "Gov. Code §66329(c) — A local ADU CDP decision under §66329(a) is not appealable under §30603"
 ---
 
 # CDP Appeals to the Coastal Commission
@@ -30,13 +31,27 @@ After LCP certification, the following local CDP decisions may be appealed to th
 
 Use the certified LCP's mapped appeal jurisdiction to apply these statutory categories. Do not substitute a generic "beach/recreation area" or "all county actions" test for §30603(a).
 
+### Not Appealable: Local ADU CDP Decisions — Gov. Code §66329(c)
+
+This applies to a local government with a certified LCP (the local decision under §66329(a)).
+
+"Any decision of a local government pursuant to subdivision (a) is not subject to appeal under Section 30603 of the Public Resources Code." (Gov. Code §66329(c), AB 462, Stats. 2025, ch. 491, effective October 10, 2025.) Subdivision (a) is the local government's decision on a coastal development permit application for an accessory dwelling unit. So a local ADU CDP decision cannot be appealed to the Commission even when the parcel sits in a §30603(a) appeal area, for example between the sea and the first public road.
+
+Limits (a CDP that also covers other development, §30602 appeals before certification, JADUs, local appeals) and the full ADU procedure: `cdp-process.md`, Accessory Dwelling Units.
+
 ## Who May Appeal — §30625(a)
 
 - The **applicant**
 - Any **aggrieved person**
 - Any **two members** of the Commission
 
-An applicant or aggrieved person must exhaust local appeals before filing with the Commission. Apply 14 CCR §13111(a) together with §13573(a) to determine when local appeals are exhausted or unavailable. The separate two-Commission-member appellant route is addressed by §13573(b).
+An applicant or aggrieved person must exhaust local appeals before filing with the Commission: 14 CCR §13111(a) allows an appeal by "an applicant or any aggrieved person who has exhausted local appeals, or any two (2) members of the Commission." Under §13573(a), an appellant has exhausted local appeals after pursuing the appeal "to the local appellate body or bodies as required by the local government LCP appeal procedures", and exhaustion is not required when:
+1. the local government requires appeals to more local bodies than the LCP certifies;
+2. a local ordinance denied the appellant the initial local appeal by restricting who may appeal;
+3. local notice and hearing procedures did not comply with the regulations; or
+4. the local government charges a fee to file or process an appeal.
+
+"Where a project is appealed by any two (2) members of the Commission, there shall be no requirement of exhaustion of local appeals." (§13573(b))
 
 ## Grounds of Appeal — §30603(b), 14 CCR §13113
 
@@ -85,7 +100,7 @@ For an applicant or aggrieved-person appeal, de novo review follows the required
 
 ## Application to Development Review
 
-1. Is the project in an appealable area? Check the geographic triggers in §30603(a).
+1. Is the project in an appealable area? Check the geographic triggers in §30603(a). If the local decision is on an ADU CDP under Gov. Code §66329(a), it is not appealable to the Commission (§66329(c)).
 2. If appealed: is there a substantial issue? (Commission's threshold determination)
 3. If substantial issue is found, apply §30604(b) and, where its geography applies, the additional §30604(c) finding.
 4. Applicant should be aware that an appeal automatically stays the project.
