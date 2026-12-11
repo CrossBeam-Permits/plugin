@@ -11,7 +11,7 @@
 import { ALTERATION_EXTENTS, ICC_BVD, ICC_BVD_EDITIONS, ICC_CONSTRUCTION_TYPES, ICC_OCCUPANCY_GROUPS, ICC_FLAG_BAND, compareToIcc, defaultIccOccupancy, iccLineMath, iccOccupancyRow, normalizeConstructionType, iccValuation, validateIccMinimum, valuationFromArea } from './icc-bvd.mjs';
 
 // ── Cities with an authored fee schedule ──
-export const FEE_CITIES = ['laguna-beach', 'buena-park', 'newport-beach', 'costa-mesa', 'anaheim', 'los-altos-hills', 'stanislaus-county', 'denver', 'corona', 'orange', 'lancaster', 'yorba-linda', 'hermosa-beach', 'frisco-co', 'la-county', 'los-alamitos', 'orange-county', 'la-mirada', 'santa-clarita', 'huntington-beach', 'laguna-niguel', 'marina', 'san-clemente', 'thousand-oaks', 'las-vegas', 'clark-county', 'north-las-vegas', 'boulder-city', 'mesquite', 'henderson', 'union-city', 'livermore', 'oakland', 'hayward', 'new-rochelle', 'new-york-city', 'el-cerrito', 'burbank', 'los-angeles', 'calabasas', 'beverly-hills', 'charleston-sc', 'charleston-county-sc', 'mount-pleasant-sc', 'boston', 'cambridge'];
+export const FEE_CITIES = ['laguna-beach', 'buena-park', 'newport-beach', 'costa-mesa', 'anaheim', 'los-altos-hills', 'stanislaus-county', 'denver', 'corona', 'orange', 'lancaster', 'yorba-linda', 'hermosa-beach', 'frisco-co', 'la-county', 'los-alamitos', 'orange-county', 'la-mirada', 'santa-clarita', 'huntington-beach', 'laguna-niguel', 'marina', 'san-clemente', 'thousand-oaks', 'las-vegas', 'clark-county', 'north-las-vegas', 'boulder-city', 'mesquite', 'henderson', 'union-city', 'livermore', 'oakland', 'hayward', 'new-rochelle', 'new-york-city', 'el-cerrito', 'burbank', 'los-angeles', 'calabasas', 'beverly-hills', 'charleston-sc', 'charleston-county-sc', 'mount-pleasant-sc', 'boston', 'cambridge', 'columbus-oh', 'fairfax-county-va', 'loudoun-county-va', 'prince-william-county-va', 'chesterfield-county-va', 'richmond-va', 'new-orleans-la', 'baton-rouge-la', 'greenville-sc', 'greenville-county-sc', 'salt-lake-city', 'portland', 'providence-ri', 'east-providence-ri', 'st-george-ut', 'washington-ut', 'hurricane-ut', 'newport-ri', 'narragansett-ri', 'new-shoreham-ri', 'south-kingstown-ri', 'westerly-ri', 'park-city-ut', 'heber-city-ut', 'wasatch-county-ut'];
 
 // ── ICC Building Valuation Data: the full table lives in icc-bvd.mjs ──
 export { valuationFromArea };
@@ -84,6 +84,17 @@ export function steppedSchedule(valuation, brackets, options = {}) {
   return top ? charge(top) : 0;
 }
 
+/** One open-ended row with no per-area step: a flat fee that needs no floor area. */
+function isFlatAreaSteppedTable(brackets) {
+  return brackets.length === 1 && brackets[0].floor === 0 && brackets[0].up_to === null &&
+    (brackets[0].per === 0 || brackets[0].unit === 0);
+}
+
+/** An area-stepped table prices this project: it has a floor area, or the table is one flat row. */
+function areaSteppedTableApplies(brackets, areaSqft) {
+  return Boolean(brackets) && (areaSqft !== null || isFlatAreaSteppedTable(brackets));
+}
+
 /**
  * Area-table variant whose published bracket floors are inclusive base points.
  * For example, an "at 1,001 sq ft" row charges its base at exactly 1,001 and
@@ -117,12 +128,17 @@ export function areaBand(areaSqft, bands) {
  * Resolve a fee from an area band. Flat bands return their published amount;
  * incremental bands charge the base plus one increment for each additional
  * 100 sq ft or fraction thereof. A `from_sqft` of 501 means the base covers
- * the first 500 sq ft, so 501 sq ft charges one increment.
+ * the first 500 sq ft, so 501 sq ft charges one increment. A `per_sqft` band
+ * charges its base plus the rate on every square foot of the area, never less
+ * than its `min` (Baton Rouge: "$0.80/ square foot +$125 ($250 minimum)").
  */
 export function areaBandFee(areaSqft, bands) {
   const band = areaBand(areaSqft, bands);
   if (!band) return 0;
   if (typeof band.flat === 'number') return band.flat;
+  if (typeof band.per_sqft === 'number') {
+    return round2(Math.max(band.min ?? 0, (band.base ?? 0) + areaSqft * band.per_sqft));
+  }
   if (typeof band.base === 'number' && typeof band.per_100sqft === 'number') {
     const coveredThrough = (band.from_sqft ?? 1) - 1;
     const additionalArea = Math.max(0, areaSqft - coveredThrough);
@@ -843,6 +859,11 @@ function validateAreaFeeBands(bands, path, flatOnly = false) {
     const hasFlat = typeof band?.flat === 'number';
     const hasBase = typeof band?.base === 'number';
     const hasIncrement = typeof band?.per_100sqft === 'number';
+    if (typeof band?.per_sqft === 'number') {
+      if (flatOnly || hasFlat || hasIncrement || (band.min !== undefined && typeof band.min !== 'number'))
+        throw new Error(`area_band ${at} per_sqft band takes only base and min beside it`);
+      continue;
+    }
     if (flatOnly) {
       if (!hasFlat || hasBase || hasIncrement)
         throw new Error(`area_band ${at} must be flat-only`);
@@ -970,6 +991,17 @@ function inferredScopes(permitType, inputs) {
     for (const scope of ['remodel', 'construction_demolition']) scopes.add(scope);
   } else if (permitType === 'commercial-ti') {
     for (const scope of ['commercial_tenant_improvement', 'remodel', 'construction_demolition']) scopes.add(scope);
+  } else if (permitType === 'commercial-new') {
+    // A new commercial building (or addition) adds a building and floor area. Without these the
+    // lines a schedule lists for commercial-new (trades, development and zoning reviews, impact
+    // fees and excise taxes) never priced unless the caller passed the scopes by hand.
+    // commercial_new is the scope of its own for lines only a new commercial building pays;
+    // a residential line keyed on new_building or new_floor_area stays off it through permit_types.
+    for (const scope of ['commercial_new', 'commercial_new_building', 'new_building', 'new_floor_area', 'construction_demolition']) scopes.add(scope);
+  } else if (permitType === 'deck') {
+    // A scope of its own, not deck_patio_shed: schedules that already price decks
+    // reach those lines through an explicit scope, and keep doing so.
+    scopes.add('deck_permit');
   } else if (permitType === 'reroof') {
     for (const scope of ['reroof', 'construction_demolition']) scopes.add(scope);
   } else if (permitType === 'solar') {
@@ -1585,8 +1617,8 @@ export function calcFees(schedule, rawInputs) {
       cite: b.permit_fee.cite,
       ownerDivision: buildingOwner,
     });
-  } else if (areaSteppedTable && areaForBand !== null) {
-    const combinedFee = areaSteppedSchedule(areaForBand, areaSteppedTable);
+  } else if (areaSteppedTableApplies(areaSteppedTable, areaForBand)) {
+    const combinedFee = areaSteppedSchedule(areaForBand ?? 0, areaSteppedTable);
     const split = b.combined_fee_split;
     permitFee = round2(combinedFee * split.building_permit_pct);
     const planFee = round2(combinedFee - permitFee);
