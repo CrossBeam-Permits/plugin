@@ -61,7 +61,7 @@ Use this to answer two questions: which plan sheets a project type needs, and wh
 
 ### Title Sheet (`title-sheet`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Title Sheet** (Required) — provide address of site and assessor's parcel number, legal description of the site, and contact information for the property owner, project architect or designer, civil engineer, and other design professionals (names, addresses, phone numbers, email addresses).
   - Include a detailed scope of work and a plan sheet index.
@@ -71,14 +71,14 @@ Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Se
 
 ### Survey (`survey`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Topographic Survey** (Conditional) — trigger: Exhibit C requires a survey for the project's type. Required scale 1/8" = 1'-0". Depict existing conditions and all public and private easements. Prepared, signed, and stamped by a licensed surveyor or civil engineer. The Site Survey Requirements handout (Exhibit E) carries additional requirements.
 - **Record of Survey** (Conditional) — Applies only when the project involves boundary or monument work, including resolving unclear lot lines or locating, resetting, or setting monuments. Show all property boundary lines, public and private easements, and whether new monuments were set to show the boundary lines. Prepared, signed, and stamped by a licensed surveyor or civil engineer, and filed for processing with the County Surveyor's Office for review and recordation.
 
 ### Site Plan (`site-plan`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Site Plan** (Conditional) — trigger: Exhibit C requires a site plan for the project's type. Required scale 1/8" = 1'-0".
   - Include a north arrow (magnetic and project north).
@@ -110,7 +110,7 @@ Source: City of Laguna Beach Residential Review Worksheet (7-14-25), Plan Submit
 
 ### Roof Plan (`roof-plan`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Roof Plan** (Conditional) — trigger: Exhibit C requires a roof plan for the project's type. Required scale 1/8" = 1'-0". Dimension and show the existing and proposed roof plans.
   - On the existing roof plan, delineate and dimension the existing roof area and the proposed demolition areas (eaves are included in roof area). Provide a table that tallies the existing and demolition roof areas.
@@ -118,7 +118,7 @@ Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Se
 
 ### Floor Plans (`floor-plans`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Floor Plans (as-built and proposed)** (Conditional) — trigger: Exhibit C requires floor plans for the project's type. Required scale 1/4" = 1'-0".
   - Orient the plans to match the site plan, including a north arrow (magnetic and project north) and property lines.
@@ -128,7 +128,7 @@ Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Se
 
 ### Elevation Views (`elevation-views`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Elevation Views (as-built and proposed)** (Conditional) — trigger: Exhibit C requires elevation views for the project's type. Required scale 1/4" = 1'-0".
   - Label height elevations of roofs, floors, plate lines, decks, and railings. Dimension ceiling heights.
@@ -140,25 +140,25 @@ Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Se
 
 ### Cross Sections (`cross-sections`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Cross Sections** (Conditional) — trigger: Exhibit C requires cross sections for the project's type. Required scale 1/4" = 1'-0". Provide a minimum of two perpendicular views through the complete site showing the structure and the lines of existing and proposed grade. Include the maximum allowed building envelope and elevation heights, and site improvements such as walls, terraces, and pools or spas. The City states that existing and proposed building heights are measured from the outside structural walls, including retaining walls when below grade.
 
 ### Floor Area Calcs. (`floor-area-calcs`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Floor Area Calculations** (Conditional) — trigger: Exhibit C requires floor area calculations for the project's type. Required scale 1/4" = 1'-0". Provide a separate, dimensioned plan using geometric shapes to show the method used to determine the existing and proposed floor areas. Identify living, garage, deck, and storage or mechanical areas, referenced to a table that itemizes and tallies each area. Floor area is calculated from the outside structural wall, including retaining walls when below grade.
 
 ### Open Space Calcs. (`open-space-calcs`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Open Space Calculations** (Conditional) — the matrix marks no open space calculations for any of the ministerial project types. Required scale 1/4" = 1'-0". Trigger stated by the City: "For projects that are subject to the open space requirements of LBMC 25.50.010, provide a separate dimensioned plan showing open space areas and calculations. Refer to the development standards of the underlying zoning district in Title 25 to determine applicability."
 
 ### Grading & Drainage (When > 20 Cu. Yd.) (`grading-drainage-when-20-cu-yd`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Grading and Drainage Plan** (Conditional) — trigger confirmed by staff: the project proposes grading and its cut and/or fill outside the existing building footprint exceeds 20 cubic yards; grading inside that footprint does not count. The matrix heads its column "Grading & Drainage (When > 20 Cu. Yd.)", marks it for the Grading and Hardscape project types, and marks it "if req." for an accessory dwelling unit, an addition under 10 percent, and retaining walls.
   - Provide a preliminary grading and drainage plan with the proposed cut and fill area delineated. Provide slope profiles to illustrate the extent of the proposed grading. Show contours for existing conditions and proposed work.
@@ -166,20 +166,20 @@ Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Se
 
 ### Landscape Plan (`landscape-plan`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Landscape Plan** (Conditional) — the matrix marks a landscape plan for the Landscape Improvements project type only. Required scale 1/8" = 1'-0". When landscape scope is in play, provide landscape plans including new and existing-to-remain plant material. The Landscape Submittal Checklist (Exhibit G) carries the comprehensive list of requirements. A pool, ground-level lounge deck, patio cover, or lawn shown incidentally does not by itself create landscape scope.
   - For R-1 zoned property, provide a landscape open space dimensioned plan [LBMC 25.10.008(O)].
 
 ### Lighting Plan (`lighting-plan`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Lighting Plan** (Conditional) — trigger: Exhibit C requires a lighting plan for the project's type. The matrix marks no lighting plan for any of the ministerial project types, so on a Zone Clearance this sheet is rarely in play. Required scale 1/8" = 1'-0". Show exterior site lighting, including all lighting fixtures proposed for the exterior of the building (soffit and surface mounted). Include a summary table, keyed to the plan, indicating proposed fixture type, quantity, lumens, and wattage. Include lighting cut sheets for verification against the City's Good Neighbor Outdoor Lighting requirements [LBMC 7.70].
 
 ### Fire Dept. Site Access Plan (`fire-dept-site-access-plan`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Fire Department Site Access Plan** (Conditional) — Required only when proposed new building-type construction (a new home, detached ADU, or other detached structure) could block existing fire access. Attached ADUs, additions, grading alone, interior work, roof or deck work, and surface replacement never trigger it. Neither VHFHSZ nor another hazard overlay triggers it. A legible, project-identifiable site-access depiction satisfies intake. Completed Fire review and technical adequacy belong to Building/Fire.
 - **Fire Protection Plan** (Conditional) — the current City application package or an identity-qualified official City designation combined with the form's exact VHFHSZ trigger may establish that this sheet applies. Planning checks presence, legibility, and identity only and routes it to Fire/Building.
@@ -187,13 +187,13 @@ Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Se
 
 ### Site and Right-of- Way Imp. Plan (`site-and-right-of-way-imp-plan`)
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance). https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Site and Right-of-Way Improvement Plan** (Conditional) — Applies for a new home or a major remodel under the Local Coastal Program's 50-percent test; for other projects, evaluate it only when site or right-of-way improvements are actually in scope. Required scale 1/8" = 1'-0". When applicable, provide a topographic survey (including public and private easements) and the improvement overlay.
 
 ### Additional information for certain sites
 
-Source: City of Laguna Beach Zone Clearance Application, "Updated July 2026", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance).
+Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045) (`../planning/zone-clearance.md`)
 
 - **Arch Beach Heights neighboring-window exhibit** — trigger stated by the City: the parcel is in the Arch Beach Heights Specific Plan area and the project proposes new windows. Dash in the horizontally projected outline of windows on existing neighboring structures within 10 feet of the proposed new windows on the elevation views [LBMC 25.35.090(B)(3)].
 - **Diamond Crestview Construction Staging Plan and Constraint Analysis** — trigger stated by the City: the Diamond Crestview Specific Plan applies. Refer to p. IV-10 of the Specific Plan.

@@ -4,9 +4,82 @@
     {
       "id": "design-review",
       "title": "Design Review Application",
-      "source": "City of Laguna Beach Design Review Application, \"Updated August 2026\" (the City's own file name dates it 08/05/2026), the section headed APPLICATION SUBMITTAL REQUIREMENTS, items 1 through 5. Retrieved 2026-08-14.",
+      "package": "DR",
+      "source": "Design Review Application Package (Updated August 2026), Application Submittal Requirements, items 1 through 5",
       "url": "https://www.lagunabeachcity.net/home/showpublisheddocument/26714/639216204685500000",
       "when_to_file": "The City states the trigger on page 1: \"This application includes a comprehensive list of information and documents that are required to submit an application for a project requiring Design Review. Projects requiring Design Review are identified in the Laguna Beach Municipal Code. (See LBMC Section 25.05.040.)\" The City also states: \"Additional applications are required when an applicant is requesting additional entitlements, such as a Coastal Development Permit.\"",
+      "exhibits": [
+        {
+          "letter": "A",
+          "title": "Community Development & City Attorney Deposits"
+        },
+        {
+          "letter": "B",
+          "title": "Advance Deposit and Reimbursement Agreement"
+        },
+        {
+          "letter": "C",
+          "title": "Project Submittal Requirements for Planning Review (Plan Sheet Submittal Matrix)",
+          "doc": "PSM",
+          "file": "plan-sheets/plan-sheet-matrix.md"
+        },
+        {
+          "letter": "D",
+          "title": "Project Summary Table",
+          "doc": "PST",
+          "file": "sources/pst.md"
+        },
+        {
+          "letter": "E",
+          "title": "Site Survey Requirements"
+        },
+        {
+          "letter": "F",
+          "title": "Major Remodel Handout",
+          "doc": "MR",
+          "file": "sources/mr.md"
+        },
+        {
+          "letter": "G",
+          "title": "Information Guide for Staking",
+          "doc": "STK",
+          "file": "sources/stk.md"
+        },
+        {
+          "letter": "H",
+          "title": "Landscape Submittal Checklist",
+          "doc": "LSC",
+          "file": "sources/lsc.md"
+        },
+        {
+          "letter": "I",
+          "title": "Affidavit"
+        },
+        {
+          "letter": "J",
+          "title": "Use and Disclosure of Architectural Drawings"
+        },
+        {
+          "letter": "K",
+          "title": "Early Neighbor Communication Best Practices",
+          "doc": "ENC",
+          "file": "sources/enc.md"
+        },
+        {
+          "letter": "L",
+          "title": "Early Neighbor Communication Outreach Report template",
+          "doc": "ENR",
+          "file": "sources/enr.md"
+        },
+        {
+          "letter": "M",
+          "title": "WQMP Submittal Form"
+        },
+        {
+          "letter": "N",
+          "title": "Government Code Section 65940 Checklist"
+        }
+      ],
       "sections": [
         {
           "heading": "APPLICATION AND FEES",
@@ -160,9 +233,88 @@
     {
       "id": "coastal-development-permit",
       "title": "Coastal Development Permit Application",
-      "source": "City of Laguna Beach Coastal Development Permit Application, \"Updated July 2026\", the section headed APPLICATION SUBMITTAL REQUIREMENTS. Retrieved 2026-08-14.",
+      "package": "CDP",
+      "source": "Coastal Development Permit Application (Updated July 2026), Application Submittal Requirements",
       "url": "https://www.lagunabeachcity.net/home/showpublisheddocument/26712/639216204320300000",
       "when_to_file": "The City states the trigger on page 1: \"The California Coastal Act of 1976 (Coastal Act) and the City's certified Local Coastal Program (LCP) requires a Coastal Development Permit (CDP) for all development within the coastal zone, unless specifically exempted or excluded (see Laguna Beach Municipal Code Section 25.07.008 and 25.07.010, respectively).\" The City also states that its CDP decisions are appealable to the California Coastal Commission in certain areas [LBMC 25.07.006], and that in Blue Lagoon, Lower Irvine Cove, and Three Arch Bay the Coastal Commission retains jurisdiction over development, including the initial consideration of Coastal Development Permits. The City further states: \"Additional applications are required when an applicant is requesting additional entitlements, such as a permit for Design Review.\"",
+      "exhibits": [
+        {
+          "letter": "A",
+          "title": "Community Development & City Attorney Deposits"
+        },
+        {
+          "letter": "B",
+          "title": "Advance Deposit and Reimbursement Agreement"
+        },
+        {
+          "letter": "C",
+          "title": "Project Submittal Requirements for Planning Review (Plan Sheet Submittal Matrix)",
+          "doc": "PSM",
+          "file": "plan-sheets/plan-sheet-matrix.md"
+        },
+        {
+          "letter": "D",
+          "title": "Project Summary Table",
+          "doc": "PST",
+          "file": "sources/pst.md"
+        },
+        {
+          "letter": "E",
+          "title": "Site Survey Requirements"
+        },
+        {
+          "letter": "F",
+          "title": "Major Remodel Handout",
+          "doc": "MR",
+          "file": "sources/mr.md"
+        },
+        {
+          "letter": "G",
+          "title": "Information Guide for Staking",
+          "doc": "STK",
+          "file": "sources/stk.md"
+        },
+        {
+          "letter": "H",
+          "title": "Landscape Submittal Checklist",
+          "doc": "LSC",
+          "file": "sources/lsc.md"
+        },
+        {
+          "letter": "I",
+          "title": "Affidavit"
+        },
+        {
+          "letter": "J",
+          "title": "Use and Disclosure of Architectural Drawings"
+        },
+        {
+          "letter": "K",
+          "title": "Early Neighbor Communication Best Practices",
+          "doc": "ENC",
+          "file": "sources/enc.md"
+        },
+        {
+          "letter": "L",
+          "title": "Early Neighbor Communication Outreach Report template",
+          "doc": "ENR",
+          "file": "sources/enr.md"
+        },
+        {
+          "letter": "M",
+          "title": "WQMP Submittal Form"
+        },
+        {
+          "letter": "N",
+          "title": "Government Code Section 65940 Checklist"
+        },
+        {
+          "letter": "O",
+          "title": "Bluff Edge Determinations",
+          "doc": "BLF",
+          "file": "sources/blf.md"
+        }
+      ],
       "sections": [
         {
           "heading": "APPLICATION AND FEES",
@@ -286,9 +438,62 @@
     {
       "id": "adu",
       "title": "ADU & JADU Application",
-      "source": "City of Laguna Beach ADU & JADU Application, \"Updated August 2026\" (the City's own file names date the August revision 08/05/2026), the section headed APPLICATION SUBMITTAL REQUIREMENTS, items 1 through 9..",
+      "package": "ADU",
+      "source": "ADU & JADU Application (Updated August 2026), Application Submittal Requirements, items 1 through 9",
       "url": "https://www.lagunabeachcity.net/home/showpublisheddocument/27032",
       "when_to_file": "The City states the trigger on page 1: \"This application includes a comprehensive list of information and documents that are required to submit an application for an accessory dwelling unit ('ADU') and/or junior accessory dwelling unit ('JADU').\" The City also states: \"Additional applications are required when an applicant is requesting additional entitlements, such as a Coastal Development Permit or a permit for Design Review,\" and gives its own examples of Design Review triggers on an ADU project: \"design review is required for grading in exceed of 20 cubic yards outside of the building footprint, new vehicular access, retaining walls in excess of 5 feet, decks more than 3 feet above adjacent existing legal grade, and certain fences. (see LBMC Section 25.05.040.)\" The City's development standards are at LBMC Chapter 25.17; the application notes that as of March 2025 Chapter 25.17 is replaced by Urgency Ordinance No. 1713.",
+      "exhibits": [
+        {
+          "letter": "A",
+          "title": "Processing ADUs and JADUs Frequently Asked Questions (FAQs)",
+          "doc": "AFQ",
+          "file": "sources/afq.md"
+        },
+        {
+          "letter": "B",
+          "title": "Is a CDP Required? (a flowchart)"
+        },
+        {
+          "letter": "C",
+          "title": "Government Code Section 65940 Checklist"
+        },
+        {
+          "letter": "D",
+          "title": "Deposits"
+        },
+        {
+          "letter": "E",
+          "title": "Advance Deposit and Reimbursement Agreement"
+        },
+        {
+          "letter": "F",
+          "title": "Project Submittal Requirements for Planning Review (Plan Sheet Submittal Matrix)",
+          "doc": "PSM",
+          "file": "plan-sheets/plan-sheet-matrix.md"
+        },
+        {
+          "letter": "G",
+          "title": "Project Summary Table",
+          "doc": "PST",
+          "file": "sources/pst.md"
+        },
+        {
+          "letter": "H",
+          "title": "Site Survey Requirements"
+        },
+        {
+          "letter": "I",
+          "title": "Affidavit"
+        },
+        {
+          "letter": "J",
+          "title": "Use and Disclosure of Architectural Drawings"
+        },
+        {
+          "letter": "K",
+          "title": "WQMP Submittal Form"
+        }
+      ],
       "sections": [
         {
           "heading": "APPLICATION AND FEES",
@@ -419,9 +624,66 @@
     {
       "id": "zone-clearance",
       "title": "Zone Clearance Application",
-      "source": "City of Laguna Beach Zone Clearance Application, \"Updated July 2026\", Section V (Application Submittal Requirements) and the exhibits that section cites. Retrieved 2026-08-14. Governing section: LBMC 25.05.045 (Zone Clearance).",
+      "package": "ZC",
+      "source": "Zone Clearance Application (Updated July 2026), Section V, Application Submittal Requirements, and the exhibits it cites (LBMC 25.05.045)",
       "url": "https://www.lagunabeachcity.net/home/showpublisheddocument/26718/639216211418770000",
       "when_to_file": "The City states the trigger on page 1 of the application: this is the application \"for projects that DO NOT require a discretionary planning entitlement, such as Design Review or a Coastal Development Permit.\" A planner screens the application against the checklist below. When the application is complete and no discretionary entitlement is required, the City issues a zoning clearance and the applicant may then submit for a Building Permit.",
+      "exhibits": [
+        {
+          "letter": "A",
+          "title": "Community Development & City Attorney Deposits"
+        },
+        {
+          "letter": "B",
+          "title": "Advance Deposit and Reimbursement Agreement"
+        },
+        {
+          "letter": "C",
+          "title": "Project Submittal Requirements for Planning Review (Plan Sheet Submittal Matrix)",
+          "doc": "PSM",
+          "file": "plan-sheets/plan-sheet-matrix.md"
+        },
+        {
+          "letter": "D",
+          "title": "Project Summary Table",
+          "doc": "PST",
+          "file": "sources/pst.md"
+        },
+        {
+          "letter": "E",
+          "title": "Site Survey Requirements"
+        },
+        {
+          "letter": "F",
+          "title": "Major Remodel Handout",
+          "doc": "MR",
+          "file": "sources/mr.md"
+        },
+        {
+          "letter": "G",
+          "title": "Landscape Submittal Checklist",
+          "doc": "LSC",
+          "file": "sources/lsc.md"
+        },
+        {
+          "letter": "H",
+          "title": "Affidavit"
+        },
+        {
+          "letter": "I",
+          "title": "WQMP Submittal Form"
+        },
+        {
+          "letter": "J",
+          "title": "Bluff Edge Determinations",
+          "doc": "BLF",
+          "file": "sources/blf.md"
+        },
+        {
+          "letter": "K",
+          "title": "Government Code Section 65940 Checklist"
+        }
+      ],
       "sections": [
         {
           "heading": "APPLICATION AND FEES",
@@ -788,8 +1050,70 @@
     {
       "id": "conditional-use-permit",
       "title": "Conditional Use Permit Application",
-      "source": "City of Laguna Beach Conditional Use Permit Application, \"Updated July 2026\", the section headed APPLICATION SUBMITTAL REQUIREMENTS, items 1 through 11. Current source URL: https://www.lagunabeachcity.net/home/showpublisheddocument/26463/639271347299500000. The July 2026 edition was retrieved 2026-08-14; the City republished the form on 2026-09-17 as \"Updated August 2026\" and re-linked that same file on 2026-10-14. The deliverables in items 1 through 11 are unchanged in the August edition. Exhibit A dropped the agreement form itself: it is now the deposit table plus the City's procedure, under which the Planner attaches the Reimbursement Agreement to the first incomplete letter.",
+      "package": "CUP",
+      "source": "Conditional Use Permit Application (Updated August 2026), Application Submittal Requirements, items 1 through 11",
+      "url": "https://www.lagunabeachcity.net/home/showpublisheddocument/26463/639271347299500000",
       "when_to_file": "The City states the trigger on page 1: \"Some uses are allowed in a zoning district but may not fit every location because of their size, intensity, or other characteristics. These uses require a CUP because they could have moderate to significant impacts on the site or nearby properties.\" The form covers \"an application for a Conditional Use Permit ('CUP'), including a CUP amendment.\" The City states the Planning Commission reviews all CUP applications, and that where a project requires multiple entitlements the Planning Commission is the approval authority except as the Municipal Code otherwise specifies. The City also states: \"Additional applications are required when an applicant is requesting additional entitlements, such as a permit for Design Review and/or a Coastal Development Permit.\"",
+      "exhibits": [
+        {
+          "letter": "A",
+          "title": "Deposits and reimbursement procedure (the Planner sends the Reimbursement Agreement with the first incomplete letter)"
+        },
+        {
+          "letter": "B",
+          "title": "Basic Site and Floor Requirements (Architectural Plan, Land Use Change and Exterior Improvements)"
+        },
+        {
+          "letter": "C",
+          "title": "Project Submittal Requirements for Planning Review (Plan Sheet Submittal Matrix)",
+          "doc": "PSM",
+          "file": "plan-sheets/plan-sheet-matrix.md"
+        },
+        {
+          "letter": "D",
+          "title": "Project Summary Table",
+          "doc": "PST",
+          "file": "sources/pst.md"
+        },
+        {
+          "letter": "E",
+          "title": "Site Survey Requirements"
+        },
+        {
+          "letter": "F",
+          "title": "Major Remodel Handout",
+          "doc": "MR",
+          "file": "sources/mr.md"
+        },
+        {
+          "letter": "G",
+          "title": "Information Guide for Staking",
+          "doc": "STK",
+          "file": "sources/stk.md"
+        },
+        {
+          "letter": "H",
+          "title": "Landscape Submittal Checklist",
+          "doc": "LSC",
+          "file": "sources/lsc.md"
+        },
+        {
+          "letter": "I",
+          "title": "Affidavit"
+        },
+        {
+          "letter": "J",
+          "title": "Use and Disclosure of Architectural Drawings"
+        },
+        {
+          "letter": "K",
+          "title": "Hazardous Waste & Substances Form"
+        },
+        {
+          "letter": "L",
+          "title": "Government Code Section 65940 Checklist"
+        }
+      ],
       "sections": [
         {
           "heading": "APPLICATION AND FEES",
@@ -909,9 +1233,70 @@
     {
       "id": "variance",
       "title": "Variance Application",
-      "source": "City of Laguna Beach Variance Application, \"Updated July 2026\", the section headed APPLICATION SUBMITTAL REQUIREMENTS, items 1 through 5. Retrieved 2026-08-14.",
+      "package": "VAR",
+      "source": "Variance Application (Updated July 2026), Application Submittal Requirements, items 1 through 5",
       "url": "https://www.lagunabeachcity.net/home/showpublisheddocument/26716/639216205093070000",
       "when_to_file": "The City states the trigger on page 1: \"This application includes a comprehensive list of information and documents that are required to submit an application for a variance.\" On when a variance applies, the City states that the variance procedure \"is designed to permit adjustments to the zoning regulations when there are special or extraordinary circumstances applying to a parcel of land or building which prevent the property from being used to the extent intended by the zoning regulations,\" and that \"A variance is intended to be the rare exception, not the rule.\" The City also states: \"Additional applications are required when an applicant is requesting additional entitlements, such as a permit for Design Review.\" The procedures are at LBMC 25.05.025.",
+      "exhibits": [
+        {
+          "letter": "A",
+          "title": "Community Development & City Attorney Deposits"
+        },
+        {
+          "letter": "B",
+          "title": "Advance Deposit and Reimbursement Agreement"
+        },
+        {
+          "letter": "C",
+          "title": "Project Submittal Requirements for Planning Review (Plan Sheet Submittal Matrix)",
+          "doc": "PSM",
+          "file": "plan-sheets/plan-sheet-matrix.md"
+        },
+        {
+          "letter": "D",
+          "title": "Project Summary Table",
+          "doc": "PST",
+          "file": "sources/pst.md"
+        },
+        {
+          "letter": "E",
+          "title": "Site Survey Requirements"
+        },
+        {
+          "letter": "F",
+          "title": "Major Remodel Handout",
+          "doc": "MR",
+          "file": "sources/mr.md"
+        },
+        {
+          "letter": "G",
+          "title": "Landscape Submittal Checklist",
+          "doc": "LSC",
+          "file": "sources/lsc.md"
+        },
+        {
+          "letter": "H",
+          "title": "Affidavit"
+        },
+        {
+          "letter": "I",
+          "title": "Use and Disclosure of Architectural Drawings"
+        },
+        {
+          "letter": "J",
+          "title": "WQMP Submittal Form"
+        },
+        {
+          "letter": "K",
+          "title": "Government Code Section 65940 Checklist"
+        },
+        {
+          "letter": "L",
+          "title": "Bluff Edge Determinations",
+          "doc": "BLF",
+          "file": "sources/blf.md"
+        }
+      ],
       "sections": [
         {
           "heading": "APPLICATION AND FEES",
@@ -1041,8 +1426,29 @@
     {
       "id": "sign-permit",
       "title": "Sign Permit Application",
-      "source": "City Sign Permit Application Package, Updated July 2026, APPLICATION SUBMITTAL REQUIREMENTS §§1–4 and Exhibit D, “What information is required?” Verified 2026-09-08.",
+      "package": "SGN",
+      "source": "Sign Permit Application Package (Updated July 2026), Application Submittal Requirements, items 1 through 4, and Exhibit D",
       "url": "https://www.lagunabeachcity.net/home/showpublisheddocument/26375/639192070419070000",
+      "exhibits": [
+        {
+          "letter": "A",
+          "title": "Affidavit"
+        },
+        {
+          "letter": "B",
+          "title": "Use and Disclosure of Architectural Drawings"
+        },
+        {
+          "letter": "C",
+          "title": "Government Code Section 65940 Checklist"
+        },
+        {
+          "letter": "D",
+          "title": "Informational Guide for a Sign Permit",
+          "doc": "SPG",
+          "file": "sources/spg.md"
+        }
+      ],
       "sections": [
         {
           "heading": "APPLICATION AND FEES",
@@ -1133,9 +1539,24 @@
     {
       "id": "revocable-encroachment-permit",
       "title": "Revocable Encroachment Permit Application",
-      "source": "City of Laguna Beach Revocable Encroachment Permit Application, \"Updated July 2026\", the section headed APPLICATION SUBMITTAL REQUIREMENTS, items 1 through 6, plus the application form and Exhibits A, B and C. Retrieved 2026-08-14.",
+      "package": "REP",
+      "source": "Revocable Encroachment Permit Application (Updated July 2026), Application Submittal Requirements, items 1 through 6",
       "url": "https://www.lagunabeachcity.net/home/showpublisheddocument/26469/639198116032630000",
       "when_to_file": "The City states the trigger on page 1: a Revocable Encroachment Permit (\"REP\") \"may allow minor construction in an otherwise unimproved, unused public right-of-way.\" The City limits the class of project to \"minor structures such as low fences and retaining walls, walkways, stairs and construction incidentally related to landscape activities such as steppingstones, walking surfaces, planter areas and irrigation systems.\" The City also states a REP \"shall not be used for any structure or improvement that, if demand is made for its removal, will create any nonconforming conditions or unlawful conditions under the provisions of the municipal code or any other codes, regulations or standards incorporated therein.\" The REP \"consists of discretionary approval by the Community Development Director or their designee, following a noticed public hearing.\" The City states that use and maintenance of an encroachment in the public right-of-way \"is not a right but a privilege extended by the City acting as the custodian of the overall public interest.\" The City directs the applicant to the procedures for a revocable encroachment permit at LBMC 11.50 and to the Zoning Code more generally at Title 25. The City also states: \"Additional applications are required when an applicant is requesting additional entitlements, such as Design Review.\"",
+      "exhibits": [
+        {
+          "letter": "A",
+          "title": "Affidavit"
+        },
+        {
+          "letter": "B",
+          "title": "Revocable License and Encroachment Permit Agreement"
+        },
+        {
+          "letter": "C",
+          "title": "Government Code Section 65940 Checklist"
+        }
+      ],
       "sections": [
         {
           "heading": "APPLICATION AND FEES",
@@ -1191,6 +1612,7 @@
             },
             {
               "key": "gov_code_65940_checklist",
+              "title": "Government Code Section 65940 Checklist",
               "required": "baseline",
               "detail": "Exhibit C. The applicant signs three separate statements: that the application's list of information and documents is the criteria the City applies to determine completeness under Government Code Sections 65940 and 65941; that the applicant understands the completeness review procedure under Sections 65940 and 65943; and a certification of compliance with Government Code Section 65962.5 on the lists of hazardous waste and substance facilities and sites. Apply the same signature rule as the affidavit."
             }
@@ -1243,8 +1665,32 @@
     {
       "id": "lot-line-adjustment",
       "title": "Lot Line Adjustment Application",
-      "source": "City of Laguna Beach Lot Line Adjustment Application, \"Updated July 2026\" (City doc 26467), the section headed APPLICATION SUBMITTAL REQUIREMENTS, items 1 through 7, the application form and the List of Exhibits A through E. Transcribed 2026-11-29.",
+      "package": "LLA",
+      "source": "Lot Line Adjustment Application (Updated July 2026), Application Submittal Requirements, items 1 through 7",
+      "url": "https://www.lagunabeachcity.net/home/showpublisheddocument/26467/639198115671300000",
       "when_to_file": "The City states the trigger on page 1: \"an application for Lot Line Adjustment ('LLA').\" Lot line adjustments are regulated by LBMC 21.08.030, which requires the application to be filed by the legal owner(s) of every parcel, drawn \"in a clear, legible and professional manner using conventional surveying or civil engineering techniques\" because the approved forms are recorded, and accompanied by \"an acceptable current title report, excerpt or lot book report that verifies the legal ownership of the parcels under consideration.\" The City states: \"Additional applications are required when an applicant requests additional entitlements, such as Coastal Development Permit.\"",
+      "exhibits": [
+        {
+          "letter": "A",
+          "title": "Affidavit"
+        },
+        {
+          "letter": "B",
+          "title": "Government Code Section 65940 Checklist"
+        },
+        {
+          "letter": "C",
+          "title": "Legal Description (form)"
+        },
+        {
+          "letter": "D",
+          "title": "Lot Line Adjustment Map (form)"
+        },
+        {
+          "letter": "E",
+          "title": "Site Plan (form)"
+        }
+      ],
       "sections": [
         {
           "heading": "APPLICATION AND FEES",
@@ -1324,6 +1770,7 @@
             },
             {
               "key": "gov_code_65940_checklist",
+              "title": "Government Code Section 65940 Checklist",
               "required": "baseline",
               "detail": "Exhibit B: the applicant signs the statement on the criteria for completeness, the statement on the completeness review procedure, and the certification on hazardous waste and substance sites (Government Code Section 65962.5). Screen it as one deliverable with three applicant signatures."
             }
@@ -1334,7 +1781,27 @@
     {
       "id": "wireless-facility-permit",
       "title": "Wireless Facility Permit Application",
-      "source": "Wireless Facility Permit Application, Updated April 2026, §VIII REQUIREMENTS, printed pages 5–8 (A.1–A.18), and §I. Verified 2026-09-08. The source repeats A.1 for fees and A.2 for noticing; stable keys distinguish those separate rows.",
+      "package": "WFP",
+      "source": "Wireless Facility Permit Application (Updated April 2026), Section VIII, Requirements (A.1 through A.18)",
+      "url": "https://www.lagunabeachcity.net/home/showpublisheddocument/10523/639128851051000000",
+      "exhibits": [
+        {
+          "letter": "A",
+          "title": "Advance Deposit and Reimbursement Agreement"
+        },
+        {
+          "letter": "B",
+          "title": "Affidavit"
+        },
+        {
+          "letter": "C",
+          "title": "Use and Disclosure of Architectural Drawings"
+        },
+        {
+          "letter": "D",
+          "title": "Government Code Section 65940 Checklist"
+        }
+      ],
       "sections": [
         {
           "heading": "APPLICATION AND FEES",
