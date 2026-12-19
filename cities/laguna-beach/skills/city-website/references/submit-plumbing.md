@@ -95,7 +95,7 @@ a correction request *before* the plans are reviewed at all.
 
 ## Optional attachment slots worth knowing
 
-Eight more categories exist on this type, all PDF unless noted, unlimited files
+Seventeen more categories exist on this type, all PDF unless noted, unlimited files
 unless noted:
 
 - **Plans** — "Project Plans for Reviews", one file. The City's written instruction asks for project plans "if applicable"; this is where they go. A like-for-like water-heater swap often has none; a repipe or a sewer job does.
@@ -104,6 +104,7 @@ unless noted:
 - **Plan Check Responses** (.doc/.docx/.pdf/.jpg/.jpeg) — where you upload your answers to a correction letter on a resubmittal.
 - **Revision Form** — for a change after the permit exists. The slot's description now links the City's **Building Plan Revision** form directly, https://www.lagunabeachcity.net/home/showpublisheddocument/23603/639274900407100000 (it pointed to the Applications & Forms page before). [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/188/0/0, attachment setup read through the portal's public API, as of 2026-11-24]
 - **Mechanical Equipment Guide** — the slot exists on this type too, and its description carries the same "REQUIRED FOR ALL A/C PERMITS BY PLANNING" words as on every type that has it. Only the Mechanical Permit (186) repeats the instruction on its More Info step. See `submit-mechanical.md`.
+- **Issuance paperwork** — 9 slots the City added between 2026-12-07 and 2026-12-14, all optional, PDF only, and described only by their names: **Electric Company Approval/Waiver**, **Forward Lateral Sewer Video Receipt**, **Gas Company Approval/Waiver**, **Letter of Authorization**, **MEP Takeoff Sheet**, **Meter Spot or Work Order**, **Proof of Property Ownership**, **Signed Permit Declaration**, **Valid Form of Identification**. What they line up with, and what to tell an applicant: `how-to-submit.md` → "Channel D". [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/188/0/0, attachment setup read through the portal's public API, as of 2026-12-14]
 - **Miscellaneous** (.pdf/.tif/.tiff/.jpeg/.jpg/.png) — everything else.
 
 [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/188/0/0, as of 2026-08-10]
@@ -123,6 +124,8 @@ Building Division, (949) 497-0715.
 - **Optional slots:** Energy Calculations and Energy Calculation Addendum, the Mechanical
   Equipment Guide, Specification Sheets, Plan Check Responses, Permit Application, and
   Miscellaneous.
+  Since December 2026 the revision file set also carries the nine optional
+  issuance-paperwork slots listed above (as of 2026-12-14).
 - **The intake** opens with a required **Revision Number** and an optional **Additional
   Valuation**, then an "Additional Plumbing" count sheet (37 fields, all optional). The portal does not
   say whether to count the whole job again or only what the revision adds; the group name

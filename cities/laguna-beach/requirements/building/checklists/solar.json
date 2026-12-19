@@ -30,7 +30,7 @@
         "applies_when": {
           "question": "Is this an ordinary roof-mounted PV plan-check submittal, including a mixed packet whose other application is a reroof, remodel, or similar non-SolarAPP+ filing, rather than a standalone SolarAPP+ automated issuance packet?",
           "if_yes": "Submit the digital plan set for the roof-mounted PV system.",
-          "if_no": "Do not omit it because solar equipment or SolarAPP+ documents appear on a reroof, remodel, or other non-SolarAPP+ application."
+          "if_no": "Solar equipment or SolarAPP+ documents on a reroof, remodel, or other non-SolarAPP+ application do not make it inapplicable."
         },
         "detail": "Submit the digital plan set for the roof-mounted PV system.",
         "source": {

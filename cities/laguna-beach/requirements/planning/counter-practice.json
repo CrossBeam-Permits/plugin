@@ -134,6 +134,7 @@
       "Title Sheet",
       "Cross Sections",
       "Elevation Views",
+      "Roof Plan",
       "Floor Plans"
     ],
     "threshold_percent": 50,
