@@ -122,8 +122,7 @@
         "scopes": ["residential-wall-fence"],
         "applies_when": {
           "question": "Is this wall filed against the City's Standard Block Wall Detail rather than an engineered design?",
-          "if_yes": "The wall must stand alone and retain nothing. A standard-detail wall drawn retaining grade, or tied into a structure, needs an engineered design instead.",
-          "if_no": "Omit it for an engineered retaining wall or engineered site wall, and for a wood, vinyl or metal fence."
+          "if_yes": "The wall must stand alone and retain nothing. A standard-detail wall drawn retaining grade, or tied into a structure, needs an engineered design instead."
         },
         "detail": "The standard detail covers a freestanding site wall: it retains no soil and forms no part of a building or other structure. A wall filed against the standard detail that is shown retaining grade, or tied into a structure, has left the bulletin and needs an engineered design. It never applies to an engineered retaining wall, which is the residential-retaining-wall case, or to a wood, vinyl or metal fence.",
         "source": {

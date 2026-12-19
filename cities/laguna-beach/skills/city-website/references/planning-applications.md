@@ -39,7 +39,7 @@ tab; full list including handouts in forms-index.md):
 | Revocable Encroachment Permit | https://www.lagunabeachcity.net/home/showpublisheddocument/26469/639198116032630000 |
 | SB 9 | https://www.lagunabeachcity.net/home/showpublisheddocument/26958/639232726993730000 |
 | SB 330 | https://www.lagunabeachcity.net/home/showpublisheddocument/25865/639149016472470000 |
-| Short-Term Lodging – Administrative Use Permit | https://www.lagunabeachcity.net/home/showpublisheddocument/26459/639198108475000000 |
+| Short-Term Lodging – Administrative Use Permit (package "Updated July 2026"; the City re-posted it under a new document id in December 2026, and the old link now returns 404) | https://www.lagunabeachcity.net/home/showpublisheddocument/25753/639324022858870000 |
 | Sign Permit | https://www.lagunabeachcity.net/home/showpublisheddocument/26375/639192070419070000 |
 | Temporary Use Permit | https://www.lagunabeachcity.net/home/showpublisheddocument/26473/639198118552870000 |
 | Tentative Parcel and Tract Map | https://www.lagunabeachcity.net/home/showpublisheddocument/26471/639198118248270000 |

@@ -86,7 +86,7 @@ below (see next section) — the City just does not call it out here.
 
 ## Optional attachment slots worth knowing
 
-39 more categories exist on this type — the City gave it the **same 41-slot file
+55 more categories exist on this type — the City gave it the **same 57-slot file
 set as the Residential and Commercial permits**, so several slots are plainly
 inherited boilerplate rather than fire-specific asks. The ones most likely to
 matter here:
@@ -98,12 +98,38 @@ matter here:
 - **Fire Plan Check Response** and the general **Plan Check Responses** slot — where you upload your answers to a correction letter on a resubmittal. Per-division response slots also exist for Building, Planning, Public Works, and Water Quality.
 - **Revision Form** and **Revised Permit Application** — for changes after submittal. The Revision Form slot's description now links the City's **Building Plan Revision** form directly, https://www.lagunabeachcity.net/home/showpublisheddocument/23603/639274900407100000 (it pointed to the Applications & Forms page before). [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/190/0/0, attachment setup read through the portal's public API, as of 2026-11-24]
 - **Health Approval** and **Hydrant Flow Report** — two slots the City added between 2026-10-19 and 2026-10-26. Both are optional, and the portal describes each only by its name. Two City rules use the same names. A project with a fire sprinkler system needs an LBFD Hydrant Flow Report from a water-purveyor flow test no more than 6 months old (LBMC Title 15 §15.01.070, amending NFPA 13 §28.1.3). A project with a food operation or another Environmental Health-regulated use needs Orange County Environmental Health approval (the City's 2026 building issuance-requirements checklist). The portal does not tie either slot to those rules, so ask the Building Division, (949) 497-0715, before telling an applicant a slot is required. [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/190/0/0, attachment setup read through the portal's public API, as of 2026-10-26]
+- **Issuance paperwork** — 16 slots the City added between 2026-12-07 and 2026-12-14, all optional, PDF only, and described only by their names: **Abatement Certification**, **Construction Staging Notification**, **Construction Staging Signed Affidavit**, **Electric Company Approval/Waiver**, **Forward Lateral Sewer Video Receipt**, **Gas Company Approval/Waiver**, **Letter of Authorization**, **MEP Takeoff Sheet**, **Meter Spot or Work Order**, **Proof of Property Ownership**, **SCAQMD 1403 Asbestos Notification Receipt**, **SCAQMD 1403 Demolition Notification Receipt**, **SCAQMD Demolition Notification**, **School District Development Fee Receipt**, **Signed Permit Declaration**, **Valid Form of Identification**. What they line up with, and what to tell an applicant: `how-to-submit.md` → "Channel D". [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/190/0/0, attachment setup read through the portal's public API, as of 2026-12-14]
 - **Miscellaneous** — the catch-all; it is the only slot that also takes images.
 - Inherited-boilerplate slots you can ignore unless they genuinely apply: **Roof Material Color Swatch**, **Mechanical Equipment Guide**, **WQMP**, **WELO Calculations/Report**, **Grading Plans**, **Survey**, **Energy Calculations**, **Asbestos Report**.
 
 Most accept PDF only; the response slots also take .doc/.docx/.jpg/.jpeg, and
 Miscellaneous takes .tif/.tiff/.jpeg/.jpg/.png.
 [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/190/0/0, as of 2026-08-10]
+
+## Revising an issued permit (Revision work class)
+
+Between 2026-12-07 and 2026-12-14 the City added a **Revision** work class to this
+type (portal filing behavior "Pay First"). Residential (183), Commercial (184), Mixed
+Use (374) and the three trade permits (186, 187, 188) already had one. It is a work
+class of type 190, not an application type of its own. It is set up differently from
+the others:
+
+- **Files.** It uses this type's own file set, so the required uploads are the signed
+  **Permit Application** and **Plans**, not the **Revised Plans**, **Original Plans
+  Approved/Stamped by City** and **Revision Form** trio the other Revision work classes
+  require. The **Revision Form** slot is there but optional; it links the City's
+  **Building Plan Revision** form: https://www.lagunabeachcity.net/home/showpublisheddocument/23603/639274900407100000.
+- **Intake.** Unlike the plain Fire Residential application, it has intake questions:
+  five groups, none of them required. "General Info/Development Fees" holds a
+  **Revision Number** and an **Additional Valuation** field with office-style fields
+  (water quality inspection, fencing, recycling, grading permit number, finals,
+  construction deposit); then "Plan Checkers" and the "Additional Electrical",
+  "Additional Mechanical" and "Additional Plumbing" count sheets. On the other Revision
+  work classes the Revision Number is required; here it is not.
+- To revise an issued fire residential permit, or if you cannot find the revision path
+  in the portal, call the Building Division, (949) 497-0715.
+
+[source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService (Revision work class, file set and intake layout read through the portal's public API), as of 2026-12-14]
 
 ## Contacts and licences
 
