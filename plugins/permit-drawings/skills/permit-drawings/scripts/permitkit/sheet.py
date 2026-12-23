@@ -105,6 +105,7 @@ class Sheet:
         self.stamp_box = None
         self._panels = 0
         self._finished = False
+        self._version_at = None        # where print_version() writes, set by the title block
         self._key_plan = None
         self._side = None
         self.slots: dict = {}
@@ -497,6 +498,27 @@ class Sheet:
         self.text_over_geometry = text_over_geometry(pg)
         return pg
 
+    def print_version(self, version: int) -> None:
+        """Print the set version this sheet last changed in, under the sheet number.
+
+        The build calls it after finish(): the version depends on what the
+        finished sheet draws (history.py), and the title block does not count.
+        """
+        x, y = self._version_at
+        self._tb_text("sheet_version", x, y, f"SHEET VERSION {version}", size=6.5, color=INK2, anchor="middle")
+
+    def key_plan_page(self) -> Page | None:
+        """The key plan alone, in a fixed box, or None. It sits in the title block, whose
+        height follows the project's text, so history.py reads it from here."""
+        if not self._key_plan:
+            return None
+        page, self.page = self.page, Page(self.id, 144.0, self._key_plan["height"])
+        try:
+            self._draw_key_plan((0.0, 0.0, self.page.width, self.page.height))
+            return self.page
+        finally:
+            self.page = page
+
     def _tb_text(self, field, x, y, s, **kw):
         kw.setdefault("region", "tb")
         kw.setdefault("layer", "frame_text")
@@ -655,7 +677,8 @@ class Sheet:
                               anchor="middle")
                 self._tb_text("sheet_count", cx, top - 22 - id_size * 0.78 - 11,
                               f"{idx + 1} OF {len(self.project.sheets)}", size=6.5, color=INK2, anchor="middle")
-            return 30 + id_size * 0.78 + 14, draw
+                self._version_at = (cx, top - 22 - id_size * 0.78 - 20)
+            return 30 + id_size * 0.78 + 17, draw
 
         scale_text = title_block_scale(v.scale.printed for v in self.views)
         self.scale_text = scale_text

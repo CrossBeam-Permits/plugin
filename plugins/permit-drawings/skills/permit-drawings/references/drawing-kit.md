@@ -30,6 +30,7 @@ python3 -m permitkit site site/site.json project.json --apply   # import a feasi
 python3 -m permitkit options project.json [--pick A1]           # layout options page for the owner (layout-options.md)
 python3 -m permitkit engineer project.json --out build/engineer # the engineer packet (engineer-packet.md)
 python3 -m permitkit revise revise.json             # fixes over a set the kit did not draw (revise-sheets.md)
+python3 -m permitkit history status project.json     # versions, notes and the 3D behind them (versions.md)
 python3 -m permitkit api [module ...]               # every drawing call with its signature
 python3 -m permitkit modules                        # which optional modules are installed
 ```

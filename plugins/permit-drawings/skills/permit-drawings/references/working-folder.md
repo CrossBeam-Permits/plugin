@@ -9,7 +9,7 @@ permit-work/
 ├── sheets/           one script per sheet; each reads only project.json
 ├── build/            kit output: sheet PDFs, previews, QA report, build.json
 ├── package/          one folder per city round: round-0/, round-1/, ...
-├── history/          superseded builds and the frozen approved set, each labeled
+├── history/          every version of the set: CHANGES.md, versions.json, v1/, v2/ (`versions.md`); the frozen approved set
 ├── questions/        pictures sent to the owner with a question; the build never touches it
 └── logs/
     ├── setup.md            skill version, modules, guide version, host, tool map

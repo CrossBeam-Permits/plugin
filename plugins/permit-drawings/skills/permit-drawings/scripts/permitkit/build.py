@@ -29,7 +29,7 @@ import subprocess
 import sys
 import tempfile
 
-from . import __version__
+from . import __version__, history
 from .bind import write_set
 from .display import LayoutError
 from .drafting import view_linework
@@ -85,6 +85,10 @@ def _sheet_imports(folder: str):
     named like a .py file in that folder is evicted from sys.modules before and
     after, so a second build (or another project's common.py) never reuses a
     stale copy. Modules evicted that existed before the build are restored.
+    No bytecode is written, and leftover cache is ignored: Python's cache
+    compares time in whole seconds and size, so a one-character edit right
+    after a build would draw the old script. Stopping writes is not enough
+    when a previous kit already left `__pycache__` in the sheet folder.
     """
     names = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(folder, "*.py"))}
     names |= {os.path.basename(os.path.dirname(f)) for f in glob.glob(os.path.join(folder, "*", "__init__.py"))}
@@ -95,11 +99,17 @@ def _sheet_imports(folder: str):
             if mod.split(".")[0] in names:
                 gone[mod] = sys.modules.pop(mod)
         return gone
-    saved = evict()
+    saved, no_bytecode, old_prefix = evict(), sys.dont_write_bytecode, sys.pycache_prefix
+    cache = tempfile.mkdtemp(prefix="permitkit-pyc-")
     sys.path.insert(0, folder)
+    sys.dont_write_bytecode = True
+    sys.pycache_prefix = cache
     try:
         yield
     finally:
+        sys.dont_write_bytecode = no_bytecode
+        sys.pycache_prefix = old_prefix
+        shutil.rmtree(cache, ignore_errors=True)
         try:
             sys.path.remove(folder)
         except ValueError:
@@ -162,40 +172,25 @@ def _sha(path: str) -> str:
 
 
 def inputs_sha256(project) -> dict:
-    """SHA-256 of every input besides project.json: each .py file in the sheet
-    script folders (a sheet can import common.py) and each attached PDF. QA
+    """SHA-256 of every input besides project.json (history.input_files). QA
     compares them with the build, so a script edited after a build, or a build
     that failed and left the old outputs, reads as stale."""
-    out = {}
-    folders = {os.path.dirname(project.resolve_path(e["script"])) for e in project.sheets if e.get("script")}
-    for folder in sorted(folders):
-        for name in sorted(os.listdir(folder)):
-            path = os.path.join(folder, name)
-            if name.endswith(".py") and os.path.isfile(path):
-                out[os.path.relpath(path, project.dir).replace(os.sep, "/")] = _sha(path)
-    for e in project.sheets:
-        if e.get("attach"):
-            path = project.resolve_path(e["attach"])
-            if os.path.isfile(path):
-                out[e["attach"]] = _sha(path)
-    return out
+    files = history.input_files(project)
+    files.pop(os.path.basename(project.path), None)
+    return files
 
 
-def build_set(project_path: str, out_dir: str, check_determinism: bool = False,
-              svg: bool = False) -> dict:
-    """Build every sheet listed in project.json into out_dir. Returns the sidecar dict.
+def draw(project: Project) -> tuple[list, list, list]:
+    """Run every sheet script. Returns (finished sheets, attachments, sheet ids in bound order).
 
-    Raises ProjectError when project.json has errors, ScaleError when a view does
-    not fit at its scale, PrintRefused when a value or claim may not be printed.
+    Raises ProjectError when project.json has errors.
     """
-    project = Project.load(project_path)
     if project.errors:
         raise ProjectError([f"{i['where']}: {i['code']}: {i['msg']}" for i in project.errors])
     if not project.sheets:
         raise ProjectError(["sheets: no-sheets: list at least one sheet in project.json before building"])
     kit = Kit(project)
-    pages, records, attachments, order = [], [], [], []
-    scripts_dir = project.dir
+    sheets, attachments, order = [], [], []
     folders = {os.path.dirname(project.resolve_path(e["script"])) for e in project.sheets if e.get("script")}
     with contextlib.ExitStack() as stack:
         for folder in sorted(folders):
@@ -213,12 +208,34 @@ def build_set(project_path: str, out_dir: str, check_determinism: bool = False,
             sh = mod.build(kit)
             if not isinstance(sh, Sheet) or sh.id != entry["id"]:
                 raise ValueError(f"{entry['script']}: build(kit) must return kit.sheet({entry['id']!r})")
-            pages.append(sh.finish())
-            records.append(_sheet_record(sh, len(pages) - 1))
+            sh.finish()
+            sheets.append(sh)
+    return sheets, attachments, order
+
+
+def build_set(project_path: str, out_dir: str, check_determinism: bool = False,
+              svg: bool = False) -> dict:
+    """Build every sheet listed in project.json into out_dir. Returns the sidecar dict.
+
+    Each title block prints the set version its sheet last changed in (history.py).
+
+    Raises ProjectError when project.json has errors, ScaleError when a view does
+    not fit at its scale, PrintRefused when a value or claim may not be printed.
+    """
+    project = Project.load(project_path)
+    sheets, attachments, order = draw(project)
+    digests = {sh.id: history.digests(sh) for sh in sheets}
+    diff = history.compare_build(project, history.current_sheets(project, digests))
+    pages, records = [], []
+    for sh in sheets:
+        version = diff["versions"][sh.id]
+        sh.print_version(version)
+        pages.append(sh.page)
+        records.append({**_sheet_record(sh, len(pages) - 1), "version": version, **digests[sh.id]})
     os.makedirs(out_dir, exist_ok=True)
     _remove_previous_outputs(out_dir)
     files = write_set(pages, out_dir, project.set_name, project.meta.get("title", ""),
-                      attachments=attachments, base_dir=scripts_dir)
+                      attachments=attachments, base_dir=project.dir)
     if svg:
         from .svg import write_svg
         os.makedirs(os.path.join(out_dir, "svg"), exist_ok=True)
@@ -349,6 +366,6 @@ def main_build(project_path: str, out_dir: str | None = None, check_determinism:
     det = sc.get("determinism", {})
     print(json.dumps({"ok": True, "out_dir": out, "set_pdf": sc["set_pdf"],
                       "sheets": list(sc["sheet_pdfs"]), "attachments": sc["attachments"],
-                      "determinism": det}, indent=1))
+                      "determinism": det, "history": history.after_build(project_path, sc)}, indent=1))
     sys.stdout.flush()
     return 0

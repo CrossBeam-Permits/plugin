@@ -76,7 +76,7 @@ When a city plugin files the set (`city-plugin-handoff.md`), the plugin sends ro
 ### APPROVED
 
 - The city's approval document is in `sources/city/`.
-- The approved files are copied to `history/approved-<date>/` with their file hashes. Copy `project.json`, `sheets/` and `build/build.json` of that build there too.
+- The approved set is a saved version (`versions.md`), and the approved files are copied to `history/approved-<date>/` with their file hashes. Copy `project.json`, `sheets/` and `build/build.json` of that build there too.
 - No rebuild. Record the gate change in `logs/release.md`.
 
 After approval, the approved set is frozen:
