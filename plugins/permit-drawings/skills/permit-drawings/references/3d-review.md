@@ -12,6 +12,8 @@ Read this when the owner wants to see the set in 3D, asks for a change while loo
 
 Look for the tools by name: `crossbeam_build_model_prepare`, `crossbeam_model_versions`, `crossbeam_see_model`, `crossbeam_export_model`, `crossbeam_save_model`, `crossbeam_share_model`, `crossbeam_copy_model`, `crossbeam_send_idea`, `crossbeam_ideas`, `crossbeam_use_idea`, `crossbeam_place_model`. They are listed only for accounts that have 3D. Never write your own viewer page when either row above works.
 
+Photos of the real place are the best check on a 3D. `crossbeam_property_photos` opens the ones saved with the property, and `crossbeam_add_photos` gives the owner a page to add more.
+
 The plans stay the source. A 3D is a way to look and to try things.
 
 ## 2. Make the set ready
@@ -44,7 +46,7 @@ Leave loose furniture off the plan. The viewer places its own, and a drawn sofa 
 
 Without that tool, and without a browser to open the viewer in, you know only the numbers. Say that you cannot see it, and let the owner look. Right numbers do not mean it looks right. Never tell the owner that a change looks good when nobody has looked.
 
-In one project the owner found eight errors in a 3D that the sheets did not show, among them a ramp drawn backwards, a stair turned 90 degrees and a walkway too narrow for the table. Every catch came from the owner's eyes, not from a number check.
+Owners often find what the sheets do not show, such as a ramp drawn backwards, a stair turned the wrong way or a path too narrow to walk. A number check does not catch these.
 
 ## 5. Change it
 
@@ -55,7 +57,7 @@ In one project the owner found eight errors in a 3D that the sheets did not show
 5. Look before you say it is done: `crossbeam_see_model` with `compare_to` "previous" shows the changed parts before and after, from the same spot. Fix what floats, overlaps, faces the wrong way or looks like plastic. Close every gap it lists in `narrow_gaps` between parts that should touch: a picture hides those.
 6. Ask the owner to look. The page behind the viewer link updates by itself. A 3D they opened inside CrossBeam must be closed and opened again. Section 4 applies to every change.
 
-Every save is a new version and the old ones stay. To go back, `crossbeam_model_versions` lists them; export the one they liked and save it again as the newest.
+Every save is a new version and the old ones stay. To undo or go back, `crossbeam_model_versions` lists them, and `crossbeam_save_model` with `restore` set to that version's id puts it on top again, exactly as it was. Never rebuild it by hand.
 
 How the numbers in the 3D differ from `project.json`:
 

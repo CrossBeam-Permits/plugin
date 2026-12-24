@@ -1,7 +1,9 @@
 """Read JPEG and PNG files into PDF image data, standard library only.
 
-JPEG passes through untouched as DCTDecode: the kit reads only the frame
-header (size, components, precision) and the EXIF orientation. PNG without
+JPEG passes through as DCTDecode: the kit reads only the frame header (size,
+components, precision) and the EXIF orientation. What a file says about itself
+(where and when a photo was taken, the camera, a thumbnail) never reaches a
+sheet: clean() leaves it out and keeps every pixel as it was. PNG without
 transparency passes through as FlateDecode with the PNG predictor, so the
 compressed rows go into the PDF as they are. A PNG with an alpha channel or a
 tRNS chunk, or with 16-bit samples, is decoded here (zlib and the five PNG row
@@ -16,6 +18,7 @@ This is mechanical parsing of two known binary formats.
 from __future__ import annotations
 
 import hashlib
+import re
 import struct
 import zlib
 
@@ -27,6 +30,11 @@ class ImageError(PrintRefused):
 
 
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
+JPEG_SIG = b"\xff\xd8"
+#: The PNG chunks besides the critical ones that change how the pixels look.
+_PNG_LOOKS = {b"tRNS", b"gAMA", b"cHRM", b"sRGB", b"iCCP", b"sBIT", b"cICP", b"pHYs"}
+#: The end of compressed JPEG data: a marker that is not a stuffed zero, fill or a restart.
+_SCAN_END = re.compile(rb"\xff[^\x00\xff\xd0-\xd7]")
 #: JPEG frame markers PDF's DCTDecode reads: baseline, extended sequential, progressive.
 _SOF_OK = {0xC0: "baseline", 0xC1: "extended", 0xC2: "progressive"}
 _SOF_NO = {0xC3: "lossless", 0xC5: "differential", 0xC6: "differential progressive",
@@ -49,8 +57,8 @@ class Raster:
     decode           a /Decode array or None
     smask            a Raster (DeviceGray) holding the alpha, or None
     orientation      EXIF orientation 1-8; the placement turns the image upright
-    mime, original   the file type and bytes, for an SVG data URI
-    sha256           of the file bytes
+    mime, original   the file type and the cleaned bytes, for an SVG data URI
+    sha256           of the file on disk, which QA compares it with
     """
 
     def __init__(self, **kw):
@@ -81,18 +89,75 @@ def from_bytes(data: bytes, name: str = "image") -> Raster:
     if data[:8] == PNG_SIG:
         r = _png(data, name)
         r.mime = "image/png"
-    elif data[:2] == b"\xff\xd8":
-        r = _jpeg(data, name)
+        r.original = clean(data, name)
+    elif data[:2] == JPEG_SIG:
+        r = _jpeg(data, name)       # reads the turn, which the cleaned copy no longer says
         r.mime = "image/jpeg"
+        r.data = r.original = clean(data, name)
     else:
         raise ImageError(f"{name}: not a JPEG or PNG file. Save it as JPEG (.jpg) or PNG (.png) "
                          "and point images[].path at that file")
-    r.original = data
     r.sha256 = hashlib.sha256(data).hexdigest()
     return r
 
 
+def clean(data: bytes, name: str = "image") -> bytes:
+    """The same picture with nothing about where, when or how it was taken. Cleaning twice changes nothing."""
+    return _clean_png(data) if data[:8] == PNG_SIG else _clean_jpeg(data, name)
+
+
+def _clean_png(data: bytes) -> bytes:
+    out, pos = [data[:8]], 8
+    while pos + 8 <= len(data):
+        length, kind = struct.unpack(">I4s", data[pos:pos + 8])
+        end = pos + 12 + length
+        if not kind[0] & 0x20 or kind in _PNG_LOOKS:        # a capital first letter marks a critical chunk
+            out.append(data[pos:end])
+        if kind == b"IEND":
+            break
+        pos = end
+    return b"".join(out)
+
+
 # ------------------------------------------------------------------ JPEG
+
+def _keeps(marker: int, seg: bytes) -> bool:
+    """Whether a JPEG segment is needed to show the picture. Of the APP segments: density, colour profile, Adobe."""
+    if marker == 0xE0:
+        return seg[:5] == b"JFIF\x00"
+    if marker == 0xE2:
+        return seg[:12] == b"ICC_PROFILE\x00"
+    if marker == 0xEE:
+        return seg[:5] == b"Adobe"
+    return not (0xE0 <= marker <= 0xEF or marker == 0xFE)
+
+
+def _clean_jpeg(data: bytes, name: str) -> bytes:
+    """Copy the segments that draw the picture, up to its end marker (a phone can put a second photo after it)."""
+    out, pos, n = [JPEG_SIG], 2, len(data)
+    while pos + 2 <= n:
+        marker = data[pos + 1]
+        if data[pos] != 0xFF:
+            raise ImageError(f"{name}: damaged JPEG (no marker at byte {pos})")
+        if marker == 0xFF:                      # fill byte
+            pos += 1
+            continue
+        if marker in (0xD8, 0xD9, 0x01) or 0xD0 <= marker <= 0xD7:
+            out.append(data[pos:pos + 2])
+            pos += 2
+            if marker == 0xD9:
+                break
+            continue
+        end = pos + 2 + int.from_bytes(data[pos + 2:pos + 4], "big")
+        seg = data[pos + 4:end]
+        if marker == 0xDA:                      # a scan: its header, then compressed data to the next marker
+            stop = _SCAN_END.search(data, end)
+            end = stop.start() if stop else n
+        if _keeps(marker, seg):
+            out.append(data[pos:end])
+        pos = end
+    return b"".join(out)
+
 
 def _jpeg(data: bytes, name: str) -> Raster:
     pos, n = 2, len(data)

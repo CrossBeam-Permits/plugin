@@ -5,7 +5,7 @@ Paper is laid out in inches or points from the lower-left, x right, y up.
 
 See references/drawing-kit.md (and its task cards) and references/project-file.md in the skill.
 """
-__version__ = "0.17.1"
+__version__ = "0.17.2"
 
 
 def __getattr__(name):
