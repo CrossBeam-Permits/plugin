@@ -8,6 +8,7 @@
   python3 -m permitkit history compare project.json 4 [6]   the sheets and words that changed between two versions
   python3 -m permitkit history restore project.json 3 [--out DIR]   the source and set of an old version
   python3 -m permitkit history check project.json        every saved file is still what was saved
+  python3 -m permitkit history pack | unpack             the last version's source as one zip (pack.py)
 
 A version is a set the owner saw. A sheet takes the number of the version in
 which its drawing last changed and prints it in its title block; a sheet that
@@ -138,10 +139,10 @@ def input_files(project: Project) -> dict:
 
 
 def _drawn(ops, width: float, height: float, sheet_id: str) -> str:
-    """The PDF operators of these ops, with each image named by its content."""
+    """The PDF operators of these ops, with each image named by its picture, so a photo's clean copy draws the same."""
     page = Page(sheet_id, width, height)
     page.ops = list(ops)
-    return content_stream(page, {op["raster"].sha256: op["raster"].sha256 for op in ops if op["k"] == "image"}
+    return content_stream(page, {op["raster"].sha256: op["raster"].picture_sha256 for op in ops if op["k"] == "image"}
                           ).decode("latin-1")
 
 
@@ -324,16 +325,34 @@ def _version(rec: dict, n: int) -> dict:
     return rec["versions"][n - 1]
 
 
+def _held(rec: dict, n: int) -> dict:
+    """Version n, when its files are here. A folder written from a pack starts at the packed version."""
+    version = _version(rec, n)
+    if n < rec.get("packed", 1):
+        raise HistoryError(f"version {n} is listed, but its files are not here: this folder was unpacked from "
+                           f"version {rec['packed']}. Unpack version {n}'s own zip into another folder")
+    return version
+
+
+def _saved(project_dir: str, version: dict, rel: str) -> bytes:
+    """The saved copy of one source file of a version."""
+    path = _folder(project_dir, FILES, version["inputs"][rel])
+    if not os.path.isfile(path) or _sha(path) != version["inputs"][rel]:
+        raise HistoryError(f"version {version['n']}: the saved copy of {rel} is missing or damaged")
+    with open(path, "rb") as fh:
+        return fh.read()
+
+
 def _unpack(project_dir: str, version: dict, out: str) -> str:
     """Write a version's source into the folder `out`. Returns the path of its project file."""
-    for rel, sha in version["inputs"].items():
-        src, dst = _folder(project_dir, FILES, sha), os.path.join(out, *rel.split("/"))
+    for rel in version["inputs"]:
+        dst = os.path.join(out, *rel.split("/"))
         if not inside_dir(dst, out):
             raise HistoryError(f"version {version['n']} names {rel!r}, outside the project folder")
-        if not os.path.isfile(src) or _sha(src) != sha:
-            raise HistoryError(f"version {version['n']}: the saved copy of {rel} is missing or damaged")
+        data = _saved(project_dir, version, rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copyfile(src, dst)
+        with open(dst, "wb") as fh:
+            fh.write(data)
     return os.path.join(out, *version["project_file"].split("/"))
 
 
@@ -676,7 +695,7 @@ def compare(project_path: str, a: int, b: int | None = None) -> dict:
     """What changed between two saved versions, sheet by sheet, with the notes that asked for it."""
     project = Project.load(project_path)
     rec = load(project.dir)
-    old, new = _version(rec, a), _version(rec, b or len(rec["versions"]))
+    old, new = _held(rec, a), _held(rec, b or len(rec["versions"]))
     if old["n"] >= new["n"]:
         raise HistoryError("give the older version first")
     a, b = old["n"], new["n"]
@@ -709,7 +728,10 @@ def restore(project_path: str, n: int, out: str | None = None) -> dict:
     """Copy version n's source and set into a new folder inside the project folder."""
     project = Project.load(project_path)
     rec = load(project.dir)
-    version = _version(rec, n)
+    version = _held(rec, n)
+    if n == rec.get("packed"):
+        raise HistoryError(f"this folder was unpacked from version {n}, which came without its PDF. Unpack its zip again "
+                           "into another folder, and take the PDF from the CrossBeam project")
     out = os.path.abspath(out or os.path.join(project.dir, f"restored-v{n}"))
     if not inside_dir(out, project.dir):
         raise HistoryError(f"--out {out} is outside the project folder")
@@ -731,13 +753,15 @@ def check(project_path: str) -> dict:
     """Every saved file still has the hash it was saved with."""
     folder = os.path.dirname(os.path.abspath(project_path))
     rec, bad = load(folder), []
+    packed = rec.get("packed", 0)       # the versions before it are not here, and it came without its PDF
 
     def same(rel, sha, what):
         path = _folder(folder, *rel.split("/"))
         if not os.path.isfile(path) or _sha(path) != sha:
             bad.append(f"{what}: {DIR}/{rel} is missing or changed")
-    for v in rec["versions"]:
-        same(v["set"], v["set_sha256"], f"version {v['n']}")
+    for v in rec["versions"][max(packed - 1, 0):]:
+        if v["n"] != packed:
+            same(v["set"], v["set_sha256"], f"version {v['n']}")
         same(f"v{v['n']}/build.json", v["build_sha256"], f"version {v['n']}")
         for rel, sha in v["inputs"].items():
             same(f"{FILES}/{sha}", sha, f"version {v['n']}, {rel}")

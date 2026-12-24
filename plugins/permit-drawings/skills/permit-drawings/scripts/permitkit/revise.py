@@ -120,6 +120,7 @@ def load_spec(path: str) -> dict:
             raise ReviseError(f"{path} is not valid JSON: {exc}") from None
     if isinstance(spec, dict):
         answers.leave(spec)
+        answers.beside(spec)
     check_spec(spec)
     return spec
 
@@ -726,10 +727,15 @@ def _response_md(spec: dict, reports: list) -> str:
              "Every clouded change, by the comment it answers. Write the response sheet from this list "
              "(templates/response-sheet.md); a comment with no change here needs a written answer instead.", "",
              "| Comment | Sheet | Delta | Change |", "|---|---|---|---|"]
+    still = answers.still_open(spec)
+    waits = {s for q in still for s in q["sheet"].split(", ")}
     rows = sorted(((c["comment"], r["sheet_id"], c["what"]) for r in reports for c in r["changes"]),
                   key=lambda t: (_natural(t[0]), _natural(t[1])))
     for comment, sid, what in rows:
-        lines.append(f"| {_cell(comment)} | {_cell(sid)} | {rev['n']} | {_cell(what)} |")
+        lines.append(f"| {_cell(comment)} | {_cell(sid)} | {rev['n']} | {_cell(what)}{' **(draft, not decided)**' if sid in waits else ''} |")
+    if still:
+        lines += ["", "Do not send this to the City yet. Still open:", "",
+                  *(f"- {_cell(q['sheet'])}: {_cell(q['question'])}" for q in still)]
     return "\n".join(lines) + "\n"
 
 
@@ -777,8 +783,8 @@ def revise(spec_path: str, out_dir: str | None = None) -> dict:
     else:
         write_pdf(pages, os.path.join(out, set_pdf), title=name)
     found = answers.left_over(spec) if spec.get("three_d") else {}
-    first = "still_to_ask_the_person"
-    report = {**({first: found[first]} if found else {}), "schema": SCHEMA, "mode": spec["mode"], "set_name": name, "source": spec.get("source"),
+    first = ("still_to_ask_the_person", "changed_in_3d_but_not_named", "changes_a_pre_approved_plan", "may_also_need_a_change")
+    report = {**{k: found.pop(k) for k in first if k in found}, "schema": SCHEMA, "mode": spec["mode"], "set_name": name, "source": spec.get("source"),
               "revision": spec.get("revision"), "set_pdf": set_pdf, "sheet_pdfs": sheet_pdfs, "sheets": reports}
     if whole:
         report["set_pdf_holds"] = (f"every page of {spec['sheets'][0]['page_pdf']}, with only pages "

@@ -420,6 +420,7 @@ class VectorPage:
 
     def __init__(self, box: tuple, content: bytes, resources: dict, objects: dict, sha256: str, turn: int = 0):
         self.box, self.content, self.resources, self.objects, self.sha256 = box, content, resources, objects, sha256
+        self.picture_sha256 = sha256
         self.turn = turn            # degrees clockwise a viewer turns the page (/Rotate)
 
     @property

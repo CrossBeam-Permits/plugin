@@ -52,6 +52,7 @@ The folder holds `packet.md`, the built sheet PDFs, the photos (`photos/`), and 
 ## 3. Send it, then record what comes back
 
 - Sending it is an email outside the project: ask the owner first, naming the files and the recipient (non-negotiable 2). Most owners send it themselves.
+- The photos in `photos/` are copies of the original files, so a phone photo there still holds the place and time it was taken. Tell the owner before it goes to anyone who should not have them.
 - Set the items' `status` to `sent`.
 - When the stamped design comes back: for a member, set its `design: "engineer"` block with `stamped: true` and the `calc_ref` (`structural.md`); for a connection, set `basis: "engineer"` and its `evidence`; for an item, set `status: "stamped"` and `calc_ref`. Draw the engineer's sizes and details from their calculation, add their sheets to `logs/sheet-index.md` as `by others (<engineer>)`, and rebuild.
 - An engineer's change to the architecture (a wider wall, a post in a room) goes to the owner like any design change (`01-scope.md` section 6).
