@@ -531,7 +531,7 @@ class Project:
         self.revisions = list(data.get("revisions", []))
         self._inline: dict[str, dict] = {}
         self.struct = None
-        # A block that needs an optional module (energy, structural, 3D) that this
+        # A block that needs an optional module (energy, structural, 3D, patch) that this
         # copy lacks fails here, naming the copies that include it (optional.py).
         from . import optional
         try:
@@ -677,11 +677,25 @@ class Project:
     def value(self, key: str) -> Value:
         """The Value for a key. A leading '$' is allowed."""
         k = key[1:] if key.startswith("$") else key
+        if k.startswith("="):
+            try:
+                return self.calc(k[1:])
+            except ExprError as exc:
+                raise KeyError(str(exc)) from exc
         if k not in self.values:
             raise KeyError(f"no value {k!r} in project.json")
         return self.values[k]
 
     __getitem__ = value
+
+    def calc(self, expr: str) -> Value:
+        """A DERIVED Value worked out from other value keys, for the kit's own calls that
+        print a size no one stored (model3d.wall_dims). Its key is "=" and the expression, so
+        QA works it out again from the current project.json. A sheet script stores its own
+        derived sizes in project.json instead, where a reader can find them."""
+        key = "=" + expr
+        self._raw[key] = {"expr": expr, "status": "DERIVED"}
+        return self._resolve(key, set())
 
     def lookup(self, key: str) -> Value:
         """The Value for a key, also through an item field that holds a reference.
@@ -1243,7 +1257,7 @@ class Project:
     def _check_model3d(self) -> None:
         if not self.data.get("model3d"):
             return
-        from .render3d import model3d_issues
+        from .model3d import model3d_issues
         for sev, code, where, msg in model3d_issues(self):
             self.issue(sev, code, where, msg)
 

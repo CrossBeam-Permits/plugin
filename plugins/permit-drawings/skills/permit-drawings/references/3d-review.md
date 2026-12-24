@@ -73,25 +73,30 @@ A 3D is a good place to try a change. The set does not know about it until you w
 **When the owner says they like a change to the building, offer the plan update in the same reply:** "Do you want the plans to match? It changes A-1, A-3 and the window schedule." Do not wait to be asked. After a yes, a set with a `project.json` takes these steps. A set someone else drew has its own, below.
 
 1. `python3 -m permitkit history note project.json --text "<their words>" --sheets <each sheet it touches> --seen-on <3D number>`.
-2. Write the values in `project.json`. Feet times 12. For an opening, take half its width off the center, and check which end of the wall is `a`. Take the level's height off the sill. A design choice is PROPOSED. A correction to what exists is MEASURED only if someone taped it; otherwise it is ASSUMED with an FV tag.
+2. Export the 3D as JSON (`crossbeam_export_model` with `include_json`) and run `python3 -m permitkit model3d import project.json <3d.json>`. It moves the sizes in `project.json`, keeps a measured size and lists what to ask the owner (`plans-and-3d.md`). It refuses a 3D that CrossBeam built from a PDF, because the parts there have other ids. Only then write the values by hand. Feet times 12. For an opening, take half its width off the center, and check which end of the wall is `a`. Take the level's height off the sill. A design choice is PROPOSED. A correction to what exists is MEASURED only if someone taped it; otherwise it is ASSUMED with an FV tag.
 3. A changed window, door, stair, wall or room use can bring a code rule. Get it before the new dimension prints (`05-code-questions.md` section 0). Nothing in a 3D has been checked against code.
 4. Build, run QA, read `changed_since`, save the version (`versions.md`).
-5. Export the 3D as JSON, compare the changed parts with the new values, and record it against the new version: `history model project.json --version <new> --file <the JSON> --project-id <project>`. Otherwise `history status` says the 3D is behind.
+5. Save the edits `import` gave to the 3D, so the parts that moved along move there too. After writing by hand, compare the changed parts with the new values instead. Export the 3D and record it against the new version: `history model project.json --version <new> --file <the JSON> --project-id <project>`. Otherwise `history status` says the 3D is behind.
 6. Tell the owner which sheets changed, and that the 3D and the plans agree on this change.
 
 A change that is only about the picture (a sofa, a plant, a paint colour the plans do not name) stays in the 3D: `history note --about 3d`.
 
-**A set someone else drew.** With no `project.json`, draw the change over the original sheets with `revise` (`revise-sheets.md`, which also says when to ask about clouds). The original file stays as it is.
+**A set someone else drew.** With no `project.json`, draw the change on the original sheets. `python3 -m permitkit patch` finds this house on each sheet of the person's PDF, and proposes the moved lines, sizes, tags and schedule rows from the 3D before and after (`patch-sheets.md`). You read every page, answer what it asks, and `revise` draws and measures it. The original file stays as it is.
 
-1. List every sheet that shows the part before you draw: the floor plan, each elevation that sees it, the section, the schedule, and any note that gives its size. A window moved on the plan and not on the elevation is a new error.
-2. Get the code rule first, as in step 3 above.
-3. Write each change in `revise.json`: `text` or `table` for a size, a note or a schedule row, `detail` at the sheet's own scale for a part that is drawn.
-4. The proven use of `revise` is notes, tables and details. For a wall, window or door drawn over a plan, measure the new part against the sheet's own printed dimensions before you show it, and make sure the lines meet the original at every edge of the box.
-5. Show the person each changed sheet, zoomed in on the change, and say what you compared it with. On a stamped sheet, the change goes back to that professional to adopt.
+1. Get the code rule first, as in step 3 above.
+2. Run `patch` with the 3D the plans show now and the changed one. Ask first whether the City already has the set (`revise-sheets.md` section 1).
+3. Look at every page, also the ones it found nothing on. A window moved on the plan and not on the elevation is a new error. A sheet that is an engineer's to change goes on the list for the person, not on a patch.
+4. Show the person each changed sheet, zoomed in on the change. On a stamped sheet, the change goes back to that professional to adopt.
 
 Give a list of the changes with sizes instead when the change is too big to draw over: a new room layout, a moved stair, a roof. Say why.
 
-**A new 3D.** Changes the owner made in the 3D are already there, so an updated set does not need a new build by itself. Build again when the plans changed in ways the 3D does not have and editing it would take longer. A new build is a fresh model from the sheets, in a new project, so client links must be made again. Before you start, list the changes made only in the old one (furniture, materials, yard) that it will not have, and ask.
+**Send the changed set as the next version.** It goes to the project it came from, not to a new one: `crossbeam_upload_plan_set`, then `crossbeam_build_model_prepare` with that `project_id` and `new_3d`. The versions before it and their 3D stay.
+
+- `new_3d: false` saves and reads the new set and builds nothing. Use it when the 3D already shows the change, which is the usual case after the steps above.
+- `new_3d: true` also builds a new 3D from the new sheets. Use it only when the owner asked for one: the plans changed in ways the 3D does not have, and editing it would take longer. It is a fresh model, so it will not have the furniture, materials and yard added by hand to the old one. The prepare step lists those changes. Show the owner the list before their yes.
+- Client links already sent keep showing the model they were made for. Make a new one for the new 3D.
+- `separate_project: true` is for a second design at the same address, not for a changed set.
+- CrossBeam counts from the first set it was sent, so version 6 of the kit can be version 2 there. Name both to the owner when they differ.
 
 ## 7. Share it
 

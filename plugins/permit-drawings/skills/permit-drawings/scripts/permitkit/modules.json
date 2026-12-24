@@ -28,13 +28,28 @@
     },
     "3d": {
       "title": "3D views and the presentation model",
-      "when": "the owner's choice: offer it at the start of the set (references/02-path.md section 7). Also the model3d block in project.json, a 3D view on a sheet, a textured walkthrough or presentation still for a homeowner (references/presentation.md)",
+      "when": "the owner's choice: offer it at the start of the set (references/02-path.md section 7). Also cameras in the model3d block of project.json, a 3D view on a sheet, a textured walkthrough or presentation still for a homeowner (references/presentation.md)",
       "reference": "references/3d-views.md",
-      "blocks": ["model3d"],
+      "blocks": ["model3d.cameras"],
       "files": [
         "scripts/permitkit/render3d.py",
         "scripts/permitkit/presentation.py",
         "scripts/permitkit/data/presentation.html"
+      ]
+    },
+    "patch": {
+      "title": "A 3D change drawn on another architect's sheets",
+      "when": "a building was changed in 3D and its plan set was not drawn with this kit: the patch and retag commands, and revise on what they wrote (references/patch-sheets.md)",
+      "reference": "references/patch-sheets.md",
+      "blocks": [],
+      "files": [
+        "scripts/permitkit/patch.py",
+        "scripts/permitkit/patchset.py",
+        "scripts/permitkit/place.py",
+        "scripts/permitkit/pixels.py",
+        "scripts/permitkit/redraw.py",
+        "scripts/permitkit/retag.py",
+        "scripts/permitkit/pdfmarks.py"
       ]
     }
   }

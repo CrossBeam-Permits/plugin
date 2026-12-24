@@ -379,39 +379,41 @@ def _sash_arrow(view: View, cx, y0, y1, up: bool):
 
 
 def elev_door(view: View, x, w, h, kind: str = "panel", hinge: str = "left", split=None, lite=None,
-              status: str = "PROPOSED"):
-    """Door in elevation. kind 'panel' or 'dutch' (pass split height). lite = (dx, dy, w, h)."""
-    x, w, h = float(x), float(w), float(h)
-    view.rect(x, 0, x + w, h, fill=WHITE, **_line_kw(status, width=_pw("object")))
-    view.rect(x + 1.5, 0, x + w - 1.5, h - 1.5, **_line_kw(status, width=FINE_LW))
+              status: str = "PROPOSED", sill=0.0):
+    """Door in elevation. kind 'panel' or 'dutch' (pass split height). lite = (dx, dy, w, h).
+    sill = the height of the door's foot on the view."""
+    x, w, h, y = float(x), float(w), float(h), float(sill)
+    view.rect(x, y, x + w, y + h, fill=WHITE, **_line_kw(status, width=_pw("object")))
+    view.rect(x + 1.5, y, x + w - 1.5, y + h - 1.5, **_line_kw(status, width=FINE_LW))
     knob_x = x + w - 4 if hinge == "left" else x + 4
     if kind == "dutch":
-        s = float(split)
+        s = y + float(split)
         view.line(x, s, x + w, s, **_line_kw(status, width=1.0))
         view.circle_pt(knob_x, s + 3, 1.8, stroke=None, fill=INK)
         view.circle_pt(knob_x, s - 4, 1.8, stroke=None, fill=INK)
     else:
-        view.circle_pt(knob_x, 36.0, 1.8, stroke=None, fill=INK)
+        view.circle_pt(knob_x, y + 36.0, 1.8, stroke=None, fill=INK)
     if lite:
         lx, ly, lw, lh = (float(v) for v in lite)
+        ly += y
         view.rect(x + lx, ly, x + lx + lw, ly + lh, stroke=INK, width=0.6)
         view.line(x + lx, ly, x + lx + lw, ly + lh, stroke=INK2, width=0.3)
         view.line(x + lx + lw, ly, x + lx, ly + lh, stroke=INK2, width=0.3)
     # swing mark: dashed lines meeting at the hinge side
     hx = x + 1.5 if hinge == "left" else x + w - 1.5
     ox = x + w - 1.5 if hinge == "left" else x + 1.5
-    view.polyline([(ox, 0), (hx, h / 2), (ox, h - 1.5)], stroke=INK2, width=0.4, dash=(4.0, 3.0))
+    view.polyline([(ox, y), (hx, y + h / 2), (ox, y + h - 1.5)], stroke=INK2, width=0.4, dash=(4.0, 3.0))
 
 
-def elev_slider(view: View, x, w, h, status: str = "MEASURED"):
-    """Two-panel sliding door in elevation."""
-    x, w, h = float(x), float(w), float(h)
-    view.rect(x, 0, x + w, h, fill=WHITE, **_line_kw(status, width=_pw("object")))
+def elev_slider(view: View, x, w, h, status: str = "MEASURED", sill=0.0):
+    """Two-panel sliding door in elevation. sill = the height of the door's foot on the view."""
+    x, w, h, y = float(x), float(w), float(h), float(sill)
+    view.rect(x, y, x + w, y + h, fill=WHITE, **_line_kw(status, width=_pw("object")))
     half = w / 2
     for px in (x, x + half):
-        view.rect(px + 2, 2, px + half - 2, h - 2, **_line_kw(status, width=FINE_LW))
-        view.line(px + 6, 6, px + half - 6, h - 6, stroke=INK2, width=0.3)
-        view.line(px + half - 6, 6, px + 6, h - 6, stroke=INK2, width=0.3)
+        view.rect(px + 2, y + 2, px + half - 2, y + h - 2, **_line_kw(status, width=FINE_LW))
+        view.line(px + 6, y + 6, px + half - 6, y + h - 6, stroke=INK2, width=0.3)
+        view.line(px + half - 6, y + 6, px + 6, y + h - 6, stroke=INK2, width=0.3)
 
 
 # ------------------------------------------------------------------ electrical (sizes in points)

@@ -31,6 +31,11 @@ Boxes are 0-1 fractions of the whole sheet, x from the left edge and y from the
 top: the frame crossbeam_get_sheet_image answers in, so a printed word's box can
 be copied straight into a change.
 
+A change can also be a `redraw`: the sheet's own lines, numbers and tags are moved instead of covered
+(redraw.py). `permitkit patch` writes those from a change of the 3D, with questions to answer first
+(patchset.py, references/patch-sheets.md). When the sheets are pages of one PDF (`page`), the set PDF is that
+whole file with only the changed pages drawn anew.
+
 Outputs, in --out (default `revised/` beside revise.json): one PDF per sheet,
 the set PDF, `revise-report.json` (mode, each original's SHA-256, each change
 with the comment it answers) and, for a resubmittal, `response.md`. It also
@@ -40,6 +45,7 @@ that says by how much.
 """
 from __future__ import annotations
 
+import copy
 import datetime as _dt
 import hashlib
 import importlib.util
@@ -48,21 +54,24 @@ import math
 import os
 import re
 
+from . import answers, optional
 from . import textmetrics as tm
 from .annot import cloud_box, delta
 from .display import INK, WHITE, Page, View, poly_segments, rect_segments
 from .model import inside_dir
 from .pdf import write_pdf
-from .pdfpage import PageError, VectorPage, load as load_page
+from .pdfpage import PageError, VectorPage, load as load_page, replace_pages
 from .raster import load as load_raster
 from .units import ScaleError, scale as parse_scale
 
 SCHEMA = "permitkit-revise/1"
 MODES = ("first_submittal", "resubmittal")
-KINDS = ("text", "table", "detail", "remove")
+KINDS = ("text", "table", "detail", "remove", "redraw")
 PT = 72.0
 #: The smallest change box, as a fraction of the sheet side: smaller is a typo.
 MIN_SIDE = 0.004
+#: How far a side of a cloud may step out, and in, for a printed word, in points.
+CLOUD_REACH, CLOUD_IN = 40, 6
 #: Space between a change box and its cloud, in points.
 CLOUD_PAD = 4.0
 
@@ -72,6 +81,16 @@ class ReviseError(ValueError):
 
 
 # ------------------------------------------------------------------ spec checks
+
+def _patch_module() -> tuple:
+    """The optional part that moves a sheet's own lines; the rest of `revise` works without it."""
+    try:
+        optional.require("patch", "a change made with `permitkit patch`")
+    except optional.ModuleMissing as exc:
+        raise ReviseError(str(exc)) from None
+    from . import patchset, redraw
+    return patchset, redraw
+
 
 def _need(cond, msg):
     if not cond:
@@ -99,6 +118,8 @@ def load_spec(path: str) -> dict:
             spec = json.load(fh)
         except json.JSONDecodeError as exc:
             raise ReviseError(f"{path} is not valid JSON: {exc}") from None
+    if isinstance(spec, dict):
+        answers.leave(spec)
     check_spec(spec)
     return spec
 
@@ -110,6 +131,9 @@ def check_spec(spec: dict) -> None:
     mode = spec.get("mode")
     _need(mode in MODES, f"mode must be one of {', '.join(MODES)}: ask the person which round this is "
                          "(references/revise-sheets.md section 1)")
+    todo = answers.open_answers(spec)
+    _need(not todo, f"{len(todo)} answers are missing (references/patch-sheets.md). Nothing is drawn until each has one:\n- "
+                    + "\n- ".join(todo))
     _need(isinstance(spec.get("set_name"), str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,60}", spec["set_name"]),
           "set_name must be a short file-name-safe name, such as cliff-dr-fixes")
     sheets = spec.get("sheets")
@@ -125,13 +149,17 @@ def check_spec(spec: dict) -> None:
     else:
         _need("revision" not in spec, "a first submittal has no revision entry: remove revision "
                                       "(the city has not seen the set, so nothing is clouded)")
-    seen_ids, seen_files = set(), {}
+    seen_ids, seen_files, seen_pages = set(), {}, set()
     for i, sh in enumerate(sheets):
         where = f"sheets[{i}]"
         _need(isinstance(sh, dict), f"{where} must be an object")
         _need(isinstance(sh.get("sheet_id"), str) and sh["sheet_id"].strip(), f"{where}: sheet_id is required")
         _need(sh["sheet_id"] not in seen_ids, f"{where}: sheet {sh['sheet_id']} is listed twice")
         seen_ids.add(sh["sheet_id"])
+        if sh.get("page"):
+            drawn = (sh.get("page_pdf"), sh["page"])
+            _need(drawn not in seen_pages, f"{where}: page {sh['page']} is listed twice. Put all its changes in one sheet")
+            seen_pages.add(drawn)
         safe = _safe(sh["sheet_id"])
         _need(safe not in seen_files, f"{where}: sheets {seen_files.get(safe)} and {sh['sheet_id']} would both be "
                                       f"written as {safe}.pdf; give them distinct sheet ids")
@@ -141,6 +169,9 @@ def check_spec(spec: dict) -> None:
         _need((sh.get("page_pdf") is None) != (sh.get("image") is None),
               f"{where}: give exactly one original: page_pdf (the sheet's one-page PDF from crossbeam_get_sheet_image "
               "download.vector_page) or image (the page image, only when there is no PDF page)")
+        page = sh.get("page")
+        _need(page is None or (sh.get("page_pdf") is not None and isinstance(page, int) and not isinstance(page, bool)
+                               and page >= 1), f"{where}: page is the sheet's page number in page_pdf, 1 or more")
         if sh.get("page_pdf") is not None:
             _need(isinstance(sh["page_pdf"], str) and sh["page_pdf"].endswith(".pdf"),
                   f"{where}: page_pdf is the path of the sheet's one-page PDF")
@@ -166,6 +197,10 @@ def check_spec(spec: dict) -> None:
             _need(entry.get("text") is None or (isinstance(entry["text"], str) and entry["text"].strip()),
                   f"{where}: revision_entry.text is what prints beside the delta, such as the date in the "
                   "sheet's own format")
+            for i, c in enumerate(entry.get("cells") or ()):
+                _need(isinstance(c, dict) and isinstance(c.get("text"), str) and c["text"].strip() and entry.get("text") is None,
+                      f"{where}: revision_entry.cells[{i}] is {{box, text}}, one per column of the block, and then no revision_entry.text")
+                _box(c.get("box"), f"{where} revision_entry.cells[{i}]")
         else:
             _need("revision_entry" not in sh, f"{where}: a first submittal has no revision entry")
         changes = sh.get("changes")
@@ -208,6 +243,8 @@ def check_spec(spec: dict) -> None:
                 _need(not (box[0] <= pt[0] <= box[2] and box[1] <= pt[1] <= box[3]),
                       f"{cw}: leader_to must point outside the change's box")
             boxes.append((cid, box))
+            _need(kinds[0] != "redraw" or sh.get("page_pdf") is not None,
+                  f"{cw}: a redraw moves the sheet's own lines, so it needs page_pdf")
             _check_kind(kinds[0], ch[kinds[0]], cw)
 
 
@@ -224,6 +261,9 @@ def _check_kind(kind: str, body, cw: str) -> None:
         _need(body is True, f"{cw}: remove must be true (it paints the box white and draws nothing in it)")
         return
     _need(isinstance(body, dict), f"{cw}: {kind} must be an object")
+    if kind == "redraw":
+        _check_redraw(body, cw)
+        return
     if kind == "text":
         lines = body.get("lines")
         _need(isinstance(lines, list) and lines and all(isinstance(s, str) for s in lines),
@@ -256,6 +296,36 @@ def _check_kind(kind: str, body, cw: str) -> None:
         ext = body.get("extents")
         _need(isinstance(ext, list) and len(ext) == 4 and ext[2] > ext[0] and ext[3] > ext[1],
               f"{cw}: detail.extents is [x0, y0, x1, y1] in real inches, with room for dimensions and labels")
+
+
+def _check_redraw(body: dict, cw: str) -> None:
+    must = {"wipes": ("box",), "pieces": ("from", "to"), "cuts": ("box",), "fills": ("box", "from"), "rows": ("from", "to")}
+    _need(body and not set(body) - {*must, "words", "tilt"}, f"{cw}: redraw holds wipes, pieces, cuts, fills, words, rows and tilt")
+    number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and -1 <= v <= 2
+    _need(number(body.get("tilt", 0)) and abs(body.get("tilt", 0)) < 0.1, f"{cw}: redraw.tilt is in radians, a crooked scan's")
+    for key, items in body.items():
+        if key == "tilt":
+            continue
+        _need(isinstance(items, list) and all(isinstance(d, dict) for d in items), f"{cw}: redraw.{key} is a list of objects")
+        for i, d in enumerate(items):
+            for k in [*must.get(key, ()), *(k for k in ("box", "within") if d.get(k) is not None)]:
+                b = d.get(k)
+                _need(isinstance(b, list) and len(b) == 4 and all(map(number, b)) and b[0] < b[2] and b[1] < b[3],
+                      f"{cw}: redraw.{key}[{i}].{k} must be a box [x0, y0, x1, y1], 0-1 of the sheet")
+            if key == "words":
+                _need(isinstance(d.get("old"), str) and d["old"].strip() and isinstance(d.get("new", ""), str),
+                      f"{cw}: redraw.words[{i}] needs old, the words as printed, and new (leave new out to only move them)")
+                spot = d.get("at")
+                _need(d.get("box") is not None or (isinstance(spot, list) and len(spot) == 2 and all(map(number, spot))),
+                      f"{cw}: redraw.words[{i}] needs the box around the printed words, or at [x, y] on them")
+                _need("size" not in d or d.get("box") is not None and isinstance(d["size"], (int, float)) and d["size"] > 0,
+                      f"{cw}: redraw.words[{i}] has a size, so it is printed in a picture: give its size in points and its box")
+            paper = d.get("paper")
+            _need(paper is None or (isinstance(paper, list) and len(paper) == 3 and all(number(v) and 0 <= v <= 1 for v in paper)),
+                  f"{cw}: redraw.{key}[{i}].paper is the paper's color [r, g, b], 0-1")
+            by = d.get("by")
+            _need(by is None or (isinstance(by, list) and len(by) == 2 and all(map(number, by))),
+                  f"{cw}: redraw.{key}[{i}].by is [x, y], how far the words move, in shares of the sheet")
 
 
 def _size_ok(body: dict, cw: str) -> None:
@@ -429,14 +499,23 @@ def _leader(page: Page, b, target) -> None:
     page.path(poly_segments(head, closed=True), stroke=None, fill=INK, layer="annot", region="revise")
 
 
-def _revision_entry(page: Page, b, rev: dict, text, sid: str) -> None:
-    _cover(page, b)
+def _revision_entry(page: Page, b, rev: dict, text, sid: str, cells=()) -> None:
+    """The row in the sheet's own revision block. With cells, `b` is the number's cell, each text stands in its own
+    column and the block's lines stay."""
+    if not cells:
+        _cover(page, b)
     h = b[3] - b[1]
     size = min(12.0, h * 0.42)
     tri = min(24.0, h * 0.75)
     cy = (b[1] + b[3]) / 2
     # The triangle spans 0.42 below to 0.62 above its centre: centre its height on the row.
     delta(page, b[0] + tri * 0.8, cy - tri * 0.10, rev["n"], size=tri, region="revise")
+    if cells:
+        for c, s in cells:
+            s, size = _clean(s.strip(), f"sheet {sid} revision_entry"), min(12.0, (c[3] - c[1]) * 0.55)
+            _need(tm.text_width(s, size) <= c[2] - c[0] - 2, f"sheet {sid} revision_entry: '{s}' does not fit its cell at {size:.1f} pt")
+            page.text(c[0] + 2, (c[1] + c[3]) / 2 - size * 0.35, s, size=size, region="revise", role="revise", collide=False)
+        return
     # A narrow block (delta and date only, as the sheet's own rows) passes its own text.
     s = _clean(text.strip() if text else f"{rev['date']}  {rev['description'].strip().upper()}",
                f"sheet {sid} revision_entry")
@@ -456,7 +535,7 @@ def _original(sh: dict, base_dir: str):
     _need(os.path.isfile(path), f"sheet {sid}: no {key} at {path}")
     if key == "page_pdf":
         try:
-            vp = load_page(path)
+            vp = load_page(path, sh.get("page"))
         except PageError as exc:
             raise ReviseError(f"sheet {sid}: page_pdf {sh[key]}: {exc}") from None
         return vp, sh[key], vp.width / PT, vp.height / PT
@@ -471,18 +550,109 @@ def _original(sh: dict, base_dir: str):
     return r, sh[key], w_in, h_in
 
 
-def build_page(sh: dict, spec: dict, base_dir: str) -> tuple[Page, dict]:
+def _redrawn(sh: dict, vp: VectorPage, models, frame) -> tuple:
+    """(the page with its own lines moved, what was done, words the kit has to print itself)."""
+    changes = [dict(ch, points=[v * (frame.w, frame.h)[i % 2] for i, v in enumerate(ch["box"])])
+               for ch in sh["changes"] if "redraw" in ch]
+    if not changes:
+        return vp, None, []
+    where = f"sheet {sh['sheet_id']}"
+    patchset, redraw = _patch_module()
+    plan: dict = {"boxes": [c["points"] for c in changes]}
+    for ch in changes:
+        for key, items in patchset.scaled(ch["redraw"], frame.w, frame.h).items():
+            if key == "tilt":
+                _need(plan.setdefault(key, items) == items, f"{where}: every change of one sheet has the same tilt")
+            else:
+                plan.setdefault(key, []).extend(items)
+    try:
+        was = redraw.Sheet(vp)
+        new, done = redraw.redraw(was, plan)
+        now = redraw.Sheet(new) if models else None
+    except PageError as exc:
+        raise ReviseError(f"{where}: {exc}") from None
+    _need(not done["missing"], f"{where}: these words are not printed once at the spot given: "
+          + ", ".join(f"{m['old']!r} ({m['found']} found)" for m in done["missing"]))
+    _need(not done["outside"], f"{where}: a line would change outside the changes' boxes, at (points) "
+          + "; ".join(map(str, done["outside"][:4])) + ". Make the box of that change bigger, or its piece smaller")
+    facts = redraw.summary(done)
+    if models:
+        facts["measured"], wrong = patchset.check(*models, was, now, changes)
+        _need(not wrong, f"{where}: drawn, then measured against the new 3D, and it does not match:\n- " + "\n- ".join(wrong)
+              + "\nFix those changes in revise.json, or take the change off this sheet and list the sheet in other_sheets")
+    return new, facts, done["typed"]
+
+
+def _printed_words(vp: VectorPage, typed: list, frame) -> list:
+    """The box of every word on the sheet, in page points from the bottom left, with the ones the kit prints itself."""
+    _, redraw = _patch_module()
+    boxes = [p.box for p in redraw.Sheet(vp).phrases()]
+    for t in typed:
+        half = [abs(a) * tm.text_width(t["text"], t["size"], t["bold"]) / 2 + abs(b) * t["size"] / 2 for a, b in (t["turn"], t["turn"][::-1])]
+        boxes.append((t["at"][0] - half[0], t["at"][1] - half[1], t["at"][0] + half[0], t["at"][1] + half[1]))
+    return [(x0, frame.h - y1, x1, frame.h - y0) for x0, y0, x1, y1 in boxes]
+
+
+def _clear_cloud(box, r: float, words: list, frame) -> tuple:
+    """(cloud, r, words it still crosses): each side steps aside, and its scallops get smaller, until it runs between the words."""
+    limit = (0.0, 0.0, frame.w, frame.h)
+
+    def struck(b, i, r):
+        """[how much print side i of the cloud b runs over, word by word]"""
+        side = [b[0] - r, b[1] - r, b[2] + r, b[3] + r]
+        side[i ^ 2] = b[i]              # from the side's line outward, as deep as a scallop
+        return [(min(w[2], side[2]) - max(w[0], side[0])) * (min(w[3], side[3]) - max(w[1], side[1])) for w in words if _overlap(w, side)]
+
+    best = None
+    for size in (r, r * 0.7, r * 0.45, min(r, 1.5)):
+        b, moved = list(box), 0.0
+        for i in range(4):
+            out = -1 if i < 2 else 1
+            tries = []
+            for step in range(-2 * CLOUD_IN, 2 * CLOUD_REACH + 1):
+                at = box[i] + out * step / 2
+                if (at - limit[i]) * out <= 0:
+                    tries.append((round(sum(struck([*b[:i], at, *b[i + 1:]], i, size)), 1), abs(step), at))
+            if tries:
+                _, step, b[i] = min(tries)
+                moved = max(moved, step / 2)
+        left = [area for i in range(4) for area in struck(b, i, size)]
+        cost = (round(sum(left)), moved + 3 * (r - size))       # where no way is free, the least print hidden
+        if best is None or cost < best[0]:
+            best = (cost, tuple(b), size, len(left))
+    return best[1:]
+
+
+def build_page(sh: dict, spec: dict, base_dir: str, models=None) -> tuple[Page, dict]:
     sid = sh["sheet_id"]
     original, file_name, w_in, h_in = _original(sh, base_dir)
     frame = _Frame(w_in * PT, h_in * PT)
+    source = original.sha256
+    typed, moved = [], None
+    if isinstance(original, VectorPage):
+        original, moved, typed = _redrawn(sh, original, models, frame)
     page = Page(sid, frame.w, frame.h)
     page.title = str(sh.get("title") or "")
     page.image(original, (0, 0, frame.w, frame.h), fit="fill", layer="back",
                record={"id": "original", "kind": "original_sheet", "path": file_name})
     resub = spec["mode"] == "resubmittal"
+    words = _printed_words(original, typed, frame) if resub and moved else []
     report = {"sheet_id": sid, "paper_in": [round(w_in, 3), round(h_in, 3)], "changes": []}
     if isinstance(original, VectorPage):
-        report.update({"page_pdf": file_name, "page_pdf_sha256": original.sha256})
+        report.update({"page_pdf": file_name, "page_pdf_sha256": source})
+        report.update({"page": sh["page"]} if sh.get("page") else {})
+        report.update({"redrawn": moved} if moved else {})
+    for t in typed:                     # letters the sheet's own font does not carry, or a picture's
+        if t.get("cover"):
+            x0, y0, x1, y1 = t["cover"]
+            _cover(page, (x0, frame.h - y1, x1, frame.h - y0))
+        width = tm.text_width(_clean(t["text"], f"sheet {sid}"), t["size"], t["bold"])
+        ux, uy = t["turn"]
+        page.text(t["at"][0] - ux * width / 2 - uy * t["size"] * 0.35, frame.h - t["at"][1] + uy * width / 2 - ux * t["size"] * 0.35,
+                  t["text"], size=t["size"], bold=t["bold"], rot=math.degrees(math.atan2(-uy, ux)), region="revise",
+                  role="revise", collide=False)
+    if isinstance(original, VectorPage):
+        pass
     else:
         px_w, px_h = original.display_size
         report.update({"image": file_name, "image_sha256": original.sha256, "px": [px_w, px_h],
@@ -491,7 +661,7 @@ def build_page(sh: dict, spec: dict, base_dir: str) -> tuple[Page, dict]:
         cw = f"sheet {sid} change {ch['id']}"
         b = frame.box(_box(ch["box"], cw))
         kind = next(k for k in KINDS if k in ch)
-        covered = bool(ch.get("cover", True) or kind == "remove")
+        covered = kind != "redraw" and bool(ch.get("cover", True) or kind == "remove")
         if covered:
             _cover(page, b)
         used = b
@@ -520,7 +690,13 @@ def build_page(sh: dict, spec: dict, base_dir: str) -> tuple[Page, dict]:
             r = min(6.0, max(1.5, min(cloud[2] - cloud[0], cloud[3] - cloud[1]) / 10))
             pad = min(CLOUD_PAD, r / 3)
             cloud = (cloud[0] - pad, cloud[1] - pad, cloud[2] + pad, cloud[3] + pad)
-            corner = ch.get("delta_corner", "tr")
+            if words and not ch.get("cloud"):
+                cloud, r, crossed = _clear_cloud(cloud, r, words, frame)
+                if crossed:
+                    row["cloud_crosses_words"] = crossed
+            tag = lambda c: (cloud[2] + r + 1 if "r" in c else cloud[0] - r - 15, cloud[3] - 6 if "t" in c else cloud[1] - 6)
+            corner = ch.get("delta_corner") or next((c for c in ("tr", "tl", "br", "bl") if not any(
+                _overlap(w, (*tag(c), tag(c)[0] + 14, tag(c)[1] + 13)) for w in words)), "tr")
             _need(corner in ("tr", "tl", "br", "bl"), f"{cw}: delta_corner must be tr, tl, br or bl")
             # cloud_box centres the 11 pt delta r + 8 pt outside the cloud's corner.
             dx = cloud[2] + r + 8 + 7 if "r" in corner else cloud[0] - r - 8 - 7
@@ -535,7 +711,8 @@ def build_page(sh: dict, spec: dict, base_dir: str) -> tuple[Page, dict]:
         report["changes"].append(row)
     if resub:
         _revision_entry(page, frame.box(_box(sh["revision_entry"]["box"], f"sheet {sid}")), spec["revision"],
-                        sh["revision_entry"].get("text"), sid)
+                        sh["revision_entry"].get("text"), sid,
+                        [(frame.box(_box(c["box"], f"sheet {sid}")), c["text"]) for c in sh["revision_entry"].get("cells") or ()])
     if "dpi" in report:
         report["warning"] = (f"drawn over a picture of the sheet ({report['dpi']} dpi), not the sheet's own PDF page: "
                              "use download.vector_page from crossbeam_get_sheet_image download: true as page_pdf "
@@ -570,9 +747,19 @@ def revise(spec_path: str, out_dir: str | None = None) -> dict:
     base = os.path.dirname(os.path.abspath(spec_path))
     out = os.path.abspath(out_dir or os.path.join(base, "revised"))
     _need(inside_dir(out, base), f"--out {out} must be inside the revise.json folder {base}")
+    models = None
+    if spec.get("three_d"):
+        paths = [os.path.join(base, str(spec["three_d"].get(k))) for k in ("before", "after")]
+        for p in paths:
+            _need(inside_dir(p, base) and os.path.isfile(p), f"three_d: no 3D file at {p}")
+        patchset, _ = _patch_module()
+        try:
+            models = [patchset.model(p) for p in paths]
+        except patchset.PatchError as exc:
+            raise ReviseError(str(exc)) from None
     pages, reports = [], []
     for sh in spec["sheets"]:
-        page, report = build_page(sh, spec, base)
+        page, report = build_page(sh, spec, base, models)
         pages.append(page)
         reports.append(report)
     os.makedirs(out, exist_ok=True)
@@ -583,9 +770,20 @@ def revise(spec_path: str, out_dir: str | None = None) -> dict:
         write_pdf([page], os.path.join(out, fn), title=f"{name} {page.sheet_id}")
         sheet_pdfs[page.sheet_id] = fn
     set_pdf = f"{name}.pdf"
-    write_pdf(pages, os.path.join(out, set_pdf), title=name)
-    report = {"schema": SCHEMA, "mode": spec["mode"], "set_name": name, "source": spec.get("source"),
+    whole = _whole_set(spec, base, pages)
+    if whole:
+        with open(os.path.join(out, set_pdf), "wb") as fh:
+            fh.write(whole)
+    else:
+        write_pdf(pages, os.path.join(out, set_pdf), title=name)
+    found = answers.left_over(spec) if spec.get("three_d") else {}
+    first = "still_to_ask_the_person"
+    report = {**({first: found[first]} if found else {}), "schema": SCHEMA, "mode": spec["mode"], "set_name": name, "source": spec.get("source"),
               "revision": spec.get("revision"), "set_pdf": set_pdf, "sheet_pdfs": sheet_pdfs, "sheets": reports}
+    if whole:
+        report["set_pdf_holds"] = (f"every page of {spec['sheets'][0]['page_pdf']}, with only pages "
+                                   f"{', '.join(str(s['page']) for s in spec['sheets'])} drawn anew")
+    report.update(found)
     if spec["mode"] == "resubmittal":
         with open(os.path.join(out, "response.md"), "w", encoding="utf-8") as fh:
             fh.write(_response_md(spec, reports))
@@ -600,6 +798,25 @@ def revise(spec_path: str, out_dir: str | None = None) -> dict:
     with open(os.path.join(out, "build.json"), "w", encoding="utf-8") as fh:
         json.dump(sidecar, fh, indent=1)
     return report
+
+
+def _whole_set(spec: dict, base: str, pages: list) -> bytes | None:
+    """The person's own PDF with the revised pages drawn anew, when every sheet is a page of that one file."""
+    files = {sh.get("page_pdf") if sh.get("page") else None for sh in spec["sheets"]}
+    if len(files) != 1 or None in files:
+        return None
+    with open(os.path.join(base, files.pop()), "rb") as fh:
+        data = fh.read()
+    new = {}
+    for sh, page in zip(spec["sheets"], pages):
+        under = page.ops[0]                                     # build_page places the original first
+        over = copy.copy(page)
+        over.ops = page.ops[1:]
+        new[sh["page"]] = (under["raster"], load_page(write_pdf([over])) if over.ops else None)
+    try:
+        return replace_pages(data, new)
+    except PageError as exc:
+        raise ReviseError(f"the whole set cannot be written: {exc}") from None
 
 
 def _safe(sid: str) -> str:

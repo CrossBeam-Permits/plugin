@@ -443,6 +443,91 @@
   "house_e": {
    "expr": "lot_w - house_x - house_w",
    "status": "DERIVED"
+  },
+  "ctr_h": {
+   "v": 36,
+   "status": "PROPOSED",
+   "note": "layout and 3D only; prints nowhere"
+  },
+  "ref_d": {
+   "v": 30,
+   "status": "PROPOSED",
+   "note": "layout and 3D only; prints nowhere"
+  },
+  "ref_h": {
+   "v": 70,
+   "status": "PROPOSED",
+   "note": "layout and 3D only; prints nowhere"
+  },
+  "tub_d": {
+   "v": 30,
+   "status": "PROPOSED",
+   "note": "layout and 3D only; prints nowhere"
+  },
+  "tub_h": {
+   "v": 20,
+   "status": "PROPOSED",
+   "note": "layout and 3D only; prints nowhere"
+  },
+  "van_y": {
+   "v": 149,
+   "status": "PROPOSED",
+   "note": "from the S wall face"
+  },
+  "van_w": {
+   "v": 30,
+   "status": "PROPOSED",
+   "note": "layout and 3D only; prints nowhere"
+  },
+  "van_d": {
+   "v": 21,
+   "status": "PROPOSED",
+   "note": "layout and 3D only; prints nowhere"
+  },
+  "van_h": {
+   "v": 34,
+   "status": "PROPOSED",
+   "note": "layout and 3D only; prints nowhere"
+  },
+  "wc_y": {
+   "v": 190,
+   "status": "PROPOSED",
+   "note": "from the S wall face"
+  },
+  "wc_w": {
+   "v": 20,
+   "status": "PROPOSED",
+   "note": "layout and 3D only; prints nowhere"
+  },
+  "wc_d": {
+   "v": 28,
+   "status": "PROPOSED",
+   "note": "layout and 3D only; prints nowhere"
+  },
+  "wc_h": {
+   "v": 30,
+   "status": "PROPOSED",
+   "note": "layout and 3D only; prints nowhere"
+  },
+  "slab_t": {
+   "v": 4,
+   "status": "MEASURED",
+   "source": "S2",
+   "note": "at the slab edge"
+  },
+  "zero": {
+   "v": 0,
+   "status": "PROPOSED",
+   "note": "the origin; prints nowhere"
+  },
+  "clo_o": {
+   "v": 4,
+   "status": "PROPOSED",
+   "note": "closet door opening from the P3 wall end"
+  },
+  "clo_dw": {
+   "expr": "clo_w - 8",
+   "status": "DERIVED"
   }
  },
  "field_verify": [],
@@ -467,7 +552,9 @@
    "offset": "$ed_off",
    "width": "$ed_w",
    "height": "$ed_h",
-   "note": "exterior, insulated fiberglass, 3'-0\" x 6'-8\""
+   "note": "exterior, insulated fiberglass, 3'-0\" x 6'-8\"",
+   "swing": "N",
+   "hinge": "start"
   },
   {
    "id": "D-2",
@@ -477,7 +564,9 @@
    "wall": "W",
    "offset": "$sd_off",
    "width": "$sd_w",
-   "note": "existing side door to remain"
+   "note": "existing side door to remain",
+   "swing": "E",
+   "hinge": "start"
   },
   {
    "id": "D-3",
@@ -488,7 +577,9 @@
    "offset": "$bd_off",
    "width": "$bd_w",
    "height": "$ed_h",
-   "note": "bedroom, solid core"
+   "note": "bedroom, solid core",
+   "swing": "N",
+   "hinge": "end"
   },
   {
    "id": "D-4",
@@ -499,7 +590,9 @@
    "offset": "$btd_off",
    "width": "$btd_w",
    "height": "$ed_h",
-   "note": "bath, privacy set"
+   "note": "bath, privacy set",
+   "swing": "N",
+   "hinge": "start"
   },
   {
    "id": "W-1",
@@ -535,7 +628,19 @@
    "width": "$btw_w",
    "height": "$btw_h",
    "sill": "$btw_sill",
-   "note": "casement, tempered (tub)"
+   "note": "casement, tempered (tub)",
+   "operation": "casement"
+  },
+  {
+   "id": "D-5",
+   "mark": "D-5",
+   "type": "bypass",
+   "action": "new",
+   "wall": "P3",
+   "offset": "$clo_o",
+   "width": "$clo_dw",
+   "height": "$ed_h",
+   "note": "closet, bypass"
   }
  ],
  "walls": [
@@ -566,6 +671,16 @@
   },
   {
    "id": "P2",
+   "action": "new",
+   "t": "$t_int"
+  },
+  {
+   "id": "P3",
+   "action": "new",
+   "t": "$t_int"
+  },
+  {
+   "id": "P4",
    "action": "new",
    "t": "$t_int"
   }
@@ -674,6 +789,384 @@
     "No separate bedroom"
    ],
    "chosen": false
+  }
+ ],
+ "model3d": {
+  "elements": [
+   {
+    "id": "SLAB",
+    "kind": "slab",
+    "action": "existing",
+    "x0": {
+     "expr": "0 - t_ext",
+     "status": "DERIVED"
+    },
+    "y0": {
+     "expr": "0 - t_ext",
+     "status": "DERIVED"
+    },
+    "x1": {
+     "expr": "int_w + t_ext",
+     "status": "DERIVED"
+    },
+    "y1": {
+     "expr": "int_d + t_ext",
+     "status": "DERIVED"
+    },
+    "z": "$zero",
+    "t": "$slab_t",
+    "material": "concrete"
+   },
+   {
+    "id": "S",
+    "kind": "wall",
+    "action": "existing",
+    "material": "stucco",
+    "inner": "drywall",
+    "x0": {
+     "expr": "0 - t_ext",
+     "status": "DERIVED"
+    },
+    "y0": "$zero",
+    "x1": {
+     "expr": "int_w + t_ext",
+     "status": "DERIVED"
+    },
+    "y1": "$zero",
+    "t": "$t_ext",
+    "z": "$zero",
+    "h": "$plate",
+    "body": "S",
+    "openings": [
+     {
+      "ref": "D-1",
+      "offset": {
+       "expr": "t_ext + ed_off",
+       "status": "DERIVED"
+      }
+     },
+     {
+      "ref": "W-1",
+      "offset": {
+       "expr": "t_ext + lw_off",
+       "status": "DERIVED"
+      }
+     }
+    ]
+   },
+   {
+    "id": "N",
+    "kind": "wall",
+    "action": "existing",
+    "material": "stucco",
+    "inner": "drywall",
+    "x0": {
+     "expr": "0 - t_ext",
+     "status": "DERIVED"
+    },
+    "y0": "$int_d",
+    "x1": {
+     "expr": "int_w + t_ext",
+     "status": "DERIVED"
+    },
+    "y1": "$int_d",
+    "t": "$t_ext",
+    "z": "$zero",
+    "h": "$plate",
+    "body": "N",
+    "openings": [
+     {
+      "ref": "W-3",
+      "offset": {
+       "expr": "t_ext + btw_off",
+       "status": "DERIVED"
+      }
+     }
+    ]
+   },
+   {
+    "id": "W",
+    "kind": "wall",
+    "action": "existing",
+    "material": "stucco",
+    "inner": "drywall",
+    "x0": "$zero",
+    "y0": "$zero",
+    "x1": "$zero",
+    "y1": "$int_d",
+    "t": "$t_ext",
+    "z": "$zero",
+    "h": "$plate",
+    "body": "W",
+    "openings": [
+     {
+      "ref": "D-2",
+      "offset": "$sd_off",
+      "height": "$ed_h"
+     }
+    ]
+   },
+   {
+    "id": "E",
+    "kind": "wall",
+    "action": "existing",
+    "material": "stucco",
+    "inner": "drywall",
+    "x0": "$int_w",
+    "y0": "$zero",
+    "x1": "$int_w",
+    "y1": "$int_d",
+    "t": "$t_ext",
+    "z": "$zero",
+    "h": "$plate",
+    "body": "E",
+    "openings": [
+     {
+      "ref": "W-2",
+      "offset": {
+       "expr": "ped + egw_off",
+       "status": "DERIVED"
+      }
+     }
+    ]
+   },
+   {
+    "id": "P1",
+    "kind": "wall",
+    "action": "new",
+    "material": "drywall",
+    "inner": "drywall",
+    "x0": "$zero",
+    "y0": "$bed_s",
+    "x1": "$int_w",
+    "y1": "$bed_s",
+    "t": "$t_int",
+    "z": "$zero",
+    "h": "$plate",
+    "body": "N",
+    "openings": [
+     {
+      "ref": "D-4",
+      "offset": "$btd_off"
+     },
+     {
+      "ref": "D-3",
+      "offset": {
+       "expr": "bath_w + t_int + bd_off",
+       "status": "DERIVED"
+      }
+     }
+    ]
+   },
+   {
+    "id": "P2",
+    "kind": "wall",
+    "action": "new",
+    "material": "drywall",
+    "inner": "drywall",
+    "x0": "$bath_w",
+    "y0": "$ped",
+    "x1": "$bath_w",
+    "y1": "$int_d",
+    "t": "$t_int",
+    "z": "$zero",
+    "h": "$plate",
+    "body": "E",
+    "openings": []
+   },
+   {
+    "id": "P3",
+    "kind": "wall",
+    "action": "new",
+    "material": "drywall",
+    "inner": "drywall",
+    "x0": {
+     "expr": "int_w - clo_w",
+     "status": "DERIVED"
+    },
+    "y0": {
+     "expr": "int_d - clo_d - t_int",
+     "status": "DERIVED"
+    },
+    "x1": "$int_w",
+    "y1": {
+     "expr": "int_d - clo_d - t_int",
+     "status": "DERIVED"
+    },
+    "t": "$t_int",
+    "z": "$zero",
+    "h": "$plate",
+    "body": "N",
+    "openings": [
+     {
+      "ref": "D-5",
+      "offset": "$clo_o"
+     }
+    ]
+   },
+   {
+    "id": "P4",
+    "kind": "wall",
+    "action": "new",
+    "material": "drywall",
+    "inner": "drywall",
+    "x0": {
+     "expr": "int_w - clo_w - t_int",
+     "status": "DERIVED"
+    },
+    "y0": {
+     "expr": "int_d - clo_d - t_int",
+     "status": "DERIVED"
+    },
+    "x1": {
+     "expr": "int_w - clo_w - t_int",
+     "status": "DERIVED"
+    },
+    "y1": "$int_d",
+    "t": "$t_int",
+    "z": "$zero",
+    "h": "$plate",
+    "body": "E",
+    "openings": []
+   },
+   {
+    "id": "ROOF",
+    "kind": "roof",
+    "action": "existing",
+    "form": "gable",
+    "ridge": "y",
+    "x0": {
+     "expr": "0 - t_ext",
+     "status": "DERIVED"
+    },
+    "y0": {
+     "expr": "0 - t_ext",
+     "status": "DERIVED"
+    },
+    "x1": {
+     "expr": "int_w + t_ext",
+     "status": "DERIVED"
+    },
+    "y1": {
+     "expr": "int_d + t_ext",
+     "status": "DERIVED"
+    },
+    "z": "$plate",
+    "pitch": "$roof_pitch",
+    "overhang": "$overhang",
+    "material": "roof"
+   },
+   {
+    "id": "COUNTER",
+    "kind": "box",
+    "action": "new",
+    "x": {
+     "expr": "int_w - ctr_d",
+     "status": "DERIVED"
+    },
+    "y": "$kit_y0",
+    "z": "$zero",
+    "w": "$ctr_d",
+    "d": "$kit_len",
+    "h": "$ctr_h",
+    "style": "base",
+    "front": "W",
+    "material": "cabinet"
+   },
+   {
+    "id": "FRIDGE",
+    "kind": "box",
+    "action": "new",
+    "x": {
+     "expr": "int_w - ref_d",
+     "status": "DERIVED"
+    },
+    "y": {
+     "expr": "kit_y0 + kit_len",
+     "status": "DERIVED"
+    },
+    "z": "$zero",
+    "w": "$ref_d",
+    "d": "$ref_w",
+    "h": "$ref_h",
+    "style": "fridge",
+    "front": "W",
+    "material": "steel"
+   },
+   {
+    "id": "TUB",
+    "kind": "box",
+    "action": "new",
+    "x": "$zero",
+    "y": {
+     "expr": "int_d - tub_d",
+     "status": "DERIVED"
+    },
+    "z": "$zero",
+    "w": "$bath_w",
+    "d": "$tub_d",
+    "h": "$tub_h",
+    "style": "plain",
+    "front": "S",
+    "material": "fixture"
+   },
+   {
+    "id": "TOILET",
+    "kind": "box",
+    "action": "new",
+    "x": "$zero",
+    "y": "$wc_y",
+    "z": "$zero",
+    "w": "$wc_d",
+    "d": "$wc_w",
+    "h": "$wc_h",
+    "style": "plain",
+    "front": "E",
+    "material": "fixture"
+   },
+   {
+    "id": "VANITY",
+    "kind": "box",
+    "action": "new",
+    "x": "$zero",
+    "y": "$van_y",
+    "z": "$zero",
+    "w": "$van_d",
+    "d": "$van_w",
+    "h": "$van_h",
+    "style": "base",
+    "front": "E",
+    "material": "cabinet"
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "LIVING",
+   "name": "LIVING / KITCHEN",
+   "x0": "$zero",
+   "y0": "$zero",
+   "x1": "$int_w",
+   "y1": "$bed_s"
+  },
+  {
+   "id": "BATH",
+   "name": "BATH",
+   "x0": "$zero",
+   "y0": "$ped",
+   "x1": "$bath_w",
+   "y1": "$int_d"
+  },
+  {
+   "id": "BED",
+   "name": "BEDROOM",
+   "x0": {
+    "expr": "bath_w + t_int",
+    "status": "DERIVED"
+   },
+   "y0": "$ped",
+   "x1": "$int_w",
+   "y1": "$int_d"
   }
  ]
 }

@@ -6,6 +6,8 @@ That set has no `project.json` and no sheet scripts, so it cannot be rebuilt. `p
 
 You work on a light copy and export onto the original, the way a video editor cuts on proxy files and renders from the camera originals. Look at a sheet only through `crossbeam_get_sheet_image` views: a whole-sheet view to find your way, then a `region` zoom to read fine print. Never look at a whole full-size sheet as an image: a picture is cut down to about the same size before you see it, so it shows no more detail than a zoom and fills the conversation. Every box is a 0-1 fraction of the sheet, so a box placed on a view lands on the same spot of the full-size page.
 
+When the building changed in 3D and the sheets must follow, start with `patch-sheets.md`: it writes this file's `revise.json` for you.
+
 A set drawn with the kit is fixed in `project.json` and the sheet scripts, then rebuilt (`09-city-corrections.md`), never with this.
 
 ## 1. Which round: ask when it is not clear
@@ -62,6 +64,7 @@ Each change has an `id`, `what` (one line for the report) and a `box`, and exact
 - `table`: `rows` (the first row is the header unless `header` is false), `size`, and optional `widths` (column shares).
 - `detail`: `script` (a `.py` file in this folder whose `draw(v)` draws on a kit View, in real inches), `scale` (a true scale, "FULL SIZE" for a legend swatch) and `extents` [x0, y0, x1, y1]. Use this for a legend row, a small replacement detail or a line sample.
 - `remove: true`: paints the box white and draws nothing. Use it when a finding says to delete a note.
+- `redraw`: moves the sheet's own lines, and sets a printed word again in the sheet's own font (`patch-sheets.md` section 4). It needs `page_pdf`, not `image`. Use it to change one number or name: `{"words": [{"box": [ … ], "old": "4'-6\"", "new": "5'-0\""}]}`.
 
 Other change fields:
 
@@ -70,7 +73,7 @@ Other change fields:
 - `comment` names the finding or City comment the change answers. A resubmittal requires it on every change.
 - Resubmittal only: `delta_corner` (`tr`, `tl`, `br`, `bl`) keeps the delta tag off printed text. `cloud` [box] sets the cloud by hand when the automatic one would cross printed text. It must enclose `box`.
 
-A resubmittal also needs `revision` and, on each sheet, a `revision_entry`. Use the next number after the highest delta in the sheet's revision block. The entry's box is the first empty row of that block. Its `text` prints beside the delta, in the format the block already uses (often the date alone).
+A resubmittal also needs `revision` and, on each sheet, a `revision_entry`. Use the next number after the highest delta in the sheet's revision block. The entry's box is the first empty row of that block. Its `text` prints beside the delta, in the format the block already uses (often the date alone). When the block has a column for each thing, give `cells` instead, one `{box, text}` per column, and `box` is the number's own cell.
 
 Text size: read the neighbouring notes in a zoomed `crossbeam_get_sheet_image` and pick the `size` that matches. Most plan notes print at 6 to 9 points. A text layer's box heights cannot give it, because they differ from one PDF maker to the next.
 

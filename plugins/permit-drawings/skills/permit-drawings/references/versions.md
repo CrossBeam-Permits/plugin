@@ -4,7 +4,7 @@ Read this the first time you show the owner a build, and whenever notes come in,
 
 A **version** is a set the owner saw. The kit numbers versions 1, 2, 3 and keeps, for each one, the notes behind it, the sheets that changed and the 3D built from it. A sheet's own version is the last one in which its drawing changed. It prints under the sheet number, so a sheet that carries over says so. Do this without being asked. Talk to the owner about versions, notes and sheets, never about how the history works.
 
-`project.json` and the sheets are the source. The owner may try a change in the 3D first. When they keep one that is true of the building, offer to update the plans in the same reply, and after a yes write it in `project.json` too (`3d-review.md` section 6). Never leave a kept change to the building only in the 3D without asking. An updated set does not need a new 3D when the 3D already shows the change.
+`project.json` and the sheets are the source. The owner may try a change in the 3D first. When they keep one that is true of the building, offer to update the plans in the same reply, and after a yes bring it into `project.json` with `permitkit model3d import` (`3d-review.md` section 6). Never leave a kept change to the building only in the 3D without asking. An updated set does not need a new 3D when the 3D already shows the change.
 
 ## The loop
 

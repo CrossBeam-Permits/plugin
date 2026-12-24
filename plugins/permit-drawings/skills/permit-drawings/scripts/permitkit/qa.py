@@ -31,6 +31,9 @@ Checks:
   images            each placed image's file is unchanged since the build; its
                     source label prints; a concept rendering carries its label
                     on the image and sits in no drawing view; warns under 100 dpi
+  openings_drawn    every door and window in project.json is on a drawing, not
+                    only in the schedule; warns when a view that shows a wall's
+                    openings leaves one of them out
   revisions         every cloud's delta is a listed revision
   determinism       two rebuilds gave identical files
   stale             project.json, the sheet scripts and attachments have not
@@ -367,6 +370,10 @@ def run(build_dir: str, project_path: str | None = None) -> dict:
     checks["rules"] = _result(_status(fails, warns) if rule_rows else "n/a", fails + warns,
                               rules=rule_rows,
                               counts=rule_counts(rule_rows))
+
+    # ---- openings: each one is on a drawing
+    fails, warns = undrawn_openings(sheets, project)
+    checks["openings_drawn"] = _result(_status(fails, warns) if project.items("openings") else "n/a", fails + warns)
 
     # ---- revisions
     fails = []
@@ -907,6 +914,45 @@ def _measure_scale_bars(sh, runs) -> list[str]:
             fails.append(f"{where}: measured {got:.4f} pt per inch from the PDF, the label "
                          f"{label!r} needs {want:.4f}")
     return fails
+
+
+def undrawn_openings(sheets, project) -> tuple[list[str], list[str]]:
+    """(fails, warns): openings in project.json that no drawing shows.
+
+    A schedule prints from the `openings` list, so it lists a new window even when no sheet
+    script draws it. An opening counts as drawn in a view with a text that is its mark, or
+    starts with it ("W-1 4040 XO").
+    """
+    openings = project.items("openings")
+    marks = {o["id"]: o.get("mark") or o["id"] for o in openings}
+    shown = {}
+    for sh in sheets:
+        titles = {v["id"]: f"{sh['id']} {v['title']}" for v in sh["views"]}
+        for t in sh["texts"]:
+            if t["view"] in titles:
+                shown.setdefault((sh["id"], t["view"], titles[t["view"]]), set()).update((t["s"], t["s"].split(" ")[0]))
+    fails, warns, on_paper = [], [], []
+    drawn = set().union(*shown.values())
+    for o in openings:
+        mark, action = marks[o["id"]], o.get("action", "existing")
+        if mark in drawn:
+            on_paper.append((o, mark, action))
+            continue
+        msg = (f"{mark} is in project.json and on no plan or elevation. Draw it and tag it (model3d.walls and "
+               "model3d.elevation draw every opening in the file), or take it out of openings")
+        # One that stays or goes as it is may sit outside the drawn area.
+        (fails if action in ("new", "relocate") else warns).append(msg)
+    for (_, _, title), texts in shown.items():
+        for wall in sorted({o["wall"] for o, mark, _ in on_paper if o.get("wall") and mark in texts}):
+            there = [(mark, action) for o, mark, action in on_paper if o.get("wall") == wall and action != "demo"]
+            on = [mark for mark, _ in there if mark in texts]
+            # An existing plan shows a wall's existing openings and rightly leaves out the new ones.
+            kinds = {action for mark, action in there if mark in texts}
+            lost = [mark for mark, action in there if mark not in texts and action in kinds]
+            if lost:
+                warns.append(f"{title} shows {', '.join(on)} of wall {wall} and not {', '.join(lost)}. "
+                             "If the view shows that whole wall, draw the rest")
+    return fails, warns
 
 
 def _hand_typed_index(sheets, bound_order) -> list[str]:

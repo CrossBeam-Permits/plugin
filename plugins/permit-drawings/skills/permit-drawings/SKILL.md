@@ -2,7 +2,7 @@
 name: permit-drawings
 description: Turn rough sketches, tape measurements and phone photos into a complete building-permit drawing set, check it with CrossBeam until it passes, package it the way the city wants, and answer city plan-check corrections. Use when a homeowner, owner-builder or builder wants to draw their own permit plans; says "my contractor asked for drawings", "the city wants plans", "draw my floor plan for a permit", "turn my sketch into a plan set", "check my drawings with CrossBeam", or "the city sent plan-check comments". Also to fix sheets of an existing set from CrossBeam findings or City corrections ("fix my sheets", "fix cr-15 on A-5"). Also when someone starts from a room photo or a rendering (ChatGPT image, designer 3D view) and wants permit plans, wants an existing house drawn from photos or the plans in 3D, or already has drawings (hand sketch, other CAD, PDF) and asks "does my drawing meet code" before paying for a plan check. Needs the CrossBeam connector.
 metadata:
-  version: "0.15.0"
+  version: "0.17.1"
 ---
 
 # Permit drawings
@@ -55,27 +55,28 @@ Before measuring, write the sheet index (`02-path.md` section 7). Optional kit m
 |---|---|
 | `energy` | California Title 24 (T sheet, CF1R worksheet) and CALGreen sheets |
 | `structural` | CRC framing checks; a preliminary calc for the engineer |
-| `3d` | 3D views on a sheet (`3d-views.md`); optional |
+| `3d` | 3D views on a sheet (`3d-views.md`) |
+| `patch` | A 3D change on another office's sheets |
 
-Ask the owner about structural and energy sheets at the start: a set drawn from scratch has both; drop one only when a source says the scope does not need it.
+Ask the owner about structural and energy sheets at the start: a set drawn from scratch has both; drop one only when a source says so.
 
 ## Read when
 
 - Before any question to the owner: `asking-the-owner.md`.
-- Before you write or change `project.json`: `project-file.md` (core schema; it names the topic cards for other fields).
-- Only sheets to draw, stages 1 to 5 done elsewhere: `06-draw.md`, "Drawing only".
-- Before a sheet script or a kit command: `drawing-kit.md` (it names the task cards).
+- Before you write or change `project.json`: `project-file.md` (core schema; it names the topic cards).
+- Only sheets to draw, the rest done elsewhere: `06-draw.md`.
+- Before a sheet script or kit command: `drawing-kit.md`.
 - Photos or a rendering of planned work: `photo-to-plans.md` (stages 1 and 3). An existing house to draw or see in 3D, no permit yet: `existing-house.md`; it replaces the stages.
-- The owner has drawings and asks "does it meet code" before a paid check: `self-check.md`; it can be the whole job (stage 0 and stage 1 scope facts only).
-- Fix a set the kit did not draw: `revise-sheets.md`.
-- A detail to check against code, no permit: `self-check.md` section 6.
+- The owner has drawings and asks "does it meet code" before a paid check: `self-check.md`; it can be the whole job (stages 0 and 1, scope facts only).
+- Fix a set the kit did not draw: `revise-sheets.md`; after a 3D change: `patch-sheets.md`.
+- A detail to check, no permit: `self-check.md` section 6.
 - A city plugin fills forms and files: `city-plugin-handoff.md`.
 - Energy work: `energy-and-green.md`. New or changed framing: `structural.md`.
-- A feasibility report (`site/site.json`) came first: `site-file.md`.
+- A feasibility report (`site/site.json`) exists: `site-file.md`.
 - Layout options for a conversion, addition or new unit: `layout-options.md`, after stage 4.
 - Work needs an engineer: `engineer-packet.md`.
 - A photo, rendering, finish schedule or vicinity map on a sheet: `images-and-finishes.md`.
-- A 3D to walk through, change or share, and a change made there: `3d-review.md`.
+- A 3D to walk through, change or share: `3d-review.md`. A change there the plans must follow, or the reverse: `plans-and-3d.md`.
 - Notes to fix, "what changed": `versions.md`.
 - Session end: `run-report.md`.
 

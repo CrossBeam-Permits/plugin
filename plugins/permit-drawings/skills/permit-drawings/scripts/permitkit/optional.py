@@ -1,4 +1,4 @@
-"""Optional kit modules: energy, structural and 3D.
+"""Optional kit modules: energy, structural, 3D and patch.
 
 The CrossBeam plugin and the connector's copy of the skill include every
 module; an older folder copy can lack one. `modules.json` beside this file
@@ -51,10 +51,17 @@ def require(name: str, why: str = "") -> None:
         raise ModuleMissing(message(name, why))
 
 
+def _block(data: dict, path: str):
+    """A project.json block by its manifest name: "energy", or "model3d.cameras" for a part of one."""
+    for part in path.split("."):
+        data = data.get(part) if isinstance(data, dict) else None
+    return data
+
+
 def for_blocks(data: dict) -> None:
     """Require every module whose project.json block is present and non-empty."""
     for name, m in manifest().items():
-        present = [b for b in m["blocks"] if data.get(b)]
+        present = [b for b in m["blocks"] if _block(data, b)]
         if present:
             require(name, "the " + " and ".join(present) + " block in project.json")
 
