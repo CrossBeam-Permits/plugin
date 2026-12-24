@@ -20,7 +20,7 @@ import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 
-from . import patch, pixels, place
+from . import beside, patch, pixels, place
 from .answers import BY_HAND, PICTURED, READ, STAMP, STANDARD, question
 from .display import Page
 from .pdf import write_pdf
@@ -43,7 +43,7 @@ class PatchError(ValueError):
 def scaled(redraw: dict, w: float, h: float) -> dict:
     """The redraw's boxes and movements times (w, h): fractions to points, or back with 1/w and 1/h."""
     at = lambda v: [x * (w if i % 2 == 0 else h) for i, x in enumerate(v)]
-    one = lambda d: {k: at(v) if v is not None and k in (*_BOXES, "by", "at") else v for k, v in d.items()}
+    one = lambda d: {k: [at(b) for b in v] if k == "keep" else at(v) if v is not None and k in (*_BOXES, "by", "at") else v for k, v in d.items()}
     return {k: [one(d) for d in v] if k in _LISTS else v for k, v in redraw.items()}
 
 
@@ -103,7 +103,8 @@ def _page(job):
     drafts = [(sp.draft(found), None)]
     if pic and pic.views:
         drafts.append((pic.draft(found), pic.scan))
-    changes = []
+    changes, against = [], []
+    at = lambda b: [v / (h if k % 2 else w) for k, v in enumerate(b)]
     for d, scan in drafts:
         seen = scan.straight.around if scan else (lambda b: b)
         for g in _joined(d.groups, seen):
@@ -123,13 +124,17 @@ def _page(job):
             changes.append({"id": f"c{len(changes) + 1}", "what": g.what, "parts": g.parts,
                             "box": [box[0] / w, box[1] / h, box[2] / w, box[3] / h],
                             "redraw": scaled({k: v for k, v in body.items() if v}, 1 / w, 1 / h)})
+            against += [{**{k: t[k] for k in ("wall", "what", "side", "house", "mark", "runs_into")}, "change": changes[-1]["id"],
+                         "from": at(t["box"]), "to": at([v + t["by"][k % 2] for k, v in enumerate(t["box"])]),
+                         "words": [{"old": p.text.strip(), "at": at(p.mid)} for p in t["words"]],
+                         **{k: [at(b) for b in t[k]] for k in ("keep", "touches")}} for t in g.against]
     skipped = list(dict.fromkeys(x for d, _ in drafts for x in d.skipped))
     look = [x for d, _ in drafts for x in d.look] + ([PICTURED] if len(drafts) > 1 and drafts[1][0].groups else [])
     return _short({"page": number, "views": [v.report() for d, _ in drafts for v in d.views], "changes": changes,
                    "unsure": [*sp.unsure, *(pic.unsure if pic else ())],
                    "skipped": [f"{', '.join(p for p, y in skipped if y == why)}: {why}" for why in dict.fromkeys(y for _, y in skipped)],
                    "look": list(dict.fromkeys(look)), "near": _once(x for d, _ in drafts for x in d.near.items()),
-                   "pictures": bool(pic or blind), "blind": blind, "title": _title(sp.phrases, w, h)})
+                   "beside": against, "pictures": bool(pic or blind), "blind": blind, "title": _title(sp.phrases, w, h)})
 
 
 def _once(near) -> dict:
@@ -161,12 +166,12 @@ def _joined(groups, seen=lambda b: b) -> list:
     while again:
         again = False
         for i, a in enumerate(out):
-            j = next((j for j in range(i + 1, len(out)) if overlap(grown(seen(a.box), 2.0), seen(out[j].box))), None)
+            j = next((j for j in range(i + 1, len(out)) if overlap(grown(seen(a.reach), 2.0), seen(out[j].reach))), None)
             if j is not None:
                 b = out.pop(j)
                 names = [x for x in dict.fromkeys(a.what.split("; ") + b.what.split("; ")) if x != "dimensions"]
                 out[i] = patch.Group("; ".join(names) or "dimensions", list(dict.fromkeys(a.parts + b.parts)),
-                                     a.pieces + b.pieces, a.cuts + b.cuts, a.fills + b.fills, a.words + b.words, a.wipes + b.wipes)
+                                     a.pieces + b.pieces, a.cuts + b.cuts, a.fills + b.fills, a.words + b.words, a.wipes + b.wipes, a.against + b.against)
                 again = True
                 break
     return out
@@ -220,8 +225,10 @@ def draft(before_path, after_path, set_path, out_dir, mode="", name="", pages=No
     for n in sorted(set(range(1, total + 1)) - set(wanted)):
         others.append({"page": n, "sheet": "", "title": "", "code_says": "not read: left out with --pages", "needs": "", "who": ""})
     spec = {"schema": SCHEMA, "mode": mode, "set_name": name or "revised-plans", "three_d": {"before": file["before"], "after": file["after"]},
-            "changed_in_3d": [{"part": c.part, "what": c.what} for c in found if c.draws], "standard_plan": {"ask": STANDARD, "answer": ""},
+            "changed_in_3d": [{"part": c.part, "what": c.what, "person_named_it": ""} for c in found if c.draws],
+            "standard_plan": {"ask": STANDARD, "answer": ""},
             "by_hand": _by_hand(found),
+            "beside_walls": beside.once({"sheet": f"page-{r['page']}", "page": r["page"], **f} for r in sorted(results, key=lambda r: r["page"]) for f in r.get("beside", ())),
             "sheets": sheets, "other_sheets": others}
     if resub:
         spec["revision"] = {"n": None, "date": "", "description": ""}
@@ -232,6 +239,8 @@ def draft(before_path, after_path, set_path, out_dir, mode="", name="", pages=No
             "sheets": [{"page": s["page"], "views": [f"{v['view']} {v['of']} at {v['scale']}" for v in s["found"]],
                         "changes": [f"{c['id']}: {c['what']}" + _new_words(c) for c in s["changes"]],
                         "questions": len(s["questions"])} for s in sheets],
+            "beside_walls": [{"wall": b["what"], "items": [f"{t['side']}, {t['about']}{': ' if t['words'] else ''}{', '.join(t['words'])} "
+                                                           f"({', '.join(o['sheet'] for o in t['on'])})" for t in b["items"]]} for b in spec["beside_walls"]],
             "cannot_patch": [{"page": o["page"], "why": o["code_says"]} for o in others],
             "next": "Look at every page, answer every empty field in revise.json (references/patch-sheets.md), then run "
                     "permitkit revise. It refuses to draw while an answer is missing."}
@@ -243,7 +252,7 @@ def _by_hand(found) -> list:
     for c in found:
         if not c.draws:
             key = c.what if c.kind == "other" else f"{c.part}: {c.what}"
-            out.setdefault(key, {"parts": [], "what": c.what, "why": c.why, "ask": BY_HAND, "answer": ""})["parts"].append(c.part)
+            out.setdefault(key, {"parts": [], "what": c.what, "why": c.why, "person_named_it": "", "ask": BY_HAND, "answer": ""})["parts"].append(c.part)
     return list(out.values())
 
 

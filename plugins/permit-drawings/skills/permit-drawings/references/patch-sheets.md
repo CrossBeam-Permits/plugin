@@ -10,7 +10,7 @@ The command proposes. You read every page and decide. It cannot tell that an ent
 
 - **The two 3Ds.** `--before` is the 3D the plans show today, `--after` the changed one. Get both with `crossbeam_export_model`; `crossbeam_model_versions` lists the older ones. Ask which version matches the plans when it is not clear.
 - **The set.** The whole PDF as the person has it, not single sheets.
-- **A standard plan?** Look at the cover and the title blocks for a standard or pre-approved plan, such as "ADU Standard Plan No. 27003". A change to one can end that approval. Tell the person before you draw, and say that the City decides whether the plan still counts. Write its name in `standard_plan`.
+- **A standard plan?** Look at the cover and the title blocks for a standard or pre-approved plan, such as "ADU Standard Plan No. 27003". A change to one can end that approval. Say it first in your answer, and that the City decides whether the plan still counts. Write its name in `standard_plan`.
 - **The round.** Ask the question in `revise-sheets.md` section 1, once. A set the City already has gets clouds, deltas and a revision row on each changed sheet.
 
 ```
@@ -25,10 +25,13 @@ Look at every page of the set, also the ones it found nothing on: framing and fo
 
 | Field | What to write |
 |---|---|
+| `changed_in_3d[]` and `by_hand[]`: `person_named_it` | `yes` when the person said they changed this, else `no`. A 3D often holds a change they forgot, or never meant. |
 | `by_hand[].answer` | A part the kit does not draw: a wall or window that is new or gone, a new wall height, a roof, furniture. Draw it as in section 4 and say on which sheets, or say who draws it, or why no sheet shows it. |
+| `beside_walls[].items[].goes` | What stands against a wall that moved: a toilet, a counter, an outlet. The 3D does not say whether it follows. Look at the sheets in `on` and write `with the wall` or `stays`. One answer moves the thing on every sheet that draws it. A note, a dimension or a shelf that belongs to the other wall stays. `runs_into` marks a spot the thing now lands on, such as a stove beside a counter: say in `answer` what no longer fits. Whether a real fixture may move is for the person: put it in `ask_person`, and the draft in `drawn_as`. |
 | `other_sheets[].needs`, `who` | What the change asks of that page, and who decides it: "Header over the wider window", "the structural engineer". `needs` is `none` when the page does not show the change. |
 | `sheets[].questions[].answer` | What you found. `near` holds the words printed around each moved part. Read them, and the names of the rooms, for a rule the change could break: accessible, egress, fire rating, a clearance. |
-| `sheets[].questions[].ask_person`, `person_said` | A question only the person can decide, in plain words: "The entry gets 6 inches narrower and this unit is called accessible ready. Keep the old width?" **Ask before you draw**, and write their words in `person_said`. Both stay empty when there is nothing to decide. Never write an answer the person did not give: an open question comes first in the report. |
+| `sheets[].questions[].ask_person`, `drawn_as` | A question only the person can decide, in plain words: "The entry gets 6 inches narrower and this unit is called accessible ready. Keep the old width?" Do not wait for the answer: draw the likeliest reading as a draft, and write in `drawn_as` what the sheets show until they answer. Both stay empty when there is nothing to decide. A fact only they know, such as a service rating, is not a reading: never print a guess. |
+| `sheets[].questions[].person_said` | Their own words, copied, that answer this very question. "Go ahead" or "looks good" answers no question: leave it empty, and the question stays open. Never shorten, reorder or write what they did not say. |
 | `standard_plan.answer` | The standard plan's name and number, or `none`. |
 | `sheets[].stamp.answer` | Whose stamp or seal the sheet carries, or `none`. |
 | `changes[].comment` | Resubmittal only: the City comment it answers, or who asked for it. |
@@ -41,7 +44,7 @@ Never fill a field to get past the refusal. "Not checked" is not an answer.
 
 ## 3. Tags and schedules
 
-A window that got wider is no longer the type its tag names. Ask the person when they may want the whole type changed. Otherwise give it a tag of its own:
+A window that got wider is no longer the type its tag names. Give it a tag of its own, and ask the person when they may want the whole type changed:
 
 ```
 python3 -m permitkit retag patch/revise.json --part op-b2 --old B --new E --row 2 --set "4'-6\" x 4'-0\"=5'-6\" x 4'-0\""
@@ -50,6 +53,10 @@ python3 -m permitkit retag patch/revise.json --part op-b2 --old B --new E --row 
 This prints the new tag beside that opening on every sheet that draws it, and adds its row to the schedule on page 2: in the first empty row, or at the foot of the table. The row is a copy of the old tag's, with the words you give in `--set` changed. Read the whole old row first: the area, the header size and the U-factor may change too. Leave `--new` out to change the type's own row. The answer lists the pages where the tag stands in a picture: change those by hand.
 
 ## 4. Add what the command missed
+
+On an elevation the mark goes along with a window, and so does a height measured down from its sill. What stayed behind (another note, a leader that ends at it) comes as a question that starts "left where it was": move each one, or say why it still fits.
+
+A thing that reaches from the moved wall to another one, such as a shower or a tub, comes as a question too. Stretch it with two pieces, one for the edge at the moved wall and one for what stands in its middle, and set its printed size again. When it is a bought size, ask the person: a tub does not grow.
 
 Each change has a `redraw` with these lists. Every box is a 0-1 fraction of the sheet, `[x0, y0, x1, y1]` from the top left. Add to them, or add a change of your own with an `id`, `what`, `box` and `redraw`:
 
@@ -85,11 +92,14 @@ The set PDF in `revised/` holds every page of the original, with only the change
 
 On a resubmittal the clouds step aside for printed words. Where the report says `cloud_crosses_words`, look, and give that change a `cloud` box of its own when a size or a tag is hard to read. Look for the first empty row of each sheet's own revision block. `revision_entry` takes one box for the number and one cell for each column: `{"box": …, "cells": [{"box": …, "text": "12/24/2026"}, {"box": …, "text": "Wider window"}]}`.
 
-In your answer, not only in the file, tell the person:
+Your answer to the person starts with what is open, before any table of changes. The report has it in this order:
 
-1. `still_to_ask_the_person`: every question that has no answer yet. The sheets are not finished while this list has something in it;
-2. what changed, on which sheets, and `changes_a_pre_approved_plan` when the report has it;
-3. `may_also_need_a_change`: every sheet with the reason and who has to decide;
-4. `stamped_sheets_someone_must_adopt`: the sheet is theirs, and goes back to them before it is filed;
-5. `the_person_decided`: what they chose, in their words;
-6. any page you could not place, and why.
+1. `still_to_ask_the_person`: each question, with what you drew for now (`drawn_as`). The sheets are a draft while this list has something in it. On a resubmittal `response.md` marks those rows, and nothing goes to the City before they are decided;
+2. `changed_in_3d_but_not_named`: "Your 3D also has these changes, which you did not mention. Are they meant?";
+3. `changes_a_pre_approved_plan`, when it is there;
+4. `may_also_need_a_change`: every sheet with the reason and who has to decide, first what no longer fits, such as a braced panel that is now too short;
+5. what changed, on which sheets, and the path of the PDF, then `beside_a_moved_wall`: what went along with the wall and what stayed, and `drawn_by_hand_or_not_at_all`: what the 3D has and no sheet shows;
+6. `stamped_sheets_someone_must_adopt`: the sheet is theirs, and goes back to them before it is filed;
+7. any page you could not place, and why.
+
+`the_person_decided` holds their words and the questions each answers. One sentence beside many questions is a sign that some are still open: ask those again. After their answer, change only what it changes, and say which questions are still open.

@@ -3,7 +3,7 @@
 A redraw is a list of plain moves in sheet points, top left origin (revise.json gives 0-1 fractions):
 
     wipes    [{"box": box, "paper": [r, g, b]}]   in a picture: `box` becomes bare paper, 0-1 colors (white when left out)
-    pieces   [{"from": box, "to": box}]    what is inside `from` lands on `to`, moved or stretched
+    pieces   [{"from": box, "to": box}]    what is inside `from` lands on `to`, moved or stretched. `keep`: the boxes of marks in it that stay
     cuts     [{"box": box, "within": box}] lines are cut away inside `box` (only marks that lie in `within`)
     fills    [{"box": box, "from": box, "within": box}]   `box` is filled with a copy of the lines at `from`
     words    [{"box": box, "old": "4'-6\\"", "new": "5'-0\\"", "by": [dx, dy]}]
@@ -82,10 +82,12 @@ class _Piece:
         self.sx, self.sy = (b[2] - b[0]) / (a[2] - a[0]), (b[3] - b[1]) / (a[3] - a[1])
         self.pens = [tuple(c) for c in d["pens"]] if d.get("pens") else None
         self.whole = bool(d.get("whole"))                   # takes only what lies wholly inside: a tick, a tag's bubble
+        self.keep = [tuple(b) for b in d.get("keep") or ()]  # marks in it, by their boxes, that belong to something else
         self.even = abs(self.sx - self.sy) < 1e-6           # grows both ways alike, so an arc stays an arc
 
     def takes(self, mark) -> bool:
-        return self.pens is None or any(_near_color(mark.pen[0], c) for c in self.pens)
+        return (self.pens is None or any(_near_color(mark.pen[0], c) for c in self.pens)) and \
+            not any(all(abs(p - q) < 0.1 for p, q in zip(mark.box, b)) for b in self.keep)
 
     def put(self, p):
         return self.b[0] + (p[0] - self.a[0]) * self.sx, self.b[1] + (p[1] - self.a[1]) * self.sy
@@ -251,7 +253,7 @@ def redraw(sheet: Sheet, plan: dict) -> tuple:
     for mark in sheet.marks:
         if mark.kind in ("line", "fill"):
             pts = drawn[id(mark)]
-            if pts != mark.pts and _tick_at(mark, stays) and not any(p.whole and all(inside(q, p.a) for q in mark.pts) for p in pieces):
+            if pts != mark.pts and _tick_at(mark, stays) and not any(p.whole and p.takes(mark) and all(inside(q, p.a) for q in mark.pts) for p in pieces):
                 pts = mark.pts
             if pts != mark.pts and len(pts) == 2 and all(_near_point(q) in held for q in mark.pts):
                 pts = mark.pts

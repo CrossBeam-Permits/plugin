@@ -44,6 +44,7 @@
       "blocks": [],
       "files": [
         "scripts/permitkit/patch.py",
+        "scripts/permitkit/beside.py",
         "scripts/permitkit/patchset.py",
         "scripts/permitkit/place.py",
         "scripts/permitkit/pixels.py",

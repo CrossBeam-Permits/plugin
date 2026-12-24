@@ -21,7 +21,7 @@ import re
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
 
-from . import place
+from . import beside, place
 from .pdfmarks import Sheet
 from .redraw import _near_point, _strokes, clip, gray, grown, inside, overlap
 
@@ -270,6 +270,13 @@ class Group:
     fills: list = field(default_factory=list)
     words: list = field(default_factory=list)
     wipes: list = field(default_factory=list)       # in a picture: made bare paper first
+    against: list = field(default_factory=list)     # what stands against a wall that slid, and may go along (beside.py)
+
+    @property
+    def reach(self):
+        """The box, with room for all that may go along."""
+        bs = [self.box] + [b for t in self.against for b in (t["box"], _slid(t["box"], t["by"])["to"])]
+        return min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)
 
     @property
     def box(self):
@@ -289,6 +296,9 @@ class SheetPatch:
         texts = [p.text for p in self.phrases]
         self.scales = place.printed_scales(texts)
         self._carried: set = set()      # words already on their way with a part
+        self._against: dict = {}        # wall that slid -> what beside.find says stands against it, on the view in hand
+        self._named: set = set()        # words of those things: they go when the thing goes
+        self._moved: list = []          # openings on an elevation that moved, to look around once everything has
         self.segments = [(m, ln) for m in sheet.marks if m.kind in ("line", "fill") for ln in m.lines]
         self.lines = lines or place.Lines([ln for _, ln in self.segments])
         self.views, self.unsure = place.find(before, self.lines, self.scales, tilt) if find else ([], [])
@@ -319,13 +329,13 @@ class SheetPatch:
                     b = a if edge.axis == "u" else (a[1], a[0], a[3], a[2])
                     self._slide(g, _nudge(box(*b), off), shift(edge.axis, d))
             if abs(change.slide) > EPS_FT:
-                p = place.wall_box(change.old)
-                axis = "u" if place.straight(change.old) == "z" else "v"
-                band = _nudge(box(p[0] - e, p[1] - e, p[2] + e, p[3] + e), off)
-                self._hosted(view, change, g, off, shift(axis, change.slide), draft)
-                self._slide(g, band, shift(axis, change.slide), self._meeting(view, change, off) if self.picture else None)
-                self._in_the_way(view, change, band, shift(axis, change.slide), g, draft)
-                self._beside(view, change, band, shift(axis, change.slide), draft)
+                band, by = self._band(view, change)
+                self._hosted(view, change, g, off, by, draft)
+                self._slide(g, band, by, self._meeting(view, change, off) if self.picture else None)
+                g.against, ask = self._against.get(change.part, ([], []))
+                draft.look += ask
+                self._in_the_way(view, change, band, by, g, draft)
+                self._beside(view, change, band, draft)
         else:
             if abs(change.slide) > EPS_FT and (self.picture or self._hatched(view, change.wall_box, off)):
                 draft.skipped.append((change.part, "changed size or place while its wall moved too. The wall is moved here with the "
@@ -345,6 +355,13 @@ class SheetPatch:
         draft.groups.append(g)
         draft.moved.append((change, change.moves))
         draft.near.setdefault(change.part, self._near(view, change))
+
+    def _band(self, view, change) -> tuple:
+        """(a wall's box on the sheet with a little room around it, how far it slides there)."""
+        x0, z0, x1, z1 = place.wall_box(change.old)
+        e = EDGE / view.per_ft
+        by = view.by(change.slide, 0) if place.straight(change.old) == "z" else view.by(0, change.slide)
+        return _nudge(view.box(x0 - e, z0 - e, x1 + e, z1 + e), self._off(view, change)), by
 
     def _slide(self, g, box, by, spans=None) -> None:
         """A wall, or its end, moves by this much. In a picture the strip it leaves becomes bare paper, and the walls
@@ -851,7 +868,7 @@ class SheetPatch:
         lengths = {id(p) for p, _ in self.lengths}
         for p in self.phrases:
             b = p.box
-            if id(p) in lengths or not overlap(b, sweep):
+            if id(p) in lengths | self._named or not overlap(b, sweep):
                 continue
             if _holds(grown(box, 2), b):                # printed on the wall itself
                 self._carry(g, p, [], by)
@@ -868,22 +885,22 @@ class SheetPatch:
             self._carry(g, p, around, by)
 
     def _carry(self, g, p, around, by):
-        if id(p) in self._carried:      # a tag that went with its opening does not go with the wall again
+        if id(p) in self._carried | self._named:    # a tag that went with its opening does not go with the wall again
             return
         self._carried.add(id(p))
         g.words.append(_word(p, p.text.strip(), by))
         g.pieces += [dict(_slid(grown(a, 0.1), by), whole=True) for a in around]
 
-    def _beside(self, view, change, box, by, draft):
-        """Say what is drawn against a wall that slid: cabinets and fixtures did not come along by themselves."""
+    def _beside(self, view, change, box, draft):
+        """Name what is printed beside a wall that slid and does not come along."""
         reach = 2.5 * view.per_ft
         size = lambda p: abs(p.box[2] - p.box[0]) + abs(p.box[3] - p.box[1])
         wide = grown(box, reach)
         lengths = {id(p) for p, _ in self.lengths}
-        names = [p.text.strip() for p in self.phrases if id(p) not in lengths | self._carried and inside(p.mid, wide) and size(p) < 2 * reach
+        names = [p.text.strip() for p in self.phrases if id(p) not in lengths | self._carried | self._named and inside(p.mid, wide) and size(p) < 2 * reach
                  and any(c.isalpha() for c in p.text)]
         if names:
-            draft.look.append(f"{change.what}: what stands beside this wall was not moved ({', '.join(dict.fromkeys(names))}). "
+            draft.look.append(f"{change.what}: also printed beside this wall, and not moved ({', '.join(dict.fromkeys(names))}). "
                               "Look at the sheet and say what must follow it or no longer fits. Move it (references/patch-sheets.md, "
                               "section 4), or put in ask_person what now stands in the wall or away from it")
 
@@ -912,11 +929,97 @@ class SheetPatch:
                     self._carry(g, q, [], tuple(by))
                     foot = q
 
+    def _sill_note(self, view, change, was, now, g, draft):
+        """A height measured down from the sill goes along with its opening: the tick, the line and the words on it.
+
+        was, now: the opening with its frame. The note stands somewhere along the sill, so it keeps its place there."""
+        by = (now[0] + now[2] - was[0] - was[2]) / 2
+        foot, per = was[3], view.per_ft
+        for x, top, end in [r for r in self.lines.up if was[0] < r[0] < was[2]]:
+            if not (foot - 0.6 * per < top < foot + 1 and end > foot + 0.25 * per and self._ticks((x, top))):
+                continue
+            rows, words = [(top, end)], []
+            for r in sorted(self.lines.near("up", x, 0.6), key=lambda r: r[1]):     # the line goes on under its number
+                on = [p for p in self.phrases if abs(p.mid[0] - x) < 0.3 * p.size and rows[-1][1] - 1 < p.mid[1] < r[1] + 1]
+                if on and r[1] - rows[-1][1] < 6 * on[0].size:
+                    rows.append(r[1:])
+                    words += on
+            low = rows[-1][1]
+            for p in sorted(self.phrases, key=lambda p: p.mid[1]):                  # or the words are set under it
+                if abs(p.mid[0] - x) < 0.3 * p.size and 0 < p.mid[1] - low < 1.7 * p.size:
+                    words.append(p)
+                    low = p.mid[1]
+            words += [p for p in self.phrases if abs(p.turn[1]) > 0.99 and 0.3 * p.size <= abs(p.mid[0] - x) < 1.5 * p.size
+                      and top < p.mid[1] < rows[-1][1]]                             # or they run along it
+            spot = _spot(self.sheet, (x, top))
+            says = ", ".join(p.text.strip() for p in words) or "no words"
+            if abs(now[3] - was[3]) > 0.1:
+                draft.look.append(f"{change.what}: its sill is at another height now, and the height measured from it at {spot} ({says}) "
+                                  "stayed as it was. Change it by hand")
+            elif not now[0] + 1 < x + by < now[2] - 1:
+                draft.look.append(f"{change.what}: the height measured from its sill at {spot} ({says}) no longer ends on it. Move it by hand")
+            elif abs(by) > 0.1:
+                g.pieces += [dict(_slid((x - 0.6, a - 0.6, x + 0.6, b + 0.6), (by, 0.0)), whole=True) for a, b in rows]
+                g.pieces += [dict(_slid(grown(t, 0.1), (by, 0.0)), whole=True) for at in {rows[0][0], rows[-1][1]} for t in self._ticks((x, at))]
+                for p in words:
+                    self._carry(g, p, [], (by, 0.0))
+                if not words:
+                    draft.look.append(f"{change.what}: the height measured from its sill at {spot} went along, but no number was found on "
+                                      "its line. Is one printed beside it? Move it too")
+
+    def _left_behind(self, view, change, was, now, draft):
+        """Name what is printed at an opening that moved and did not come along: words, and a leader that ends at it."""
+        ft, stay = view.per_ft, []
+        if abs(now[0] + now[2] - was[0] - was[2]) > 0.2 or abs(now[3] - was[3]) > 0.1:      # else what stands around its middle still fits
+            zone = was[0] - ft / 2, was[1] - 1.5 * ft, was[2] + ft / 2, was[3] + 2.5 * ft
+            stay = [f"{p.text.strip()!r} at {_spot(self.sheet, p.mid)}" for p in self.phrases
+                    if id(p) not in self._carried and any(c.isalnum() for c in p.text) and inside(p.mid, zone)]
+        for _, (x0, y0, x1, y1) in self.segments:
+            ends = [(x0, y0), (x1, y1)]
+            hit = [e for e in ends if inside(e, was)]
+            if len(hit) == 1 and not inside(hit[0], now) and min(abs(x1 - x0), abs(y1 - y0)) > 1 and math.dist(*ends) > ft:
+                stay.append(f"a slanted line, maybe a leader, that ends at {_spot(self.sheet, hit[0])}")
+        if stay:
+            draft.look.append(f"{change.what}: left where it was beside this opening: {'; '.join(dict.fromkeys(stay))}. For each, move it "
+                              "(references/patch-sheets.md, section 4) or say why it still fits")
+
     def _bubble(self, p) -> list:
-        """The boxes of the shape drawn around a tag's letters."""
+        """The boxes of the shape drawn around a tag's letters: one mark, or a ring of short lines."""
         b = p.box
-        return [m.box for m in self.sheet.marks if m.kind in ("line", "fill") and _holds(m.box, b)
-                and (m.box[2] - m.box[0]) * (m.box[3] - m.box[1]) < 8 * (b[2] - b[0]) * (b[3] - b[1])]
+        size = lambda a: (a[2] - a[0]) * (a[3] - a[1])
+        one = [m.box for m in self.sheet.marks if m.kind in ("line", "fill") and _holds(m.box, b) and size(m.box) < 8 * size(b)]
+        return one or self._ring(b, 8 * size(b))
+
+    def _ring(self, b, most) -> list:
+        """The lines, drawn one by one, that close around a tag's letters: an octagon some programs write as eight marks.
+
+        Four sides are not enough: a sink or a dishwasher with its name in it is a box of four lines too."""
+        near = grown(b, 0.8 * max(b[2] - b[0], b[3] - b[1]))
+        rows = [(m.box, m.pts[0], m.pts[-1]) for m in self.sheet.marks if m.kind == "line" and all(inside(q, near) for q in m.pts)
+                and math.dist(m.pts[0], m.pts[-1]) > 0.5]
+        if len(rows) > 40:                  # a hatch, not a tag on blank paper
+            return []
+        meets = lambda p, q: math.dist(p, q) < 0.8
+
+        def close(path, corners):
+            """Go on from the last corner until the first one is reached: a leader or a divider that touches is a way that fails."""
+            if len(path) > 4 and meets(corners[0], corners[-1]):
+                x, y = zip(*corners)
+                around = min(x), min(y), max(x), max(y)
+                return path if _holds(around, b) and (around[2] - around[0]) * (around[3] - around[1]) < most else []
+            if len(path) == 12:
+                return []
+            for row in rows:
+                for here, on in ((row[1], row[2]), (row[2], row[1])):
+                    if row not in path and meets(corners[-1], here) and not any(meets(on, c) for c in corners[1:]):
+                        if found := close([*path, row], [*corners, on]):
+                            return found
+            return []
+
+        for row in rows:
+            if found := close([row], [row[1], row[2]]):
+                return [f[0] for f in found]
+        return []
 
     def _is_part(self, view, way, row) -> bool:
         """The line is a wall face or an opening's edge itself, not a witness line."""
@@ -1024,6 +1127,9 @@ class SheetPatch:
             step = (w[0] if b[0] >= new[2] - 0.1 else -w[0], 0) if tall else (0, w[1] if b[1] >= new[3] - 0.1 else -w[1])
             g.fills.append({"box": b, "from": _slid(b, step)["to"]})
         self._tag(view, old, (new[0], old[1], new[2], old[3]), 0, g)
+        if not self.picture:
+            self._sill_note(view, change, old, new, g, draft)
+            self._moved.append((view, change, old, new))
         if g.pieces:
             draft.groups.append(g)
             draft.near.setdefault(change.part, self._near(view, replace(change, moves=[(e, 0.0) for e in mine])))
@@ -1097,16 +1203,25 @@ class SheetPatch:
     def moves_on(self, view, out, found=None) -> None:
         """What each change of the 3D moves on this view, added to `out`."""
         out.moved = []
-        for c in sorted((c for c in (found or changes(self.before, self.after)) if c.draws), key=lambda c: c.kind != "opening"):
+        found = sorted((c for c in (found or changes(self.before, self.after)) if c.draws), key=lambda c: c.kind != "opening")
+        # before anything is carried along: a word in a counter is the counter's, whichever wall runs over it
+        slid = [c for c in found if c.kind == "wall" and abs(c.slide) > EPS_FT] if view.kind == "plan" and not self.picture else []
+        self._against = {c.part: beside.find(self, view, c, *self._band(view, c)) for c in slid}
+        self._named |= {id(p) for things, _ in self._against.values() for t in things for p in t["words"]}
+        for c in found:
             {"plan": self.plan, "elevation": self.elevation, "section": self.section}[view.kind](view, c, out)
 
     def draft(self, found) -> Draft:
         out = Draft(self.id, self.views)
         self._carried.clear()
+        self._named.clear()
+        self._moved.clear()
         for view in self.views:
             self.moves_on(view, out, found)
             if out.moved and view.kind == "plan":
                 (self._strings if self.picture else self._dimensions)(view, out.moved, out)
+        for moved in self._moved:
+            self._left_behind(*moved, out)
         return out
 
 

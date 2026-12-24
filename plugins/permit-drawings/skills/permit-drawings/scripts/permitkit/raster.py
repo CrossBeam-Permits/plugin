@@ -59,6 +59,7 @@ class Raster:
     orientation      EXIF orientation 1-8; the placement turns the image upright
     mime, original   the file type and the cleaned bytes, for an SVG data URI
     sha256           of the file on disk, which QA compares it with
+    picture_sha256   of the cleaned bytes: the same for a photo and its clean copy
     """
 
     def __init__(self, **kw):
@@ -68,7 +69,7 @@ class Raster:
         self.orientation = 1
         self.original = b""
         self.mime = ""
-        self.sha256 = ""
+        self.sha256 = self.picture_sha256 = ""
         self.__dict__.update(kw)
 
     @property
@@ -97,13 +98,23 @@ def from_bytes(data: bytes, name: str = "image") -> Raster:
     else:
         raise ImageError(f"{name}: not a JPEG or PNG file. Save it as JPEG (.jpg) or PNG (.png) "
                          "and point images[].path at that file")
-    r.sha256 = hashlib.sha256(data).hexdigest()
+    r.sha256, r.picture_sha256 = (hashlib.sha256(b).hexdigest() for b in (data, r.original))
     return r
 
 
-def clean(data: bytes, name: str = "image") -> bytes:
-    """The same picture with nothing about where, when or how it was taken. Cleaning twice changes nothing."""
-    return _clean_png(data) if data[:8] == PNG_SIG else _clean_jpeg(data, name)
+def clean(data: bytes, name: str = "image", turn: bool = False) -> bytes:
+    """The same picture with nothing about where, when or how it was taken. Cleaning twice changes nothing.
+    turn: keep the one tag that says which way is up, for a copy that is a file of its own."""
+    if data[:8] == PNG_SIG:
+        return _clean_png(data)
+    if data[:2] != JPEG_SIG:
+        raise ImageError(f"{name}: not a JPEG or PNG file")
+    bare = _clean_jpeg(data, name)
+    orientation = _jpeg(data, name).orientation if turn else 1
+    if orientation == 1:
+        return bare
+    tag = b"Exif\x00\x00MM\x00\x2a\x00\x00\x00\x08\x00\x01" + struct.pack(">HHIHHI", 0x0112, 3, 1, orientation, 0, 0)
+    return JPEG_SIG + b"\xff\xe1" + struct.pack(">H", len(tag) + 2) + tag + bare[2:]
 
 
 def _clean_png(data: bytes) -> bytes:
@@ -153,7 +164,9 @@ def _clean_jpeg(data: bytes, name: str) -> bytes:
         if marker == 0xDA:                      # a scan: its header, then compressed data to the next marker
             stop = _SCAN_END.search(data, end)
             end = stop.start() if stop else n
-        if _keeps(marker, seg):
+        if marker == 0xE0 and seg[:5] == b"JFIF\x00" and len(seg) > 14:     # a small copy of the picture can follow
+            out.append(b"\xff\xe0\x00\x10" + seg[:12] + b"\x00\x00")
+        elif _keeps(marker, seg):
             out.append(data[pos:end])
         pos = end
     return b"".join(out)

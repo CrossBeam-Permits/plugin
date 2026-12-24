@@ -17,7 +17,7 @@
   python3 -m permitkit revise revise.json [--out DIR]   fixes drawn over a sheet the kit did not draw
   python3 -m permitkit patch --before a.json --after b.json --set plans.pdf   a 3D change on someone else's sheets
   python3 -m permitkit retag patch/revise.json --part ID --old W1 --new W3 --row 4 --set "3'-0\"=4'-0\""
-  python3 -m permitkit history save|note|model|status|compare|restore|check project.json   versions of the set
+  python3 -m permitkit history save|note|model|status|compare|restore|check|pack|unpack project.json   versions of the set
   python3 -m permitkit model3d export|import|update project.json ...   plans and the CrossBeam 3D in step
   python3 -m permitkit api [module ...]       every drawing call, with its signature
   python3 -m permitkit modules                which optional modules are installed (optional.py)
@@ -414,9 +414,9 @@ def _history_parser(sub) -> None:
     h = sub.add_parser("history", help="versions of the set, the notes behind them, the 3D built from them")
     acts = h.add_subparsers(dest="action", required=True)
 
-    def act(name, text, run):
+    def act(name, text, run, takes="project", what=None):
         p = acts.add_parser(name, help=text)
-        p.add_argument("project")
+        p.add_argument("project", metavar=takes, help=what)
         p.set_defaults(fn=cmd_history, run=run)
         return p
 
@@ -462,6 +462,16 @@ def _history_parser(sub) -> None:
     p.add_argument("version", type=int)
     p.add_argument("--out", help="a new folder inside the project folder (default restored-v<N>)")
     act("check", "every saved file is still what was saved", lambda m, a: m.check(a.project))
+    p = act("pack", "write the last version's source to one zip", lambda _, a: _pack().pack(a.project, a.out))
+    p.add_argument("--out", help="the zip to write (default drawing-source-v<N>-kit-<version>.zip beside project.json)")
+    p = act("unpack", "write a packed version into a new folder, to go on from it",
+            lambda _, a: _pack().unpack(a.project, a.out), takes="file", what="the zip `history pack` wrote")
+    p.add_argument("--out", required=True, help="a new folder")
+
+
+def _pack():
+    from . import pack
+    return pack
 
 
 def _numbers(words, every: bool = False):
