@@ -364,7 +364,9 @@ def _model3d_import(link3d, a) -> dict:
         _write_json(a.project, data)
     if a.edits:
         _write_json(a.edits, edits)
-    return {"applied": a.apply, **rep, "edits": a.edits or edits}
+    if a.out:
+        _write_json(a.out, link3d.apply_edits(model, edits))
+    return {"applied": a.apply, **rep, **({"out": a.out} if a.out else {}), "edits": a.edits or edits}
 
 
 def _model3d_of(link3d, path) -> dict:
@@ -377,9 +379,12 @@ def _model3d_of(link3d, path) -> dict:
 def _model3d_update(link3d, a) -> dict:
     edited = _read_json(a.model)
     edits, rep = link3d.merge(_model3d_of(link3d, a.old), _model3d_of(link3d, a.project), edited)
+    now = link3d.apply_edits(edited, edits)
     if a.edits:
         _write_json(a.edits, edits)
-    return {**rep, "in_a_wall": link3d.in_the_way(link3d.apply_edits(edited, edits), edited),
+    if a.out:
+        _write_json(a.out, now)
+    return {**rep, "in_a_wall": link3d.in_the_way(now, edited), **({"out": a.out} if a.out else {}),
             "edits": a.edits or edits}
 
 
@@ -403,10 +408,12 @@ def _model3d_parser(sub) -> None:
     p.add_argument("--old", metavar="FILE", help="when the plans changed too: the project.json that the 3D last matched")
     p.add_argument("--apply", action="store_true", help="write project.json")
     p.add_argument("--edits", metavar="FILE", help="write the edits for the 3D to this file")
+    p.add_argument("--out", metavar="FILE", help="write the whole 3D with those edits to this file, to send with the new plans")
     p = act("update", "edits that bring a changed 3D onto new plans", _model3d_update)
     p.add_argument("model", help="the 3D model now, as JSON")
     p.add_argument("--old", required=True, metavar="FILE",
                    help="the project.json (or the exported model) that the 3D was last in step with")
+    p.add_argument("--out", metavar="FILE", help="write the whole 3D on the new plans to this file, to send with them")
     p.add_argument("--edits", metavar="FILE", help="write the edits for the 3D to this file")
 
 

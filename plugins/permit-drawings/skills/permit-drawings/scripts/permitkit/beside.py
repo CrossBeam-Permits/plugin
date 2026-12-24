@@ -11,7 +11,7 @@ from __future__ import annotations
 import math
 
 from . import place
-from .answers import question
+from .answers import LONGER, SHORTER, STAYS, WITH, question
 from .redraw import _strokes, clip, grown, inside, overlap
 
 TOUCH = 0.8         # points between two line ends that meet
@@ -21,10 +21,13 @@ SMALL, THIN = 0.2, 0.1      # feet: less than this is a tick, a bit of hatch or 
 REACH = 3.0         # points: how far from a thing its wire may stop
 FEW = 12            # parts of an outlet, a switch, a light
 DASH = 40.0         # points: a longer line is no dash
+RUNS = 3.0          # feet: a thing longer than this, end on to the wall, can be drawn shorter or longer
 SAME = 0.4          # feet: a thing this close to where another sheet has one is the same thing
 
 ASK = ("These stand against the wall that moved, and the 3D does not say whether they go along. For each item look at the sheets it "
-       "is on and write in goes: with the wall, or stays. A door's leaf, a dimension or a note is no fixture: it stays. The person decides about real fixtures: "
+       "is on and write in goes one of the ways in can. shorter or longer: its end at the wall moves and its other end stays, right for a "
+       "counter that would run over the stove (runs_into), so draw that and ask. longer only when the person says so, with their words in the item's person_said. Then "
+       "write in reads what each size in its name says now. A door's leaf, a dimension or a note is no fixture: it stays. The person decides about real fixtures: "
        "draw what fits best, put the question in ask_person and what the sheets show in drawn_as. In answer, say what now stands in "
        "the wall, away from it, or closer to something else than the code allows.")
 
@@ -191,7 +194,9 @@ def find(patch, view, change, wall, by) -> tuple:
     """What stands against `wall`, a box on this sheet that moves by `by`: ([one dict for each thing], [what to ask instead]).
 
     A thing: wall, what, side; house (its box in the 3D's feet); mark (which one on this page); box, by, words;
-    keep (marks in its box that are not its own); touches (marks of it that end on the wall); runs_into (where it lands on something)."""
+    keep (marks in its box that are not its own); touches (marks of it that end on the wall); runs_into (where it lands on something);
+    can (what the kit can do with it); end (what moves when only its end at the wall does, `_end`); far (where it ends away from the
+    wall, when it can go along); sizes (printed sizes that run to there, filled by patch._dimensions)."""
     ft, off = view.per_ft, patch._off(view, change)
     on_sheet = lambda b: (lambda r: (r[0] + off[0], r[1] + off[1], r[2] + off[0], r[3] + off[1]))(view.box(*b))
     i = 0 if abs(by[0]) > abs(by[1]) else 1                 # the way the wall moves
@@ -233,15 +238,32 @@ def find(patch, view, change, wall, by) -> tuple:
         goes |= own
         not_its = {id(p) for g in tags if g not in signs for p in g[1]} | lengths
         out.append({"wall": change.part, "what": change.what, "side": _side(view, i, low(k.box)), "house": _house(view, k.box),
-                    "mark": first[id(k)], "box": box, "by": by, "runs_into": [],
+                    "mark": first[id(k)], "box": box, "by": by, "runs_into": [], "sizes": [],
                     "touches": [m.box for m in k.marks if any(inside(q, wall) for q in m.pts)],
                     "words": [p for p in patch.phrases if id(p) not in not_its and inside(p.mid, k.box)],
                     "keep": [m.box for m in near if _wholly(m.box, box) and id(m) not in own and not _in_tag(m, signs)]})
+        end = _end(k, low(k.box), near, dashed, patch.phrases, out[-1]["words"], by, i, ft)
+        out[-1].update(end=end or {}, can=[WITH, *([end["way"]] if end else []), STAYS], far=k.box[i if low(k.box) else i + 2])
+    now = {w["id"]: w for w in patch.after["walls"]}
+    still = [_Box(on_sheet(place.wall_box(w))) for w in walls if w["id"] in now and place.wall_box(now[w["id"]]) == place.wall_box(w)]
     for t in out:
-        met = _lands_on(t["box"], by[i], i, [m for s in things for m in s.marks if id(m) not in goes])
+        met = _lands_on(t["box"], by[i], i, [m for s in things for m in s.marks if id(m) not in goes] + still)
         t["runs_into"] = [at(met)] if met else []
     # a shower from this wall to the next one, an L of counters: too large to go along
-    large = [t for t in things if stands(t.box) and not fits(t.box) and _along(t, wall, i, ft)]
+    large = []
+    for t in _outermost([t for t in things if stands(t.box) and not fits(t.box) and _along(t, wall, i, ft)]):
+        claimed = {id(p) for o in out for p in o["words"]}      # a dishwasher's name goes with the dishwasher
+        inner = [p for p in patch.phrases if id(p) not in claimed and inside(p.mid, t.box)]
+        names = [p for p in inner if id(p) not in lengths]
+        twice = any(patch.sheet.used.get(m.where[0], 0) > 1 for m in t.marks)
+        end = None if twice else _end(t, low(t.box), near, dashed, inner, names, by, i, ft, goes)
+        if end is None:
+            large.append(t)
+            continue
+        out.append({"wall": change.part, "what": change.what, "side": _side(view, i, low(t.box)), "house": _house(view, t.box),
+                    "mark": number[id(t.marks[0])], "box": grown(t.box, 0.3), "by": by, "runs_into": [], "keep": [], "words": names,
+                    "touches": [m.box for m in t.marks if any(inside(q, wall) for q in m.pts)],
+                    "end": end, "can": [end["way"], STAYS], "far": None, "sizes": []})
     if not large:
         return out, ask
     shapes = [m.box for t in large for m in t.marks if min(_size(m.box)) > ft and fits(grown(m.box, -2 * ft))]
@@ -250,6 +272,65 @@ def find(patch, view, change, wall, by) -> tuple:
     return out, ask + [f"{change.what}: what is drawn at {' and '.join(at(t.box) for t in large)}{said} stands against this wall and reaches far "
                        "from it, maybe to another wall, so it was not moved. Stretch it by hand (references/patch-sheets.md, section 4), or say "
                        "why it may stay as it is"]
+
+
+class _Box:
+    """A box, to land on."""
+
+    def __init__(self, b):
+        self.box, self.pts = b, [(b[0], b[1]), (b[2], b[1]), (b[2], b[3]), (b[0], b[3]), (b[0], b[1])]
+
+
+def _end(thing, low, near, dashed, phrases, names, by, i, ft, others=frozenset()) -> "dict | None":
+    """The thing with its end at the wall moved and its other end where it is: a counter that got shorter, a shower that got longer.
+
+    way (shorter | longer); from, to (the strip its end lies in); keep (marks that end there and are not its own); cuts (where
+    dashes in it end sooner); words (its name, when it has to move over). others: marks of things in it that have their own answer.
+    None when the kit cannot draw that: it does not run out from the wall, it is round there, or something stands in the part that goes, or so near
+    the end of a longer one that it may be a second outline: a curb, a pan."""
+    b, d, k = thing.box, by[i], 1 - i
+    long = b[i + 2] - b[i]
+    way = SHORTER if (d < 0) == low else LONGER
+    left = long + (-abs(d) if way == SHORTER else abs(d))
+    if long < RUNS * ft or long < b[k + 2] - b[k] or left < ft / 2:
+        return None
+    was = b[i + 2] if low else b[i]
+    strip, gone = _across(b, i, was - TOUCH, was + TOUCH, TOUCH), _across(b, i, min(was, was + d), max(was, was + d), 0.0)
+    clear = grown(gone, 1.0) if way == SHORTER else _across(b, i, was - ft * low, was + ft * (not low), 0.0)
+    mine = ({id(m) for m in thing.marks} | {id(m) for m in near if _wholly(m.box, grown(b, 0.3))}) - others
+    dashes = {id(m) for t in dashed for m in t.marks} & mine
+    cut = False
+    for m in (m for m in near if id(m) in mine):
+        if id(m) in dashes:
+            if overlap(grown(m.box, 0.1), strip) and way == LONGER:
+                return None
+            cut = cut or way == SHORTER and overlap(grown(m.box, 0.1), gone)
+            continue
+        for first, last, curved in _strokes(m):
+            run = m.pts[first:last]
+            if not any(inside(q, strip) for q in run):
+                continue
+            if curved or any(TOUCH < abs(q[i] - was) < long / 2 for q in run):
+                return None                 # round there, or an L with a leg along this wall
+        if any(inside(q, clear) and not inside(q, strip) for q in m.pts):
+            return None
+    ahead = list(b)
+    ahead[i + 2 if low else i] += d
+    words = []
+    for p in (p for p in phrases if inside(p.mid, b) and not _wholly(p.box, ahead)):
+        half = (d / 2, 0.0) if i == 0 else (0.0, d / 2)
+        there = tuple(v + half[n % 2] for n, v in enumerate(p.box))
+        if p not in names or not _wholly(there, ahead) or any(clip(ln, there) for m in near if id(m) in mine for ln in m.lines):
+            return None
+        words.append((p, half))
+    return {"way": way, "from": strip, "to": tuple(v + by[n % 2] for n, v in enumerate(strip)), "words": words,
+            "keep": [m.box for m in near if (id(m) not in mine or id(m) in dashes) and any(inside(q, strip) for q in m.pts)],
+            "cuts": [{"box": gone, "within": grown(b, 0.5)}] if cut else []}
+
+
+def _across(b, i, lo, hi, more) -> tuple:
+    """The stretch lo to hi of a box, over its whole width and `more`."""
+    return (lo, b[1] - more, hi, b[3] + more) if i == 0 else (b[0] - more, lo, b[2] + more, hi)
 
 
 def _along(thing, wall, i, ft) -> bool:
@@ -349,18 +430,26 @@ def once(found) -> list:
     found: what `find` gave on every sheet, as plain data with its sheet, page and change, and from and to in place of box and by."""
     walls: dict = {}
     for f in found:
-        moves = [o for w in walls.values() for t in w["items"] for o in t["on"] if (o["page"], o["mark"]) == (f["page"], f["mark"])]
-        if any(max(abs(p - q) for p, q in zip(o["to"], f["to"])) < 1e-4 for o in moves):
-            continue                    # it stands between two walls that go the same way: one question
+        moves = [(t, o) for w in walls.values() for t in w["items"] for o in t["on"] if (o["page"], o["mark"]) == (f["page"], f["mark"])]
+        same = [t for t, o in moves if max(abs(p - q) for p, q in zip(o["to"], f["to"])) < 1e-4]
+        if same:                        # it stands between two walls that go the same way: one question, and no end of it stays
+            same[0]["can"] = [WITH, STAYS]
+            continue
         wall = walls.setdefault(f["wall"], {"wall": f["wall"], "what": f["what"], "items": [], **question(ASK)})
         item = next((t for t in wall["items"] if t["side"] == f["side"] and all(abs(p - q) < SAME for p, q in zip(t["house"], f["house"]))), None)
         if item is None:
             u0, v0, u1, v1 = f["house"]
-            item = {"side": f["side"], "about": f"{u1 - u0:.1f} x {v1 - v0:.1f} ft", "house": f["house"], "words": [], "on": [], "goes": ""}
+            item = {"side": f["side"], "about": f"{u1 - u0:.1f} x {v1 - v0:.1f} ft", "house": f["house"], "words": [], "on": [], "can": f["can"], "goes": ""}
             wall["items"].append(item)
         item["words"] += [w["old"] for w in f["words"] if w["old"] not in item["words"] and any(map(str.isalnum, w["old"]))]
-        item["on"].append({k: f[k] for k in ("sheet", "page", "change", "mark", "from", "to", "words", "keep", "touches", "runs_into") if f[k] not in ([], ())})
+        item["can"] = [way for way in item["can"] if way in f["can"]]       # on every sheet, or not at all
+        item["on"].append({k: f[k] for k in ("sheet", "page", "change", "mark", "from", "to", "words", "keep", "touches", "runs_into", "end", "sizes") if f[k]})
     for wall in walls.values():
         for item in wall["items"]:
             del item["house"]
+            sizes = [w for w in item["words"] if any(map(str.isdigit, w))]
+            if sizes and {SHORTER, LONGER} & set(item["can"]):
+                item["reads"] = dict.fromkeys(sizes, "")
+            if LONGER in item["can"]:
+                item["person_said"] = ""
     return list(walls.values())
