@@ -38,7 +38,7 @@ The steps below are for a set drawn with the kit. For a set the kit did not draw
 
 ## 4. Check that nothing else changed
 
-Compare the rebuilt set with the set the city reviewed, page by page.
+Run `python3 -m permitkit history compare project.json <version the city reviewed>` (`versions.md`; `logs/city.md` names it). It lists every sheet that changed and the words that came and went. Save the corrected set as a version first. Then compare each listed sheet with the one the city reviewed. For a set with no saved version, compare page by page.
 Every difference must sit inside a cloud. If a difference sits outside a cloud, cloud it and list it, or revert it.
 
 ## 5. Check the corrections with CrossBeam

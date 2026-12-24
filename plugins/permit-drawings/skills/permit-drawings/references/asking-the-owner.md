@@ -57,7 +57,7 @@ Example that worked: a picture with "Spot 1, the flat part: put your tape on the
 
 ## 6. Batches
 
-- Group a few related questions. Do not send more than five at once.
+- Group a few related questions. Do not send more than five at once. The one exception is the single page of questions about a whole existing house (`existing-house.md` section 2).
 - If the host has a structured-question tool, use it for batches. Owners asked for it by name: "Use the question tool." Give multiple-choice options where you can. Include a small diagram if the tool allows it.
 - Record each answer in `logs/questions.md` at once. Answers given through a question tool may not appear in the saved transcript.
 

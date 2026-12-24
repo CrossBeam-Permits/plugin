@@ -38,7 +38,7 @@ The label prints in every title block. A label change changes every file hash. S
 ## 2. Before each CrossBeam round
 
 1. Run a full build: `python3 -m permitkit build project.json`. Never use `--no-determinism` for a build you submit.
-2. Run the kit QA: `python3 -m permitkit qa build --out build/qa.json`. Do not submit a set that fails QA.
+2. Run the kit QA: `python3 -m permitkit qa build --out build/qa.json`. Do not submit a set that fails QA. Then save the version (`versions.md`) and write its number beside the round in `logs/crossbeam-rounds.md`.
 3. Choose the files to submit:
    - If the build merged the attachments, submit `<set_name>-with-attachments.pdf`. `attachments[].merged_into` in `build/build.json` names it.
    - Otherwise submit `<set_name>.pdf`, and each attachment the build reports as its own file.

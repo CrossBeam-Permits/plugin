@@ -1,6 +1,6 @@
 # Fix sheets of a set the kit did not draw
 
-Read this when someone has a plan set the kit did not draw (a designer's PDF, the set a CrossBeam PreCheck or city review read, a set the City commented on) and asks you to fix sheets: "fix my sheets", "fix these findings", "fix cr-15 on A-5", "answer the City's comments on my architect's set".
+Read this when someone has a plan set the kit did not draw (a designer's PDF, the set a CrossBeam PreCheck or city review read, a set the City commented on) and asks you to fix sheets: "fix my sheets", "fix these findings", "fix cr-15 on A-5", "answer the City's comments on my architect's set". Read it too when a change they kept in a 3D must reach such a set (`3d-review.md` section 6 says which sheets).
 
 That set has no `project.json` and no sheet scripts, so it cannot be rebuilt. `python3 -m permitkit revise` draws each fix over the original sheet instead: the sheet's own page from the city's plan PDF, in colour and at full size. The original prints at its true size; each change paints its box white and draws the new note, table or detail there. Everything outside the change boxes stays the original. Never redraw the whole sheet to fix a note, and never edit the original file. It is the prior version, and `revise-report.json` records its SHA-256.
 

@@ -9,7 +9,7 @@ The full contract behind `kit-qa.md`: every build output, every QA check and wha
 - `build/<set_name>.pdf`: the bound set of drawn sheets. Page labels are the sheet ids. Bookmarks list each sheet.
 - `build/<set_name>-with-attachments.pdf`: the drawn sheets and the `attach` PDFs, merged in bound order. The build writes it only when there are attachments and `pypdf` is installed.
 - `build/sheets/<id>.pdf`: one PDF per sheet.
-- `build/build.json`: the sidecar. It records every placed view, its scale, every text the kit emitted with its bounding box, every claim, every revision cloud, and the SHA-256 of every PDF it wrote (`file_sha256`, which includes the merged set). QA reads it.
+- `build/build.json`: the sidecar. It records every placed view, its scale, every text the kit emitted with its bounding box, every claim, every revision cloud, and the SHA-256 of every PDF it wrote (`file_sha256`, which includes the merged set). Each sheet also has its `version` and a hash of what it draws outside the shared title block (`versions.md`). QA reads it.
 
 Which file to submit: when the set has no attachments, submit `<set_name>.pdf`. When it has attachments and the merged file exists, submit `<set_name>-with-attachments.pdf`. When it has attachments and the build could not merge them (`merged_into` is null in the build output), submit `<set_name>.pdf` and each attached PDF separately, in the positions the build lists.
 

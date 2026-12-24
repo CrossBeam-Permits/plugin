@@ -4,7 +4,7 @@ This needs the kit's optional `3d` module. `python3 -m permitkit modules` shows 
 
 Read this when a sheet needs a 3D view: an exterior rendering for the title sheet, an interior perspective for a kitchen or bath, a cutaway or an axonometric with code callouts.
 
-The kit draws 3D views itself (`scripts/permitkit/render3d.py`). A 3D view prints as vector polygons inside a view cell, like any other view, so it is sharp in the PDF and the SVG. It reads the same `project.json` values as the plans. It is not a separate model that can drift. For an orbit-around model the owner reviews on screen, see `3d-review.md`.
+The kit draws 3D views itself (`scripts/permitkit/render3d.py`). A 3D view prints as vector polygons inside a view cell, like any other view, so it is sharp in the PDF and the SVG. It reads the same `project.json` values as the plans. It is not a separate model that can drift. For a 3D the owner walks through and changes on screen, see `3d-review.md`.
 
 ## 1. What reviewers and owners expect
 

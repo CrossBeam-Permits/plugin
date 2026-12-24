@@ -53,7 +53,7 @@ One call composes the cover: `cover.title_sheet(kit, sh, rendering=None, vicinit
 
 ## Title block
 
-Drawn for you from `project.json`: preparer box (name, role, any `firm`, `address`, `phone`, `email`, `license`), project box (title, address, owner, contractor, APN, permit number when present), revisions, sheet title, sheet number with "n OF m", scale ("AS NOTED" when views differ), date, status label (the gate, `10-release.md`), the preparer statement when there is one, a signature line and a stamp box. Leave `preparer.statement` out when the jurisdiction needs none or a professional's stamp carries it.
+Drawn for you from `project.json`: preparer box (name, role, any `firm`, `address`, `phone`, `email`, `license`), project box (title, address, owner, contractor, APN, permit number when present), revisions, sheet title, sheet number with "n OF m" and the version of the set the sheet last changed in (`versions.md`), scale ("AS NOTED" when views differ), date, status label (the gate, `10-release.md`), the preparer statement when there is one, a signature line and a stamp box. Leave `preparer.statement` out when the jurisdiction needs none or a professional's stamp carries it.
 
 ## Sheet numbering (guidance)
 

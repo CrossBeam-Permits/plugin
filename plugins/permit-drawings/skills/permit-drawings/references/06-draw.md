@@ -88,9 +88,12 @@ Before each CrossBeam check and each city package, read the text of every sheet 
 
 ## 7. Keep history
 
-- Before you rebuild over a set the owner has seen, copy the old build to `history/` with a date and a reason in the folder name.
-- Label superseded drawings as history so nobody prints them by mistake.
-- Never overwrite a set that went to CrossBeam or the city. Those copies stay in `package/` or `history/`.
+Follow `versions.md`. In short:
+
+- Write down each note the owner gives you: `python3 -m permitkit history note`.
+- After each build, read `changed_since` in what `build` prints. A sheet you did not mean to change is a mistake.
+- Save a version before the owner sees the set, and before it goes to CrossBeam, a 3D or the city: `python3 -m permitkit history save`. It keeps the set, its source, the notes it answers and the sheets that changed.
+- Never edit or delete a saved version, and never overwrite a set that went to CrossBeam or the city (`package/`).
 
 ## 8. Show the owner the right drawing
 
@@ -109,4 +112,5 @@ After each build, give the owner the path to the current file. If the viewer may
 - The cross-sheet text audit (`06-draw-checks.md` section 3) found no open contradiction, no code limit below `quoted`, and no "or" choice that is not resolved or printed as an owner decision.
 - Each plan sheet that CrossBeam named for the touched trades is drawn (`06-draw-checks.md` section 2).
 - Each item in the Sheet content plan is drawn or printed as an open item (section 3).
+- The set the owner saw is a saved version, and its two mismatch lists are settled (`versions.md`).
 - `logs/release.md` has the line `Stage 6 done`.

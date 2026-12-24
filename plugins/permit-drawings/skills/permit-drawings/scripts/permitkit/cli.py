@@ -15,6 +15,7 @@
   python3 -m permitkit site site/site.json project.json [--apply]   import the feasibility site file
   python3 -m permitkit engineer project.json [--out DIR]   the engineer packet
   python3 -m permitkit revise revise.json [--out DIR]   fixes drawn over a sheet the kit did not draw
+  python3 -m permitkit history save|note|model|status|compare|restore|check project.json   versions of the set
   python3 -m permitkit api [module ...]       every drawing call, with its signature
   python3 -m permitkit modules                which optional modules are installed (optional.py)
 
@@ -248,6 +249,83 @@ def cmd_revise(a) -> int:
         return _fail(str(exc))
     print(json.dumps(dict({"ok": True}, **rep), indent=1))
     return 0
+
+
+def cmd_history(a) -> int:
+    """Versions of the set, the notes behind them and the 3D built from them (history.py)."""
+    from . import history
+    from .model import ProjectError
+    try:
+        rep = a.run(history, a)
+    except ProjectError as exc:
+        print(json.dumps({"ok": False, "errors": exc.errors}, indent=1, ensure_ascii=False))
+        return 1
+    print(json.dumps({"ok": True, **rep}, indent=1, ensure_ascii=False))
+    return 0 if rep.get("ok", True) else 1
+
+
+def _history_parser(sub) -> None:
+    h = sub.add_parser("history", help="versions of the set, the notes behind them, the 3D built from them")
+    acts = h.add_subparsers(dest="action", required=True)
+
+    def act(name, text, run):
+        p = acts.add_parser(name, help=text)
+        p.add_argument("project")
+        p.set_defaults(fn=cmd_history, run=run)
+        return p
+
+    def note_numbers(p, text):
+        p.add_argument("--notes", nargs="+", default=[], metavar="N", help=text)
+
+    def dated(p):
+        p.add_argument("--date", help="YYYY-MM-DD (default today)")
+
+    p = act("note", "add a note, or change one with --id", lambda m, a: m.note(
+        a.project, a.text, a.by, a.sheets, a.about, a.seen_on, a.id, a.close, a.date))
+    p.add_argument("--text", help="the note, in the words of the person who gave it")
+    p.add_argument("--by", help="who gave it (default OWNER)")
+    p.add_argument("--sheets", nargs="+", metavar="A-2", help="the sheets it touches, or title-block")
+    p.add_argument("--about", choices=["plans", "3d"], help="3d: only the 3D is wrong, the plans are right")
+    p.add_argument("--seen-on", type=int, metavar="N", help="the 3D it was seen on")
+    p.add_argument("--id", type=int, metavar="N", help="change this note instead of adding one")
+    p.add_argument("--close", metavar="WHY", help="with --id: close it without a drawing change")
+    dated(p)
+    p = act("save", "save the current build as the next version", lambda m, a: m.save(
+        a.project, a.summary, _numbers(a.notes, every=True), a.build, a.date))
+    p.add_argument("--summary", required=True, help="one line the owner will recognize")
+    note_numbers(p, "the notes this version answers, or all")
+    p.add_argument("--build", help="build folder (default ./build beside project.json)")
+    dated(p)
+    p = act("model", "record a 3D model and the version it was built from", lambda m, a: m.model(
+        a.project, a.version, a.file, a.project_id, a.job, _numbers(a.notes), a.date))
+    p.add_argument("--version", type=int, help="the version it was built from (default the last)")
+    p.add_argument("--file", help="the model file, to keep a copy")
+    p.add_argument("--project-id", help="the CrossBeam project that holds it")
+    p.add_argument("--job", help="the CrossBeam build job")
+    note_numbers(p, "the 3D-only notes it fixes")
+    dated(p)
+    p = act("status", "what changed since the last version, open notes, stale 3D",
+            lambda m, a: m.status(a.project, a.build))
+    p.add_argument("--build", help="build folder (default ./build beside project.json)")
+    p = act("compare", "the sheets and words that changed between two versions",
+            lambda m, a: m.compare(a.project, a.older, a.newer))
+    p.add_argument("older", type=int)
+    p.add_argument("newer", type=int, nargs="?", help="default the last version")
+    p = act("restore", "copy an old version's source and set into a new folder",
+            lambda m, a: m.restore(a.project, a.version, a.out))
+    p.add_argument("version", type=int)
+    p.add_argument("--out", help="a new folder inside the project folder (default restored-v<N>)")
+    act("check", "every saved file is still what was saved", lambda m, a: m.check(a.project))
+
+
+def _numbers(words, every: bool = False):
+    """--notes 3 4, or --notes all."""
+    if every and words == ["all"]:
+        return "all"
+    from .history import HistoryError
+    if not all(w.isdigit() for w in words):
+        raise HistoryError(f"--notes takes note numbers{' or all' if every else ''}, not {' '.join(words)}")
+    return [int(w) for w in words]
 
 
 def _fail(msg: str) -> int:
@@ -636,6 +714,7 @@ def main(argv=None) -> int:
     rv.add_argument("spec", help="revise.json (references/revise-sheets.md)")
     rv.add_argument("--out", help="output folder inside the revise.json folder (default revised/)")
     rv.set_defaults(fn=cmd_revise)
+    _history_parser(sub)
     api = sub.add_parser("api", help="print every drawing call with its signature, from the code")
     api.add_argument("module", nargs="*", help="limit to these modules, e.g. fixtures site section")
     api.set_defaults(fn=cmd_api)

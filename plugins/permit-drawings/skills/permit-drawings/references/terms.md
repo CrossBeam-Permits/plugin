@@ -8,6 +8,8 @@ The words this skill uses in a fixed sense. `SKILL.md` and every reference use t
 - **Set**: the drawing sheets plus the documents the city requires.
 - **Kit**: the drafting kit in `scripts/permitkit/`. `references/drawing-kit.md` tells you how to use it.
 - **project.json**: the one source file for every value in the set. `references/project-file.md` gives its schema.
+- **Version**: a set the owner saw, saved with `permitkit history save` and numbered from 1. It is not a CrossBeam round or a city round: one version can go to both, and most go to neither. A sheet's version is the last one in which its drawing changed (`references/versions.md`).
+- **Note**: one change somebody asked for, kept with `permitkit history note`. It is open until a version, a 3D or the owner closes it.
 - **CrossBeam check**: a CrossBeam plan check of the set. It is not a filing with the city.
 - **CrossBeam round**: one CrossBeam check of one version of the set (stage 7).
 - **City round**: one city plan-check cycle: one submittal to the city and the city's answer (stages 8 and 9). City rounds are numbered from 0.

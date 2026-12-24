@@ -1,6 +1,6 @@
 # Presentation model (optional, `3d` module)
 
-Read this when the owner needs to sell the design: a homeowner deciding whether to buy a designer's service, a client approving finishes, a neighbor meeting. The sheets' 3D views (`3d-views.md`) are plain on purpose, because a plan checker wants flat colour and clean lines. A buyer wants real light, real materials, furniture and a garden. The presentation model gives them that from the same model: one web page, `presentation.html`, that draws `model3d` with textures, sun and sky, soft shadows, furniture and planting. The owner can orbit it, walk through it, switch the light, and save stills.
+Read this when the owner needs to sell the design: a homeowner deciding whether to buy a designer's service, a client approving finishes, a neighbor meeting. The sheets' 3D views (`3d-views.md`) are plain on purpose, because a plan checker wants flat colour and clean lines. A buyer wants real light, real materials, furniture and a garden. The presentation model gives them that from the same model: one web page, `presentation.html`, that draws `model3d` with textures, sun and sky, soft shadows, furniture and planting. The owner can orbit it, walk through it, switch the light, and save stills. When the CrossBeam 3D tools are on this connection, use them for a 3D the owner wants to change or share (`3d-review.md` section 1).
 
 Its stills are concept images, never drawings. They help the owner sell and decide. They are not sources for any value on a sheet.
 

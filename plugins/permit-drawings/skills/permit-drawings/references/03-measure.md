@@ -67,7 +67,7 @@ Sometimes the drawing needs a value and no source above gives it. Then do this:
 3. When the owner accepts it, record it as ASSUMED with an FV tag. The source is the owner's estimate. Put the owner's words and your draft in `note`.
 4. Until the owner answers, the value blocks only the work that depends on it.
 
-Your draft alone is never a source. Do not record a number from your memory of typical construction as a source.
+Your draft alone is never a source, except on the path in `existing-house.md`, which is not for a permit. Do not record a number from your memory of typical construction as a source.
 
 An owner's estimate is not a tape value. "About 50" or "pretty sure it's 216" is ASSUMED with an FV tag, with the owner's words in `note`, until the owner tapes it. Draw the number the owner gave.
 

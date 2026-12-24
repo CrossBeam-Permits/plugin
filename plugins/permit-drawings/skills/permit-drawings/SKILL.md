@@ -1,15 +1,15 @@
 ---
 name: permit-drawings
-description: Turn rough sketches, tape measurements and phone photos into a complete building-permit drawing set, check it with CrossBeam until it passes, package it the way the city wants, and answer city plan-check corrections. Use when a homeowner, owner-builder or builder wants to draw their own permit plans; says "my contractor asked for drawings", "the city wants plans", "draw my floor plan for a permit", "turn my sketch into a plan set", "check my drawings with CrossBeam", or "the city sent plan-check comments". Also to fix sheets of an existing set from CrossBeam findings or City corrections ("fix my sheets", "fix cr-15 on A-5"). Also when someone starts from a room photo or a rendering (ChatGPT image, designer 3D view) and wants permit plans, or already has drawings (hand sketch, other CAD, PDF) and asks "does my drawing meet code" before paying for a plan check. Covers any permit with drawings. Needs the CrossBeam connector.
+description: Turn rough sketches, tape measurements and phone photos into a complete building-permit drawing set, check it with CrossBeam until it passes, package it the way the city wants, and answer city plan-check corrections. Use when a homeowner, owner-builder or builder wants to draw their own permit plans; says "my contractor asked for drawings", "the city wants plans", "draw my floor plan for a permit", "turn my sketch into a plan set", "check my drawings with CrossBeam", or "the city sent plan-check comments". Also to fix sheets of an existing set from CrossBeam findings or City corrections ("fix my sheets", "fix cr-15 on A-5"). Also when someone starts from a room photo or a rendering (ChatGPT image, designer 3D view) and wants permit plans, wants an existing house drawn from photos or the plans in 3D, or already has drawings (hand sketch, other CAD, PDF) and asks "does my drawing meet code" before paying for a plan check. Needs the CrossBeam connector.
 metadata:
-  version: "0.13.0"
+  version: "0.15.0"
 ---
 
 # Permit drawings
 
 Take a project from a rough sketch to a city-approved set: measure with the owner, draw with the drafting kit (`scripts/permitkit/`), check with CrossBeam until no FAIL remains, package the set the way the city asks, and answer the city's comments.
 
-This file is the map. Read a reference only when its stage or trigger comes up. `<skill>` in a command means this skill's folder, `${CLAUDE_SKILL_DIR}` (Claude Code and Cowork fill it in); the kit is in `<skill>/scripts`. Words such as **owner**, **set**, **`quoted`**, **FV tag** and **gate** have fixed meanings: `references/terms.md`.
+Read a reference only when its stage or trigger comes up. `<skill>` in a command is this skill's folder, `${CLAUDE_SKILL_DIR}` (Claude Code and Cowork fill it in); the kit is in `<skill>/scripts`. Words such as **owner**, **set**, **`quoted`**, **FV tag** and **gate** have fixed meanings: `references/terms.md`.
 
 ## Non-negotiables
 
@@ -55,26 +55,28 @@ Before measuring, write the sheet index (`02-path.md` section 7). Optional kit m
 |---|---|
 | `energy` | California Title 24 (T sheet, CF1R worksheet) and CALGreen sheets |
 | `structural` | CRC framing checks; a preliminary calc for the engineer |
-| `3d` | 3D views on a sheet (`3d-views.md`) |
+| `3d` | 3D views on a sheet (`3d-views.md`); optional |
 
-Ask the owner about structural and energy sheets at the start: a set drawn from scratch has both; drop one only when a source says the scope does not need it. 3D is optional.
+Ask the owner about structural and energy sheets at the start: a set drawn from scratch has both; drop one only when a source says the scope does not need it.
 
 ## Read when
 
 - Before any question to the owner: `asking-the-owner.md`.
 - Before you write or change `project.json`: `project-file.md` (core schema; it names the topic cards for other fields).
 - Only sheets to draw, stages 1 to 5 done elsewhere: `06-draw.md`, "Drawing only".
-- Before a sheet script or a kit command: `drawing-kit.md` (it points to the task cards and to `python3 -m permitkit api`).
-- The owner starts from photos or a rendering: `photo-to-plans.md` (stages 1 and 3).
+- Before a sheet script or a kit command: `drawing-kit.md` (it names the task cards).
+- Photos or a rendering of planned work: `photo-to-plans.md` (stages 1 and 3). An existing house to draw or see in 3D, no permit yet: `existing-house.md`; it replaces the stages.
 - The owner has drawings and asks "does it meet code" before a paid check: `self-check.md`; it can be the whole job (stage 0 and stage 1 scope facts only).
-- Fix sheets of a set the kit did not draw (review findings, City comments): `revise-sheets.md`.
-- Something to check against code with no permit ("does this detail meet code"): `self-check.md` section 6.
+- Fix a set the kit did not draw: `revise-sheets.md`.
+- A detail to check against code, no permit: `self-check.md` section 6.
 - A city plugin fills forms and files: `city-plugin-handoff.md`.
 - Energy work: `energy-and-green.md`. New or changed framing: `structural.md`.
 - A feasibility report (`site/site.json`) came first: `site-file.md`.
 - Layout options for a conversion, addition or new unit: `layout-options.md`, after stage 4.
-- Work needs an engineer ("what do I send the engineer?"): `engineer-packet.md`.
-- A photo, rendering, finish schedule or vicinity map on a sheet: `images-and-finishes.md`. A 3D model or a view the sheets cannot show: `3d-review.md`.
+- Work needs an engineer: `engineer-packet.md`.
+- A photo, rendering, finish schedule or vicinity map on a sheet: `images-and-finishes.md`.
+- A 3D to walk through, change or share, and a change made there: `3d-review.md`.
+- Notes to fix, "what changed": `versions.md`.
 - Session end: `run-report.md`.
 
 ## What this skill does not do
