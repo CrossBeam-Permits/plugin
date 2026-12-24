@@ -223,7 +223,7 @@ Restructure `~/projects/crossbeam-simple-permits/` to become the local clone of 
 ### E1. Clean up legacy artifacts
 - Delete `.claude/skills/huntington-beach-reroof/`, `.claude/skills/huntington-beach-ev-charger/`, `.claude/skills/huntington-beach-water-heater/` (old flatten output paths — superseded by new `cities/{city}/skills/{permit}/` location)
 - Move `PLAN*.md` files to `docs/plans/` (keep them in repo as design history)
-- Keep `README.md`, `HB_ReRoof_Application_MikeBrown.pdf` etc. — clean up later
+- Keep `README.md` etc. — clean up later
 
 ### E2. Add repo scaffolding
 - `.gitignore` — node_modules, .DS_Store, .env*, *.log
