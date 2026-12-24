@@ -3,7 +3,8 @@
 A redraw is a list of plain moves in sheet points, top left origin (revise.json gives 0-1 fractions):
 
     wipes    [{"box": box, "paper": [r, g, b]}]   in a picture: `box` becomes bare paper, 0-1 colors (white when left out)
-    pieces   [{"from": box, "to": box}]    what is inside `from` lands on `to`, moved or stretched. `keep`: the boxes of marks in it that stay
+    pieces   [{"from": box, "to": box}]    what is inside `from` lands on `to`, moved or stretched. `keep`: the boxes of marks in it that stay.
+             `slant`: a line that ends in it follows with that end, also one that then points another way: the cross in a shower
     cuts     [{"box": box, "within": box}] lines are cut away inside `box` (only marks that lie in `within`)
     fills    [{"box": box, "from": box, "within": box}]   `box` is filled with a copy of the lines at `from`
     words    [{"box": box, "old": "4'-6\\"", "new": "5'-0\\"", "by": [dx, dy]}]
@@ -83,6 +84,7 @@ class _Piece:
         self.pens = [tuple(c) for c in d["pens"]] if d.get("pens") else None
         self.whole = bool(d.get("whole"))                   # takes only what lies wholly inside: a tick, a tag's bubble
         self.keep = [tuple(b) for b in d.get("keep") or ()]  # marks in it, by their boxes, that belong to something else
+        self.slant = bool(d.get("slant"))
         self.even = abs(self.sx - self.sy) < 1e-6           # grows both ways alike, so an arc stays an arc
 
     def takes(self, mark) -> bool:
@@ -135,6 +137,10 @@ def _moved(mark, pieces, stays=None) -> list:
     mine = sorted((p for p in pieces if p.takes(mark)), key=lambda p: not p.whole)
     for a, b, curved in _strokes(mark):
         run = mark.pts[a:b]
+        slant = next((p for p in mine if p.slant and any(inside(q, p.a) for q in run)), None)
+        if slant and not curved:
+            pts[a:b] = [slant.put(q) if inside(q, slant.a) else q for q in run]
+            continue
         # the first piece that has any of it says: a line that ends in two jambs is theirs, not their wall's
         first = next((p for p in mine if (all if p.whole else any)(inside(q, p.a) for q in run)), None)
         whole = first if first and all(inside(q, first.a) for q in run) else None

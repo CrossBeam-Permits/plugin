@@ -31,6 +31,8 @@ Leave loose furniture off the plan. The viewer places its own, and a drawn sofa 
 
 ## 3. Build it
 
+A set drawn from a `project.json` with a `model3d` block brings its own 3D, and nothing is built: follow `plans-and-3d.md` section 6 instead. These steps are for a set without one.
+
 1. Save the version (`versions.md`), so the 3D has a set to belong to.
 2. `crossbeam_upload_plan_set` with the set PDF. Give the owner the upload page link it returns, first, in case this app cannot send files. Its answer names the review tool as the next step; for a 3D, go to step 3 instead.
 3. `crossbeam_build_model_prepare` with the upload id, the address and the city. Tell the owner what it will build and that it is not a plan check. Run `crossbeam_build_model_execute` only after a yes to this build. "Do what you can" is a yes to drawing, not to a build.
@@ -92,7 +94,7 @@ A change that is only about the picture (a sofa, a plant, a paint colour the pla
 
 Give a list of the changes with sizes instead when the change is too big to draw over: a new room layout, a moved stair, a roof. Say why.
 
-**Send the changed set as the next version.** It goes to the project it came from, not to a new one: `crossbeam_upload_plan_set`, then `crossbeam_build_model_prepare` with that `project_id` and `new_3d`. The versions before it and their 3D stay.
+**Send the changed set as the next version.** It goes to the project it came from, not to a new one: `crossbeam_upload_plan_set`, then `crossbeam_build_model_prepare` with that `project_id`. The versions before it and their 3D stay. With a `project.json`, send the 3D along (`plans-and-3d.md` section 6), so the new version has its own at once. Without one, say `new_3d`:
 
 - `new_3d: false` saves and reads the new set and builds nothing. Use it when the 3D already shows the change, which is the usual case after the steps above.
 - `new_3d: true` also builds a new 3D from the new sheets. Use it only when the owner asked for one: the plans changed in ways the 3D does not have, and editing it would take longer. It is a fresh model, so it will not have the furniture, materials and yard added by hand to the old one. The prepare step lists those changes. Show the owner the list before their yes.

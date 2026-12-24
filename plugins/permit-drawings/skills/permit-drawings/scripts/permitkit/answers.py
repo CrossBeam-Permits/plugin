@@ -28,48 +28,78 @@ def question(ask: str, **also) -> dict:
 
 
 WITH, STAYS = "with the wall", "stays"
+SHORTER, LONGER = "shorter", "longer"       # its end at the wall moves, its other end stays
 
 
 def _going(spec: dict) -> tuple:
-    """Everything beside a moved wall that has its answer: ([(change, [from, by, on])] to move, [(change, on)] that stay, [what is wrong])."""
+    """Everything beside a moved wall that has its answer: ([(change, by, on, wall, item)] to move, [(change, on)] that stay, [what is wrong],
+    [(change, a printed size as it is with that answer)])."""
     sheets = {s.get("page"): s for s in spec.get("sheets") or [] if isinstance(s, dict)}
     left = {o.get("page") for o in spec.get("other_sheets") or []}      # that sheet is somebody else's
     go: dict = {}
-    stay, wrong = [], []
+    stay, wrong, sizes = [], [], []
     for b in spec.get("beside_walls") or []:
-        for t, o in ((t, o) for t in b["items"] if t.get("goes") in (WITH, STAYS) for o in t["on"]):
+        for t, o in ((t, o) for t in b["items"] if t.get("goes") in _ways(t) for o in t["on"]):
             says = f"beside_walls, {b['wall']}: {t.get('about')} {', '.join(t.get('words') or ())} on {o['sheet']}"
             sheet = sheets.get(o["page"])
             if sheet is None and o["page"] in left:
                 continue
             change = next((c for c in (sheet or {}).get("changes") or [] if c.get("id") == o["change"]), None)
             if change is None or not isinstance(change.get("redraw"), dict):
-                if t["goes"] == WITH:
-                    wrong.append(f"{says} cannot go along: that page has no change {o['change']} with a redraw any more. Move it by hand and "
-                                 f"write {STAYS!r}, or put the change back")
+                if t["goes"] != STAYS:
+                    wrong.append(f"{says} cannot {'go along' if t['goes'] == WITH else 'get ' + t['goes']}: that page has no change "
+                                 f"{o['change']} with a redraw any more. Move it by hand and write {STAYS!r}, or put the change back")
                 continue
+            sizes += [(change, size[k]) for size in o.get("sizes") or [] for k in ["along" if t["goes"] == WITH else "again"] if k in size]
             if t["goes"] == STAYS:
                 stay.append((change, o))
                 continue
             by = [o["to"][k] - o["from"][k] for k in (0, 1)]
-            had = go.setdefault((o["page"], o["mark"]), (change, [0.0, 0.0], o, b["wall"]))
+            had = go.setdefault((o["page"], o["mark"]), (change, [0.0, 0.0], o, b["wall"], t))
+            if had[2] is not o and (had[4]["goes"], t["goes"]) != (WITH, WITH):
+                wrong.append(f"{says} stands against {had[3]} and {b['wall']}: the kit cannot draw it {had[4]['goes']} for one and {t['goes']} for the "
+                             f"other. Move it by hand and write {STAYS!r} for both")
+                continue
             for k in (0, 1):            # in a corner of two walls it goes along with both
                 if abs(by[k]) > 1e-6 and abs(had[1][k]) > 1e-6:
                     wrong.append(f"{says} stands between {had[3]} and {b['wall']}, which move differently. "
                                  f"It goes {WITH} for one of them and {STAYS!r} for the other")
                 had[1][k] = had[1][k] or by[k]
-    return list(go.values()), stay, wrong
+    return list(go.values()), stay, wrong, sizes
+
+
+def _ways(item) -> list:
+    """What `goes` may say. A draft of kit 0.19.0 has no `can`."""
+    return item.get("can") or [WITH, STAYS]
+
+
+def _room(change, *boxes) -> None:
+    """The change's box, grown around these."""
+    edges = ((min, -EDGE), (min, -EDGE), (max, EDGE), (max, EDGE))
+    change["box"] = [f(change["box"][k], *(b[k] + e for b in boxes)) for k, (f, e) in enumerate(edges)]
 
 
 def beside(spec: dict) -> None:
     """What goes along with a wall that slid is moved on every sheet that draws it, as part of that wall's change."""
-    go, stay, _ = _going(spec)
-    for c, by, o, _ in go:
-        a = o["from"]
+    go, stay, _, sizes = _going(spec)
+    for c, by, o, _, item in go:
+        draw, a = c["redraw"], o["from"]
         b = [v + by[k % 2] for k, v in enumerate(a)]
-        c["redraw"].setdefault("pieces", []).append({"from": a, "to": b, "whole": True, **({"keep": o["keep"]} if o.get("keep") else {})})
-        c["redraw"].setdefault("words", []).extend({"old": w["old"], "new": w["old"], "at": w["at"], "by": by} for w in o.get("words") or [])
-        c["box"] = [f(c["box"][k], a[k] + e, b[k] + e) for k, (f, e) in enumerate(((min, -EDGE), (min, -EDGE), (max, EDGE), (max, EDGE)))]
+        part = {**o, "to": b, "whole": True} if item["goes"] == WITH else {**o["end"], "slant": True}
+        draw.setdefault("pieces", []).append({k: part[k] for k in ("from", "to", "whole", "keep", "slant") if part.get(k)})
+        words = part.get("words") or []
+        if item["goes"] != WITH:            # a size in its name says what is drawn now, whether the name moves over or not
+            moves, reads = {tuple(w["at"]): w["by"] for w in words}, item.get("reads") or {}
+            words = [{**w, "by": moves.get(tuple(w["at"])) or [0.0, 0.0], "new": reads.get(w["old"]) or w["old"]} for w in o.get("words") or []]
+            words = [w for w in words if any(w["by"]) or w["new"] != w["old"]]
+        draw.setdefault("words", []).extend({"old": w["old"], "new": w.get("new", w["old"]), "at": w["at"], "by": w.get("by") or by} for w in words)
+        if part.get("cuts"):
+            draw.setdefault("cuts", []).extend(part["cuts"])
+        _room(c, a, b)
+    for c, size in sizes:
+        for k in ("pieces", "words"):
+            c["redraw"].setdefault(k, []).extend(size[k])
+        _room(c, size["box"])
     for c, o in stay:                   # a tank drawn right on the wall's face is not stretched with it
         for p in (p for p in c["redraw"].get("pieces") or [] if not p.get("whole")):
             p["keep"] = (p.get("keep") or []) + (o.get("touches") or [])
@@ -96,8 +126,17 @@ def open_answers(spec: dict) -> list:
             if blank(x.get("answer"))]
     for b in spec.get("beside_walls") or []:
         where = f"beside_walls, {b.get('wall')}, {b.get('what')}"
-        out += [f"{where}: {t.get('side')}, {t.get('about')} {', '.join(t.get('words') or ())}: goes is {WITH!r} or {STAYS!r}"
-                for t in b["items"] if t.get("goes") not in (WITH, STAYS)]
+        out += [f"{where}: {t.get('side')}, {t.get('about')} {', '.join(t.get('words') or ())}: goes is {' or '.join(map(repr, _ways(t)))}"
+                for t in b["items"] if t.get("goes") not in _ways(t)]
+        out += [f"{where}: {t.get('about')}: reads, what {old!r} says when it is {t['goes']}" for t in b["items"] if t.get("goes") in (SHORTER, LONGER)
+                for old, new in (t.get("reads") or {}).items() if blank(new)]
+        out += [f"{where}: {t.get('about')} is {t['goes']} now and its label still reads {old!r}. Write in reads what it says now, or in "
+                "reads_same why it still fits, such as a depth that did not change" for t in b["items"]
+                if t.get("goes") in (SHORTER, LONGER) and not _told(t.get("reads_same"))
+                for old, new in (t.get("reads") or {}).items() if _told(new) and new.split() == old.split()]
+        out += [f"{where}: {t.get('about')} {', '.join(t.get('words') or ())}: {LONGER!r} only when the person said so: copy their words into the "
+                f"person_said of this item. Until then it {STAYS!r}, and ask_person asks" for t in b["items"]
+                if t.get("goes") == LONGER and not _told(t.get("person_said"))]
         out += _open(where, b)
     out += _going(spec)[2]
     for s in spec.get("sheets") or []:
@@ -161,6 +200,12 @@ def _names(spec, wall, goes) -> list:
             if t["goes"] == goes and any(o["page"] in drawn for o in t["on"])]
 
 
+def _told_of(spec, wall) -> dict:
+    """What happened to each thing beside this wall."""
+    drawn = {k: _names(spec, wall, way) for k, way in (("went_along", WITH), ("stayed", STAYS), ("now_shorter", SHORTER), ("now_longer", LONGER))}
+    return {k: v for k, v in drawn.items() if v or k in ("went_along", "stayed")}
+
+
 def left_over(spec: dict) -> dict:
     """What the person has to hear beside the drawn sheets. What nobody has answered yet comes first."""
     plan = (spec.get("standard_plan") or {}).get("answer", "none")
@@ -172,12 +217,15 @@ def left_over(spec: dict) -> dict:
     for s, q in _asked(spec):
         if _told(q.get("person_said")):      # by their words, so that one sentence set against many questions shows
             said.setdefault(q["person_said"].strip(), []).append({"sheet": s, "question": q["ask_person"]})
+    for b, t in ((b, t) for b in spec.get("beside_walls") or [] for t in b["items"] if t.get("goes") == LONGER):
+        for name in _names(spec, {"items": [t]}, LONGER):
+            said.setdefault(t["person_said"].strip(), []).append({"sheet": ", ".join(o["sheet"] for o in t["on"]), "question": f"{name}: {LONGER}"})
     return {"still_to_ask_the_person": still_open(spec),
             "changed_in_3d_but_not_named": [c["what"] for c in _in_3d(spec) if c.get("person_named_it") == "no"],
             **({"changes_a_pre_approved_plan": plan} if plan.strip().lower() != "none" else {}),
             "may_also_need_a_change": also,
-            **({"beside_a_moved_wall": [{"wall": b["what"], "went_along": _names(spec, b, WITH), "stayed": _names(spec, b, STAYS), "answer": b["answer"]}
-                                       for b in spec["beside_walls"]]} if spec.get("beside_walls") else {}),
+            **({"beside_a_moved_wall": [{"wall": b["what"], **_told_of(spec, b), "answer": b["answer"]} for b in spec["beside_walls"]]}
+               if spec.get("beside_walls") else {}),
             "drawn_by_hand_or_not_at_all": [{k: x[k] for k in ("parts", "what", "answer")} for x in spec.get("by_hand") or []],
             "stamped_sheets_someone_must_adopt": stamped,
             "the_person_decided": [{"said": words, "answers": to} for words, to in said.items()],

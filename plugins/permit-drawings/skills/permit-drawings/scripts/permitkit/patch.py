@@ -276,6 +276,7 @@ class Group:
     def reach(self):
         """The box, with room for all that may go along."""
         bs = [self.box] + [b for t in self.against for b in (t["box"], _slid(t["box"], t["by"])["to"])]
+        bs += [g.box for t in self.against for size in t["sizes"] for g in size.values() if g]
         return min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)
 
     @property
@@ -567,22 +568,50 @@ class SheetPatch:
                     s = 0.0
                 shifts.append(s)
                 parts += [part] if s else []
-            if not any(shifts):
+            # one end is where a thing beside the wall ends: whether it moves depends on the answer about that thing
+            far = [(k, t) for k, at in enumerate((a, b)) if not shifts[k] for t in self._ending(view, axis, at, across, draft)]
+            if not any(shifts) and not far:
                 continue
-            d = (shifts[1] - shifts[0]) / view.per_ft
-            by = (sum(shifts) / 2, 0.0) if axis == "across" else (0.0, sum(shifts) / 2)
             if not ticked:
-                draft.look.append(f"{p.text.strip()} at {_spot(self.sheet, p.mid)} is printed beside {parts[0]}, with no ticks: "
-                                  "say what it measures and whether it changes")
+                if any(shifts):
+                    draft.look.append(f"{p.text.strip()} at {_spot(self.sheet, p.mid)} is printed beside {parts[0]}, with no ticks: "
+                                      "say what it measures and whether it changes")
                 continue
-            g = Group("dimensions", list(dict.fromkeys(parts)))
-            for q, m in twins:
-                g.words.append(_word(q, m.write((n.ft if n.metric else m.ft) + d, denom), by))
-            for at, s in zip((a, b), shifts):
-                if s:
-                    self._move_end(view, g, axis, at, s, across)
-            self._move_gap(g, axis, (a, b), across, by)
-            draft.groups.append(g)
+            draw = lambda by, to: self._resized(view, axis, (a, b), across, by, twins, to, denom) if any(by) else None
+            g = draw(shifts, parts)
+            if len(far) == 1:
+                (k, t), = far
+                along = [t["by"][axis == "down"] if n == k else s for n, s in enumerate(shifts)]
+                t["sizes"].append({"along": draw(along, parts + [t["wall"]]), "again": g})
+                continue
+            if far:
+                draft.look.append(f"{p.text.strip()} at {_spot(self.sheet, p.mid)} ends at more than one thing beside a wall that moved: "
+                                  "look at it after the answers in beside_walls, and set it by hand when it no longer fits")
+            if g:
+                draft.groups.append(g)
+
+    def _ending(self, view, axis, at, line, draft) -> list:
+        """The things that may go along with their wall and end, on their far side, where this dimension does."""
+        i, way = (0, "up") if axis == "across" else (1, "level")
+        away = lambda lo, hi: max(lo - line, line - hi, 0.0)
+        # a part of the 3D that ends there too, and is no farther from the number, is what it measures
+        part = min((away(lo, hi) for w, u, lo, hi in map(view.line, view.edges) if w == way and abs(u - at) <= 1.3), default=1e9)
+        ends = [t for g in draft.groups for t in g.against if t["by"][i] and t["far"] is not None and abs(t["far"] - at) <= 1.0
+                and away(t["box"][1 - i], t["box"][3 - i]) < min(part, GAP_FT * view.per_ft)]
+        return list({t["mark"]: t for t in reversed(ends)}.values())        # against two walls in one line it is asked with the first
+
+    def _resized(self, view, axis, ends, across, shifts, twins, parts, denom) -> Group:
+        """One dimension with its ends moved and its number set again."""
+        d = (shifts[1] - shifts[0]) / view.per_ft
+        by = (sum(shifts) / 2, 0.0) if axis == "across" else (0.0, sum(shifts) / 2)
+        g, n = Group("dimensions", list(dict.fromkeys(parts))), twins[0][1]
+        for q, m in twins:
+            g.words.append(_word(q, m.write((n.ft if n.metric else m.ft) + d, denom) if abs(d) > EPS_FT else q.text.strip(), by))
+        for at, s in zip(ends, shifts):
+            if s:
+                self._move_end(view, g, axis, at, s, across)
+        self._move_gap(g, axis, ends, across, by)
+        return g
 
     def _strings(self, view, moved, draft):
         """Dimension lines in a picture: where a line that measures to a moved part meets its dimension line, and what

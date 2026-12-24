@@ -7,6 +7,8 @@ Copy this into `questions/existing-house.md`. First fill in what the photos and 
 
 Answer what you can, in any order. A guess is fine, and so is "I don't know". I am starting the drawings now and will mark what I am not sure of.
 
+**First, one thing to measure, if you can.** With a tape along the bottom of the wall, corner to corner: how long is the front of the house? And one side, from that same front corner? The front alone is fine. It lets me work out the rest from your photos.
+
 **A. What you want**
 1. What will you use this for: to see the house, to try changes, or to show someone?
 2. What would you like to change, if anything?
@@ -15,7 +17,7 @@ Answer what you can, in any order. A guess is fine, and so is "I don't know". I 
 1. How many floors are there, and what rooms are on each?
 2. Does any floor step up or down inside? About how many steps?
 3. Where do the stairs start, and which way do you face going up?
-4. Do you know any real sizes: a room, a ceiling height, the outside of the house?
+4. Do you know any other real sizes: a room, a ceiling height?
 
 **C. The outside** (stand outside and face that side; count left to right, floor by floor)
 1. Street side: which doors and windows?
@@ -36,7 +38,7 @@ Answer what you can, in any order. A guess is fine, and so is "I don't know". I 
 2. What is in the yard: patio, steps, walls, fences, pool?
 
 **G. Pictures that would help**
-1. One photo of each side of the house, standing far enough back to see the whole side.
+1. One photo from each corner of the house, standing far enough back to see two whole sides. If you can, one of each side too. The same phone, no zoom, not cropped.
 2. One of each room from a corner, one of the stairs, and any old plans.
 ```
 

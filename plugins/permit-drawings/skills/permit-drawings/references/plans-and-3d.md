@@ -12,9 +12,9 @@ Read this when the project has a CrossBeam 3D model, or when someone wants to ch
 
 | Someone changed | Command | Then |
 |---|---|---|
-| nothing yet: make the 3D file | `permitkit model3d export project.json` | The file has the ids the other two commands need. |
-| the 3D | `permitkit model3d import project.json <3d.json> [--apply] [--edits FILE]` | Without `--apply` it only reports. With it, `project.json` has the change. Save the edits to the 3D, then build the sheets. |
-| the plans | `permitkit model3d update project.json <3d.json> --old <old project.json> [--edits FILE]` | Save the edits to the 3D. `--old` is the `project.json` that the 3D last matched. |
+| nothing yet: make the 3D file | `permitkit model3d export project.json` | Send it with the plans (section 6). The file has the ids the other two commands need. |
+| the 3D | `permitkit model3d import project.json <3d.json> [--apply] [--out FILE] [--edits FILE]` | Without `--apply` it only reports. With it, `project.json` has the change. Build the sheets, then send the whole 3D (`--out`) with them (section 6), or save the edits to the 3D there is. |
+| the plans | `permitkit model3d update project.json <3d.json> --old <old project.json> [--out FILE] [--edits FILE]` | Send the whole 3D (`--out`) with the new plans (section 6), or save the edits to the 3D there is. `--old` is the `project.json` that the 3D last matched. |
 
 `<3d.json>` is the 3D as it is now, with everyone's changes. The edits are in the form `crossbeam_save_model` takes; send them with the version you read, so a newer save by someone else is never written over. Both commands work with a 3D whose parts have the ids in `project.json`. A 3D built from a PDF has ids of its own, and the commands refuse it.
 
@@ -32,6 +32,7 @@ After each round, save a version (`versions.md`): the plans, and the 3D it match
 - Sizes in `values`, not typed inside the part. A 3D change can only move a value that has a key.
 - `rooms` with `x0 y0 x1 y1`, when the 3D should name them.
 - Sheets that draw from the block (section 3).
+- `axes.true_north_deg`, when you know it. With it, the 3D can stand on its real lot between its neighbors.
 
 A wall on a slope, a floor that is not a rectangle, a hip or shed roof, a post and a device have no 3D part yet. `export` lists what it left out.
 
@@ -76,5 +77,20 @@ An opening says how it is drawn in `openings`: `swing` and `hinge` for a door, `
 1. Build, run QA, and look at each changed sheet. `build` lists them in `changed_since`.
 2. Read the room labels and tags: a moved wall can leave a label too close to it.
 3. QA runs the rules again on the new sizes, except the ones `rules_on_the_shared_size` names. A 3D change can break one, such as an escape window's opening.
-4. Save the version, then the edits to the 3D.
-5. Offer to send the new set to CrossBeam as the next version of the same project, with `new_3d: false`: the 3D has the change already (`3d-review.md` section 6).
+4. Save the version.
+5. Offer to send the new set to CrossBeam as the next version of the same project, with its 3D (section 6). When the owner does not want to send it now, save the edits to the 3D there is.
+
+## 6. Send the plans with their 3D
+
+A set drawn from a `project.json` with a `model3d` block needs no build: CrossBeam opens the 3D you send as the 3D of those plans, as soon as the sheets are read. When the owner asks to see their plans in 3D, do this instead of asking for a build.
+
+1. `permitkit model3d export project.json`. Tell the owner what `no_3d_part` left out.
+2. Send the PDF and `model3d.json` with `crossbeam_upload_plan_set`, one call each.
+3. `crossbeam_build_model_prepare` with the PDF in `upload_ids`, the JSON in `model_upload_id`, and the address and city. Leave `new_3d` out. Show the owner what it answers, and run it after their yes.
+4. Export the 3D once it is there (`crossbeam_model_versions` says when) and record it: `history model`.
+
+**The next version, when the project has a 3D.** Read that 3D (`crossbeam_export_model` with `include_json`). Bring it in step with the new plans: `import --apply --out` when the change was made in the 3D, `update --out` when it was made on the plans. Send that file as `model_upload_id`, with `project_id` and `model_base_sha256`, the sha256 of the 3D you read. Colors, furniture and yard stay. If someone saved the 3D in between, prepare says so and nothing starts: read it again. An `export` alone would lose what was added in the 3D.
+
+**A 3D for plans that are there already:** `project_id` and `model_upload_id`, with no `upload_ids`.
+
+Send only the 3D of the same drawings. A 3D of another set, or one that is behind the sheets, shows people a house the plans do not have.

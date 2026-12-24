@@ -108,9 +108,7 @@ def _page(job):
     for d, scan in drafts:
         seen = scan.straight.around if scan else (lambda b: b)
         for g in _joined(d.groups, seen):
-            body = {k: v for k in ("wipes", "pieces", "cuts", "fills") for v in [getattr(g, k)] if v}
-            body["pieces"] = [{k: v for k, v in p.items() if k != "order"} for p in sorted(g.pieces, key=lambda p: p.get("order", 1))]
-            body["words"] = [{k: v for k, v in x.items() if k != "area"} for x in g.words]
+            body = _body(g)
             box = grown(g.box, 1.0)
             if scan and scan.paper:
                 for x in body.get("wipes", []) + body["words"]:
@@ -127,7 +125,9 @@ def _page(job):
             against += [{**{k: t[k] for k in ("wall", "what", "side", "house", "mark", "runs_into")}, "change": changes[-1]["id"],
                          "from": at(t["box"]), "to": at([v + t["by"][k % 2] for k, v in enumerate(t["box"])]),
                          "words": [{"old": p.text.strip(), "at": at(p.mid)} for p in t["words"]],
-                         **{k: [at(b) for b in t[k]] for k in ("keep", "touches")}} for t in g.against]
+                         **{k: [at(b) for b in t[k]] for k in ("keep", "touches")}, "can": t["can"], "end": _end(t["end"], at),
+                         "sizes": [{k: {**scaled(_body(s), 1 / w, 1 / h), "box": at(s.box)} for k, s in size.items() if s} for size in t["sizes"]]}
+                        for t in g.against]
     skipped = list(dict.fromkeys(x for d, _ in drafts for x in d.skipped))
     look = [x for d, _ in drafts for x in d.look] + ([PICTURED] if len(drafts) > 1 and drafts[1][0].groups else [])
     return _short({"page": number, "views": [v.report() for d, _ in drafts for v in d.views], "changes": changes,
@@ -135,6 +135,22 @@ def _page(job):
                    "skipped": [f"{', '.join(p for p, y in skipped if y == why)}: {why}" for why in dict.fromkeys(y for _, y in skipped)],
                    "look": list(dict.fromkeys(look)), "near": _once(x for d, _ in drafts for x in d.near.items()),
                    "beside": against, "pictures": bool(pic or blind), "blind": blind, "title": _title(sp.phrases, w, h)})
+
+
+def _body(g) -> dict:
+    """A group as the `redraw` of a change."""
+    body = {k: v for k in ("wipes", "pieces", "cuts", "fills") for v in [getattr(g, k)] if v}
+    body["pieces"] = [{k: v for k, v in p.items() if k != "order"} for p in sorted(g.pieces, key=lambda p: p.get("order", 1))]
+    body["words"] = [{k: v for k, v in x.items() if k != "area"} for x in g.words]
+    return body
+
+
+def _end(end, at) -> dict:
+    """beside.find's `end` in shares of the sheet."""
+    if not end:
+        return {}
+    return {"from": at(end["from"]), "to": at(end["to"]), "words": [{"old": p.text.strip(), "at": at(p.mid), "by": at(by)} for p, by in end["words"]],
+            "keep": [at(b) for b in end["keep"]], "cuts": [{k: at(b) for k, b in c.items()} for c in end["cuts"]]}
 
 
 def _once(near) -> dict:

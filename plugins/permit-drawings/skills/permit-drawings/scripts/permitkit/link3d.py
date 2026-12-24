@@ -74,9 +74,16 @@ def export(project: Project) -> tuple[dict, list[dict]]:
         under = [x for x in levels if x["y"] <= _ft(z) + TOL]
         return max(under or levels[:1], key=lambda x: x["y"])["id"]
 
+    def basis(used):
+        """What the sizes of a part rest on: the set, a photo, or a guess. One guess among photos is a guess."""
+        open_ = [project.values.get(key, v) for v in used for key in v.unverified_inputs]
+        if not open_:
+            return "printed"
+        seen = all(project.sources.get(v.source, {}).get("kind") == "photo" for v in open_)
+        return "photo" if seen else "guessed"
+
     def row(ident, element, z, used, **fields):
-        return {"id": ident, "level": level(z), "source": "project.json " + element,
-                "basis": "guessed" if any(v.unverified for v in used) else "printed", **fields}
+        return {"id": ident, "level": level(z), "source": "project.json " + element, "basis": basis(used), **fields}
 
     for e in parts:
         if e.get("action") == "demo":
@@ -140,7 +147,18 @@ def export(project: Project) -> tuple[dict, list[dict]]:
     twice = sorted({i for i in ids if ids.count(i) > 1})
     if twice:
         raise LinkError("one id names two parts: " + ", ".join(twice))
-    return {"version": 1, "title": project.meta.get("title", "Project"), "levels": levels, **out}, left_out
+    return {"version": 1, "title": project.meta.get("title", "Project"), "levels": levels, **out, **_north(project)}, left_out
+
+
+def _north(project) -> dict:
+    """The 3D stands on its real lot only when it knows true north. An angle nobody gave is not guessed."""
+    angle = project.true_north
+    if angle is None or angle.status == "PLACEHOLDER":
+        return {}
+    turn = math.radians(float(angle))
+    source = "project.json axes.true_north_deg" + (" (ASSUMED)" if angle.unverified else "")
+    return {"design": {"outlook": None, "reason": "Nothing chosen yet.",
+                       "north": {"vector": [round(math.sin(turn), 6) + 0.0, round(-math.cos(turn), 6) + 0.0], "source": source}}}
 
 
 def _roof(e, g, row, out):
@@ -754,6 +772,8 @@ def read_back(data: dict, changed: dict, on_plans=(), guesses: str | None = None
     held = index(plans)
     current = apply_edits(changed, first)
     for c in rest["choices"]:
+        if c["kind"] == "design":
+            continue
         rows = current.setdefault(c["kind"], [])
         rows[:] = [r for r in rows if r["id"] != c["id"]]
         if (c["kind"], c["id"]) in held:
@@ -817,6 +837,19 @@ def _in_order(edits):
     return sorted(edits, key=lambda x: (x["op"] == "remove", KINDS.index(x["kind"]) * (-1 if x["op"] == "remove" else 1)))
 
 
+def _merge_north(old, new, edited):
+    """True north, by the same rule as a field of a part: the edit that brings it, and what to choose."""
+    was, plans, now = ((m.get("design") or {}).get("north") for m in (old, new, edited))
+    if not plans or now and same(plans["vector"], now["vector"], .001):
+        return [], []
+    if not now or was and same(was["vector"], now["vector"], .001):
+        look = {} if edited.get("design") else {k: v for k, v in new["design"].items() if k != "north"}
+        return [{"op": "update", "kind": "design", "id": "north", "value": {**look, "north": plans}}], []
+    if was and same(was["vector"], plans["vector"], .001):
+        return [], []
+    return [], [{"kind": "design", "id": "north", "field": "north", "plans": plans["vector"], "3d": now["vector"]}]
+
+
 def merge(old, new, edited, snap=TOL):
     """Edits that bring an edited 3D onto new plans, and what a person has to choose.
 
@@ -870,13 +903,20 @@ def merge(old, new, edited, snap=TOL):
             edits.remove(x)
             choices.append({"kind": x["kind"], "id": x["id"], "field": "the part", "plans": "taken out",
                             "3d": "holds " + ", ".join(on_it)})
-    return _in_order(edits), {"choices": choices, "only_3d_kept": kept, "look_kept": [k for k in LOOK if edited.get(k)]}
+    north, undecided = _merge_north(old, new, edited)
+    choices += undecided
+    return _in_order(edits) + north, {"choices": choices, "only_3d_kept": kept, "look_kept": [k for k in LOOK if edited.get(k)]}
 
 
 def apply_edits(model, edits):
     """The model after these edits, as crossbeam_save_model applies them."""
     m = copy.deepcopy(model)
     for x in edits:
+        if x["kind"] == "design":
+            # A street was fitted with the old north, as CrossBeam sees it too.
+            kept = {k: v for k, v in (m.get("design") or {}).items() if k not in ("streets", "environment")}
+            m["design"] = {**kept, **copy.deepcopy(x["value"])}
+            continue
         rows = m.setdefault(x["kind"], [])
         if x["op"] == "add":
             rows.append({"id": x["id"], **copy.deepcopy(x["value"])})
