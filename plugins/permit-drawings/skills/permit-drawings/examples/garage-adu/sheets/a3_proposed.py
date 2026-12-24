@@ -14,7 +14,7 @@ def build(kit):
     leg.legend([("poche_e", "(E) WALL TO REMAIN"), ("poche_n", "(N) 2x4 WALL @ 16\" O.C."),
                 ("demo", "WALL OR ITEM REMOVED")])
     sched = sh.panel((17.4, 3.4, 9.0, 19.0), "DOOR AND WINDOW SCHEDULE")
-    sched.opening_schedule(types=("door", "overhead"))
+    sched.opening_schedule(types=("door", "overhead", "bypass"))
     sched.space(10)
     sched.opening_schedule(types=("window",))
     sh.notes([

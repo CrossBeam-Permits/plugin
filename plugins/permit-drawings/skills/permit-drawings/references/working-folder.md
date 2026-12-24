@@ -9,7 +9,7 @@ permit-work/
 ├── sheets/           one script per sheet; each reads only project.json
 ├── build/            kit output: sheet PDFs, previews, QA report, build.json
 ├── package/          one folder per city round: round-0/, round-1/, ...
-├── history/          superseded builds and the frozen approved set, each labeled
+├── history/          every version of the set: CHANGES.md, versions.json, v1/, v2/ (`versions.md`); the frozen approved set
 ├── questions/        pictures sent to the owner with a question; the build never touches it
 └── logs/
     ├── setup.md            skill version, modules, guide version, host, tool map
@@ -36,4 +36,4 @@ Rules for the folder:
 - A choice the owner made stands until the owner changes it or the status of its item changes. Before you ask the owner anything, check `logs/decisions.md` for an earlier answer. Do not ask again. Do not repeat a warning that `logs/decisions.md` records as said.
 - After each build, tell the owner the path of the current file. Open it if the host can.
 
-Templates for the logs and prompts are in `templates/`: `setup.md`, `scope.md`, `required-documents.md`, `category-questions.md` (the stage 2 questions to Ask AI), `release.md`, `question-log.md` (also the decision log), `code-decision-log.md` (also the dispute log), `kickoff-prompt.md`, `crossbeam-findings-prompt.md` and `response-sheet.md`.
+Templates for the logs and prompts are in `templates/`: `setup.md`, `scope.md`, `required-documents.md`, `category-questions.md` (the stage 2 questions to Ask AI), `release.md`, `question-log.md` (also the decision log), `code-decision-log.md` (also the dispute log), `kickoff-prompt.md`, `existing-house-questions.md`, `crossbeam-findings-prompt.md` and `response-sheet.md`.

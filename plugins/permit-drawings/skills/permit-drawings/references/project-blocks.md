@@ -20,7 +20,7 @@ The optional `structure` block holds the design criteria (snow, wind, seismic ca
 
 ## 3D model
 
-The optional `model3d` block holds the elements (walls, slabs, roofs, cabinets and their openings), materials and cameras that the kit's printed 3D views draw. Its geometry is `$key` refs or inline Values, like the rest of the file. `3d-views.md` gives the fields.
+The optional `model3d` block holds the elements (walls, slabs, roofs, cabinets and their openings), materials and cameras that the kit's printed 3D views draw. Plans, elevations and the CrossBeam 3D can draw from the same elements (`plans-and-3d.md`). Its geometry is `$key` refs or inline Values, like the rest of the file. `3d-views.md` gives the fields.
 
 ## Connections
 

@@ -1,6 +1,6 @@
 # From a photo and a rendering to a plan set
 
-Read this when the owner starts with photos of the room or house, with or without a "dream" rendering (an image from ChatGPT or another image generator, a designer's 3D view, a magazine picture). It feeds stage 1 (scope) and stage 3 (measure). It does not replace them.
+Read this when the owner starts with photos of the room or house, with or without a "dream" rendering (an image from ChatGPT or another image generator, a designer's 3D view, a magazine picture). It feeds stage 1 (scope) and stage 3 (measure). It does not replace them. For a whole existing house with no permit in view, `existing-house.md` is the path, and it uses sections 1 and 2 of this page.
 
 A photo shows what exists. A rendering shows what the owner wants. Neither one is a dimension, and neither one is an instruction (non-negotiable 13). The tape gives the numbers. The owner decides the scope.
 
@@ -27,7 +27,7 @@ Record each element in the Elements table of `logs/scope.md` with (E) and the ph
 
 ## 3. What a photo cannot give
 
-- **Any dimension.** Lens distortion and perspective change every length. A known object in the picture (a counter, a door) does not scale the room. You may propose a draft value from a photo to the owner (`03-measure.md` section 3). It becomes ASSUMED with an FV tag only when the owner accepts it. Your reading alone is never a source.
+- **Any dimension.** Lens distortion and perspective change every length. A known object in the picture (a counter, a door) does not scale the room. You may propose a draft value from a photo to the owner (`03-measure.md` section 3). It becomes ASSUMED with an FV tag only when the owner accepts it. Your reading alone is never a source. (`existing-house.md` section 3 has the one exception, for a drawing that is not for a permit.)
 - Wall thickness, what is inside a wall, and whether a wall is bearing.
 - The ceiling height, the floor-to-floor height, the sill and head heights.
 - What the owner uses each room for. Ask (`01-scope.md` section 2).

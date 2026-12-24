@@ -30,11 +30,13 @@ python3 -m permitkit site site/site.json project.json --apply   # import a feasi
 python3 -m permitkit options project.json [--pick A1]           # layout options page for the owner (layout-options.md)
 python3 -m permitkit engineer project.json --out build/engineer # the engineer packet (engineer-packet.md)
 python3 -m permitkit revise revise.json             # fixes over a set the kit did not draw (revise-sheets.md)
+python3 -m permitkit patch --before old.json --after new.json --set plans.pdf --out patch/   # a 3D change on such a set (patch-sheets.md)
+python3 -m permitkit history status project.json     # versions, notes and the 3D behind them (versions.md)
 python3 -m permitkit api [module ...]               # every drawing call with its signature
 python3 -m permitkit modules                        # which optional modules are installed
 ```
 
-Optional modules have their own commands and references: `energy` and `green` (`energy-and-green.md`), `struct` (`structural.md`), 3D views (`3d-views.md`). When one is not installed, the kit names it and says which copies include it (`00-connect.md` section 3).
+Optional modules have their own commands and references: `energy` and `green` (`energy-and-green.md`), `struct` (`structural.md`), 3D views (`3d-views.md`). `model3d` is core: plans drawn from the file, and the CrossBeam 3D in step (`plans-and-3d.md`). When one is not installed, the kit names it and says which copies include it (`00-connect.md` section 3).
 
 ## Start from the worked example
 

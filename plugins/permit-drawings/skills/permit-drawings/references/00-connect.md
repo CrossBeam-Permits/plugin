@@ -49,6 +49,7 @@ Record the table you found, with the fallback for each missing row, in `logs/set
 | Scope checklist (what a reviewer looks for, and where) | `crossbeam_get_scope_checklist` | Ask AI the category questions (`02-path.md` section 3, step 4). |
 | Site facts (parcel, zoning, overlays, climate zone) | `crossbeam_get_site_facts` | Ask AI with the full address. |
 | Start a check | `crossbeam_create_review_draft`, `crossbeam_validate_review_draft`, `crossbeam_submit_review`, `crossbeam_start_resubmittal` | The owner uploads the set PDF in the CrossBeam web app and starts the check. |
+| 3D: build from the set, look, change, share | `crossbeam_upload_plan_set`, `crossbeam_build_model_prepare`, `crossbeam_model_versions`, `crossbeam_see_model`, `crossbeam_export_model`, `crossbeam_save_model`, `crossbeam_share_model`, `crossbeam_place_model` (`3d-review.md`) | All but the upload are listed only for accounts that have 3D. Without them, use `python3 -m permitkit present` (`presentation.md`). |
 | Review status | `crossbeam_get_review_status`, or a task notification from the submit call | The owner waits for the CrossBeam completion email and tells you. |
 
 A fallback is a normal path. Record which path you used for each question and each check.

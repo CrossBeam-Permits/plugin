@@ -15,6 +15,10 @@
   python3 -m permitkit site site/site.json project.json [--apply]   import the feasibility site file
   python3 -m permitkit engineer project.json [--out DIR]   the engineer packet
   python3 -m permitkit revise revise.json [--out DIR]   fixes drawn over a sheet the kit did not draw
+  python3 -m permitkit patch --before a.json --after b.json --set plans.pdf   a 3D change on someone else's sheets
+  python3 -m permitkit retag patch/revise.json --part ID --old W1 --new W3 --row 4 --set "3'-0\"=4'-0\""
+  python3 -m permitkit history save|note|model|status|compare|restore|check project.json   versions of the set
+  python3 -m permitkit model3d export|import|update project.json ...   plans and the CrossBeam 3D in step
   python3 -m permitkit api [module ...]       every drawing call, with its signature
   python3 -m permitkit modules                which optional modules are installed (optional.py)
 
@@ -23,6 +27,7 @@ Run with PYTHONPATH set to the skill's scripts folder.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -250,6 +255,225 @@ def cmd_revise(a) -> int:
     return 0
 
 
+def cmd_patch(a) -> int:
+    """Propose how a 3D change is drawn on a plan set the kit did not draw (patchset.py)."""
+    if not optional.installed("patch"):
+        return _missing("patch")
+    from . import patchset
+    try:
+        pages = _page_list(a.pages) if a.pages else None
+        got = patchset.draft(a.before, a.after, a.set, a.out, mode=a.mode or "", name=a.name or "", pages=pages,
+                             say=lambda s: print(s, file=sys.stderr))
+    except (patchset.PatchError, OSError, ValueError) as exc:
+        return _fail(str(exc))
+    print(json.dumps(dict({"ok": True}, **got), indent=1, ensure_ascii=False))
+    return 0
+
+
+def cmd_retag(a) -> int:
+    """Give a changed opening its own tag and schedule row in revise.json (retag.py)."""
+    if not optional.installed("patch"):
+        return _missing("patch")
+    from . import patchset, retag
+    try:
+        words = dict(w.split("=", 1) for w in a.set or ())
+        got = retag.retag(a.spec, a.part, a.old, a.new or "", a.row, words)
+    except (patchset.PatchError, OSError, ValueError) as exc:
+        return _fail(str(exc))
+    print(json.dumps({"ok": True, **got}, indent=1, ensure_ascii=False))
+    return 0
+
+
+def _page_list(text: str) -> list:
+    """1-3,7 as [1, 2, 3, 7]."""
+    out = []
+    for part in text.split(","):
+        lo, _, hi = part.partition("-")
+        out += range(int(lo), int(hi or lo) + 1)
+    return sorted(set(out))
+
+
+def cmd_history(a) -> int:
+    """Versions of the set, the notes behind them and the 3D built from them (history.py)."""
+    from . import history
+    from .model import ProjectError
+    try:
+        rep = a.run(history, a)
+    except ProjectError as exc:
+        print(json.dumps({"ok": False, "errors": exc.errors}, indent=1, ensure_ascii=False))
+        return 1
+    print(json.dumps({"ok": True, **rep}, indent=1, ensure_ascii=False))
+    return 0 if rep.get("ok", True) else 1
+
+
+# ---- model3d (link3d.py): plans and the CrossBeam 3D model in step
+def cmd_model3d(a) -> int:
+    """The 3D from project.json, a changed 3D back into project.json, or new plans under an edited 3D."""
+    from . import link3d
+    from .model import ProjectError
+    try:
+        rep = a.run(link3d, a)
+    except ProjectError as exc:
+        print(json.dumps({"ok": False, "errors": exc.errors}, indent=1, ensure_ascii=False))
+        return 1
+    except (link3d.LinkError, OSError, ValueError, KeyError) as exc:
+        return _fail(str(exc))
+    print(json.dumps({"ok": True, **rep}, indent=1, ensure_ascii=False))
+    return 0
+
+
+def _read_json(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _write_json(path, data):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
+
+
+def _model3d_export(link3d, a) -> dict:
+    from .model import Project
+    p = Project.load(a.project)
+    if p.errors:
+        raise link3d.LinkError("; ".join(e["msg"] for e in p.errors))
+    model, left_out = link3d.export(p)
+    out = a.out or os.path.join(p.dir, "model3d.json")
+    _write_json(out, model)
+    return {"out": out, "parts": {k: len(model[k]) for k in link3d.KINDS if model[k]}, "no_3d_part": left_out}
+
+
+def _model3d_import(link3d, a) -> dict:
+    from .model import Project
+    Project.load(a.project)                      # a project.json that does not load says so here
+    before, model = _read_json(a.project), _read_json(a.model)
+    stamp = hashlib.sha256(json.dumps(model, sort_keys=True).encode()).hexdigest()
+    if (before.get("model3d") or {}).get("read") == stamp:
+        raise link3d.LinkError("project.json already has the changes of this 3D, and this 3D does not have the edits that "
+                               "came back. Save those edits to the 3D and use the new 3D, or go back to the project.json "
+                               "from before that import")
+    data, edits, rep = link3d.read_back(before, model, a.on_plans, a.guesses, _model3d_of(link3d, a.old) if a.old else None)
+    if rep.get("kept_as_existing"):
+        rep["sheets_to_point"] = link3d.old_names(data, os.path.dirname(os.path.abspath(a.project)), rep["kept_as_existing"])
+    if a.apply:
+        data["model3d"].pop("read", None)
+        if edits:                                # until these are saved, reading the same 3D again would undo them
+            data["model3d"]["read"] = stamp
+        _write_json(a.project, data)
+    if a.edits:
+        _write_json(a.edits, edits)
+    return {"applied": a.apply, **rep, "edits": a.edits or edits}
+
+
+def _model3d_of(link3d, path) -> dict:
+    """The 3D of a project.json, or a model file as it is."""
+    from .model import Project
+    data = _read_json(path)
+    return link3d.export(Project.load(path))[0] if "values" in data else data
+
+
+def _model3d_update(link3d, a) -> dict:
+    edited = _read_json(a.model)
+    edits, rep = link3d.merge(_model3d_of(link3d, a.old), _model3d_of(link3d, a.project), edited)
+    if a.edits:
+        _write_json(a.edits, edits)
+    return {**rep, "in_a_wall": link3d.in_the_way(link3d.apply_edits(edited, edits), edited),
+            "edits": a.edits or edits}
+
+
+def _model3d_parser(sub) -> None:
+    m = sub.add_parser("model3d", help="keep the plans and the CrossBeam 3D in step (references/plans-and-3d.md)")
+    acts = m.add_subparsers(dest="action", required=True)
+
+    def act(name, text, run):
+        p = acts.add_parser(name, help=text)
+        p.add_argument("project")
+        p.set_defaults(fn=cmd_model3d, run=run)
+        return p
+
+    p = act("export", "write the CrossBeam model of project.json", _model3d_export)
+    p.add_argument("--out", help="the model file (default model3d.json beside project.json)")
+    p = act("import", "bring a changed 3D into project.json (dry run unless --apply)", _model3d_import)
+    p.add_argument("model", help="the 3D model now, as JSON")
+    p.add_argument("--guesses", choices=["house", "build"],
+                   help="the owner's answer about ASSUMED sizes: how the house is, or something to build")
+    p.add_argument("--on-plans", nargs="+", default=[], metavar="ID", help="new boxes that belong on the plans")
+    p.add_argument("--old", metavar="FILE", help="when the plans changed too: the project.json that the 3D last matched")
+    p.add_argument("--apply", action="store_true", help="write project.json")
+    p.add_argument("--edits", metavar="FILE", help="write the edits for the 3D to this file")
+    p = act("update", "edits that bring a changed 3D onto new plans", _model3d_update)
+    p.add_argument("model", help="the 3D model now, as JSON")
+    p.add_argument("--old", required=True, metavar="FILE",
+                   help="the project.json (or the exported model) that the 3D was last in step with")
+    p.add_argument("--edits", metavar="FILE", help="write the edits for the 3D to this file")
+
+
+def _history_parser(sub) -> None:
+    h = sub.add_parser("history", help="versions of the set, the notes behind them, the 3D built from them")
+    acts = h.add_subparsers(dest="action", required=True)
+
+    def act(name, text, run):
+        p = acts.add_parser(name, help=text)
+        p.add_argument("project")
+        p.set_defaults(fn=cmd_history, run=run)
+        return p
+
+    def note_numbers(p, text):
+        p.add_argument("--notes", nargs="+", default=[], metavar="N", help=text)
+
+    def dated(p):
+        p.add_argument("--date", help="YYYY-MM-DD (default today)")
+
+    p = act("note", "add a note, or change one with --id", lambda m, a: m.note(
+        a.project, a.text, a.by, a.sheets, a.about, a.seen_on, a.id, a.close, a.date))
+    p.add_argument("--text", help="the note, in the words of the person who gave it")
+    p.add_argument("--by", help="who gave it (default OWNER)")
+    p.add_argument("--sheets", nargs="+", metavar="A-2", help="the sheets it touches, or title-block")
+    p.add_argument("--about", choices=["plans", "3d"], help="3d: only the 3D is wrong, the plans are right")
+    p.add_argument("--seen-on", type=int, metavar="N", help="the 3D it was seen on")
+    p.add_argument("--id", type=int, metavar="N", help="change this note instead of adding one")
+    p.add_argument("--close", metavar="WHY", help="with --id: close it without a drawing change")
+    dated(p)
+    p = act("save", "save the current build as the next version", lambda m, a: m.save(
+        a.project, a.summary, _numbers(a.notes, every=True), a.build, a.date))
+    p.add_argument("--summary", required=True, help="one line the owner will recognize")
+    note_numbers(p, "the notes this version answers, or all")
+    p.add_argument("--build", help="build folder (default ./build beside project.json)")
+    dated(p)
+    p = act("model", "record a 3D model and the version it was built from", lambda m, a: m.model(
+        a.project, a.version, a.file, a.project_id, a.job, _numbers(a.notes), a.date))
+    p.add_argument("--version", type=int, help="the version it was built from (default the last)")
+    p.add_argument("--file", help="the model file, to keep a copy")
+    p.add_argument("--project-id", help="the CrossBeam project that holds it")
+    p.add_argument("--job", help="the CrossBeam build job")
+    note_numbers(p, "the 3D-only notes it fixes")
+    dated(p)
+    p = act("status", "what changed since the last version, open notes, stale 3D",
+            lambda m, a: m.status(a.project, a.build))
+    p.add_argument("--build", help="build folder (default ./build beside project.json)")
+    p = act("compare", "the sheets and words that changed between two versions",
+            lambda m, a: m.compare(a.project, a.older, a.newer))
+    p.add_argument("older", type=int)
+    p.add_argument("newer", type=int, nargs="?", help="default the last version")
+    p = act("restore", "copy an old version's source and set into a new folder",
+            lambda m, a: m.restore(a.project, a.version, a.out))
+    p.add_argument("version", type=int)
+    p.add_argument("--out", help="a new folder inside the project folder (default restored-v<N>)")
+    act("check", "every saved file is still what was saved", lambda m, a: m.check(a.project))
+
+
+def _numbers(words, every: bool = False):
+    """--notes 3 4, or --notes all."""
+    if every and words == ["all"]:
+        return "all"
+    from .history import HistoryError
+    if not all(w.isdigit() for w in words):
+        raise HistoryError(f"--notes takes note numbers{' or all' if every else ''}, not {' '.join(words)}")
+    return [int(w) for w in words]
+
+
 def _fail(msg: str) -> int:
     print(json.dumps({"ok": False, "msg": msg}))
     return 1
@@ -260,7 +484,7 @@ def _missing(name: str) -> int:
 
 
 def cmd_modules(a) -> int:
-    """Which optional modules (energy, structural, 3D) this copy has, and which copies include the rest."""
+    """Which optional modules (energy, structural, 3D, patch) this copy has, and which copies include the rest."""
     print(json.dumps(optional.report(), indent=1))
     return 0
 
@@ -437,6 +661,8 @@ API_SECTIONS = (
     ("arch: walls, openings, stairs, elevation symbols, electrical", "arch", None),
     ("arch.Wall openings", "arch:Wall", ("door", "window", "slider", "bypass", "bifold", "cased", "infill",
                                          "overhead", "cut", "pt")),
+    ("model3d: plans and elevations drawn from model3d in project.json", "model3d",
+     ("walls", "wall_dims", "elevation", "box", "wall_openings", "elements", "num")),
     ("fixtures: plumbing, kitchen, appliances", "fixtures", None),
     ("annot: dimensions, leaders, keynotes, bubbles, clouds", "annot", None),
     ("symbols: opening, room, elevation, grid and level symbols", "symbols", None),
@@ -636,6 +862,25 @@ def main(argv=None) -> int:
     rv.add_argument("spec", help="revise.json (references/revise-sheets.md)")
     rv.add_argument("--out", help="output folder inside the revise.json folder (default revised/)")
     rv.set_defaults(fn=cmd_revise)
+    pt = sub.add_parser("patch", help="propose how a 3D change is drawn on a plan set the kit did not draw")
+    pt.add_argument("--before", required=True, help="the 3D the plans show now (JSON)")
+    pt.add_argument("--after", required=True, help="the changed 3D (JSON)")
+    pt.add_argument("--set", required=True, help="the person's plan set PDF; it is only read")
+    pt.add_argument("--out", default="patch", help="folder for revise.json (default patch/)")
+    pt.add_argument("--mode", choices=("first_submittal", "resubmittal"), help="which round this is (ask the person)")
+    pt.add_argument("--name", help="short file-safe name for the new set")
+    pt.add_argument("--pages", help="only these pages, such as 1-12,30")
+    pt.set_defaults(fn=cmd_patch)
+    tg = sub.add_parser("retag", help="in patch's revise.json, give a changed window or door its own tag and schedule row")
+    tg.add_argument("spec", help="the revise.json that patch wrote")
+    tg.add_argument("--part", required=True, help="the opening's id in the 3D")
+    tg.add_argument("--old", required=True, help="the tag as the sheets print it")
+    tg.add_argument("--new", help="its new tag; leave out to change the old tag's own schedule row")
+    tg.add_argument("--row", type=int, help="the page with the schedule")
+    tg.add_argument("--set", action="append", metavar="OLD=NEW", help="a word that differs in the schedule row; repeat for more")
+    tg.set_defaults(fn=cmd_retag)
+    _history_parser(sub)
+    _model3d_parser(sub)
     api = sub.add_parser("api", help="print every drawing call with its signature, from the code")
     api.add_argument("module", nargs="*", help="limit to these modules, e.g. fixtures site section")
     api.set_defaults(fn=cmd_api)

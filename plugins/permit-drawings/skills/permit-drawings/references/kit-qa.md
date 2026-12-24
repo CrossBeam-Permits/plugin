@@ -29,6 +29,7 @@ It prints `pass`, each check's status, the counts, `failed` (the detail lines of
 | `field_verify`, `claims` | Give every ASSUMED value an FV tag listed in `field_verify`; never state compliance on an unverified value. |
 | `chain_closure` | The chain's segments must add up to its total: fix the Values. |
 | `internal_refs` | Print the work, not the workflow: no file names, `permitkit`, tool names or log ids on a sheet. |
+| `openings_drawn` | A new door or window is in `openings` and on no plan or elevation. Draw and tag it; `model3d.walls` and `model3d.elevation` draw every one in the file (`plans-and-3d.md`). A WARN names an existing one that is on no drawing, or a view that shows part of a wall's openings. |
 | `stale`, `stale_outputs` | Rebuild; QA ran on old outputs. |
 | `line_weights` | Give every geometry call a pen: `cut` for what the cut passes through, `beyond` or `object` for what is seen, `fine` for detail. Never one width for everything. |
 | `hatching` | Hatch each cut material (`hatch.layers` for a floor or wall build-up, `hatch.fill`, `hatch.rect`) or poche the cut walls, and add a `"hatch:<material>"` legend row for each material. If nothing in the view is cut, draw it with `profile` and `beyond`. |

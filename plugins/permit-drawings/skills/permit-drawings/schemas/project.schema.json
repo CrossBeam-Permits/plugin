@@ -483,6 +483,7 @@
         "sun": {"type": "object", "additionalProperties": false,
                 "properties": {"azimuth": {"type": "number"}, "altitude": {"type": "number"}}},
         "elements": {"type": "array", "items": {"$ref": "#/$defs/Element3D"}},
+        "read": {"type": "string", "description": "Written by `permitkit model3d import --apply`: sha256 of the CrossBeam 3D whose changes this file holds."},
         "cameras": {"type": "array", "items": {"$ref": "#/$defs/Camera3D"}},
         "note": {"type": "string"}
       }

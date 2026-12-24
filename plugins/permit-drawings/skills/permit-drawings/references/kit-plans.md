@@ -1,6 +1,6 @@
 # Card: floor plans
 
-Existing, demolition and proposed plans, with fixtures, electrical and the door and window schedule. Signatures: `python3 -m permitkit api arch fixtures annot symbols`. Pattern: `examples/garage-adu/sheets/a2_existing.py` and `a3_proposed.py`.
+Existing, demolition and proposed plans, with fixtures, electrical and the door and window schedule. Signatures: `python3 -m permitkit api model3d arch fixtures annot symbols`. Pattern: `examples/garage-adu/sheets/a2_existing.py` and `a3_proposed.py`.
 
 ## What plan reviewers send back
 
@@ -16,6 +16,8 @@ Existing, demolition and proposed plans, with fixtures, electrical and the door 
 The kit checks the last three mechanically; the rest are your judgment against the scope and the stage 2 answers.
 
 ## Walls and openings (`arch`)
+
+When `project.json` has a `model3d` block, `model3d.walls(v)` draws every wall, door, window and tag in it, and `model3d.wall_dims` one closed dimension string per wall. A sheet that names each opening by hand misses the one added later (`plans-and-3d.md` section 3). Use the calls below for what the block does not hold.
 
 - `Shell(v, x0, y0, x1, y1, t={...})`: a rectangular room measured to interior faces; `.N .S .E .W` are its walls. On a Shell, N and S walls start at the west face, E and W walls at the south face.
 - `Wall(v, start, along, length, t, body, action=...)`: a straight wall by its finished face. `action` is `existing`, `new`, `demo` or `relocate`, the same values as `action` in `project.json`.

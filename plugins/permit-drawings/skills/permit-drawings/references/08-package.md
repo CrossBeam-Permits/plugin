@@ -98,7 +98,7 @@ Skip this section when a city plugin is the filing step. Go to section 7.
 3. Show the owner the draft and the manifest.
 4. Ask for fresh approval: "Send these <n> files to <recipient> now?" Name each file.
 5. Send only after a clear yes. If the owner sends it, record that.
-6. Record the send in `logs/city.md`: date, channel, recipient, files, hashes.
+6. Record the send in `logs/city.md`: date, channel, recipient, files, hashes, and the saved version of the set (`versions.md`).
 7. Copy the sent files to `package/round-0/sent/`. Never change them.
 
 ## 7. Hand off to the city plugin

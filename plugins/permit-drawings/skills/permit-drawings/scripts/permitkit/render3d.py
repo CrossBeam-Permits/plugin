@@ -37,6 +37,7 @@ from . import textmetrics as tm
 from .display import GREY, INK, INK2, WHITE, LayoutError, poly_segments, rect_segments, rgb, text_box
 from .model import PrintRefused, Value
 from .model import fv_text
+from .model3d import MATERIALS         # project.json model3d.materials adds to or overrides these
 from .notes import Txt, fill, tags_for, value_text
 from .tables import rule as rule_entry
 from .units import UnitError, convert
@@ -97,35 +98,6 @@ COMPASS = {"N": (0.0, 1.0, 0.0), "S": (0.0, -1.0, 0.0), "E": (1.0, 0.0, 0.0), "W
 
 EPS = 1e-4                 # plane tolerance, inches
 NEAR = 3.0                 # perspective near plane, inches in front of the eye
-
-# ------------------------------------------------------------------ materials
-
-#: Default materials: name -> (hex colour, swatch label). project.json
-#: model3d.materials adds to or overrides these.
-MATERIALS = {
-    "stucco": ("#e6dcc6", "STUCCO"),
-    "siding": ("#d8d1bf", "SIDING"),
-    "trim": ("#f6f4ee", "TRIM, WHITE"),
-    "roof": ("#5d646d", "ROOFING"),
-    "glass": ("#9dc1d6", "GLASS"),
-    "door": ("#7a5236", "DOOR"),
-    "concrete": ("#cdc8bd", "CONCRETE"),
-    "grass": ("#b7c99c", "LAWN"),
-    "ground": ("#ddd6c5", "GRADE"),
-    "wood_floor": ("#c9a06c", "WOOD FLOOR"),
-    "tile": ("#dcd8cf", "TILE"),
-    "drywall": ("#f1ede4", "PAINTED GYPSUM BOARD"),
-    "ceiling": ("#f7f5ef", "CEILING, PAINTED"),
-    "cabinet": ("#efe5cb", "CABINETS"),
-    "counter": ("#e4e2dd", "COUNTERTOP"),
-    "steel": ("#c4c8cc", "STAINLESS STEEL"),
-    "appliance": ("#d3d6d9", "APPLIANCE"),
-    "dark": ("#3b3e42", "DARK METAL"),
-    "wood": ("#b27e4f", "WOOD"),
-    "fixture": ("#f6f6f2", "FIXTURE, WHITE"),
-    "plate": ("#f8f8f4", "DEVICE PLATE"),
-    "cut": ("#6f6f6f", "CUT WALL"),
-}
 
 FIT_PAD = 0.06   # share of a fitted axon frame left around the fit elements
 FRAME_W = 1.75  # schematic window/door frame width, in.; a drawing size only
@@ -1909,60 +1881,3 @@ def status_legend(panel, size: float = 7.5, swatch: float = 0.45):
                      dash=DASH[ASSUMED])
         panel._t(x + sw + 10, ymid - size * 0.35, label, size=size, role="legend")
         panel.y -= rh
-
-
-# ------------------------------------------------------------------ validation (called by model.py)
-
-
-_REQUIRED = {"box": ("x", "y", "z", "w", "d", "h"), "slab": ("x0", "y0", "x1", "y1", "z", "t"),
-             "wall": ("x0", "y0", "x1", "y1", "t", "z", "h"),
-             "roof": ("x0", "y0", "x1", "y1", "z", "pitch", "overhang"),
-             "member": ("x0", "y0", "z0", "x1", "y1", "z1", "w", "d"), "device": ("x", "y", "z")}
-
-
-def model3d_issues(project) -> list:
-    """(severity, code, where, message) for the model3d block."""
-    m = project.data.get("model3d")
-    if not m:
-        return []
-    out = []
-    names = set(MATERIALS) | set((m.get("materials") or {}).keys())
-    seen = set()
-    openings = {o["id"] for o in project.data.get("openings", [])}
-    for e in m.get("elements", []):
-        where = f"model3d.{e['id']}"
-        if e["id"] in seen:
-            out.append(("error", "model3d-duplicate", where, "element id appears more than once"))
-        seen.add(e["id"])
-        for f in _REQUIRED.get(e["kind"], ()):
-            if f not in e:
-                out.append(("error", "model3d-field", where, f"a {e['kind']} needs {f!r}"))
-        for f in ("material", "inner", "wall_material", "fascia_material"):
-            if e.get(f) and e[f] not in names:
-                out.append(("error", "model3d-material", where,
-                            f"material {e[f]!r} is not a default material or in model3d.materials"))
-        for o in e.get("openings", []):
-            if o.get("ref") and o["ref"] not in openings:
-                out.append(("error", "model3d-opening", where, f"opening ref {o['ref']!r} is not in openings"))
-            if not o.get("ref") and not o.get("id"):
-                out.append(("error", "model3d-opening", where, "an opening needs a ref or an id"))
-        a = e.get("assumed")
-        if a and a.get("fv") and a["fv"] not in project.fv:
-            out.append(("error", "unknown-fv", where, f"fv tag {a['fv']} is not in field_verify"))
-    cams = set()
-    for c in m.get("cameras", []):
-        where = f"model3d.cameras.{c['id']}"
-        if c["id"] in cams:
-            out.append(("error", "model3d-duplicate", where, "camera id appears more than once"))
-        cams.add(c["id"])
-        if c.get("type") == "perspective" and (not c.get("eye") or not c.get("target")):
-            out.append(("error", "model3d-camera", where, "a perspective camera needs eye and target"))
-        for h in c.get("hide", []):
-            if h not in seen:
-                out.append(("warning", "model3d-camera", where, f"hide names no element {h!r}"))
-        for h in c.get("fit", []):
-            if h not in seen:
-                out.append(("error", "model3d-camera", where, f"fit names no element {h!r}"))
-        if c.get("fit") and c.get("type") == "perspective":
-            out.append(("warning", "model3d-camera", where, "fit applies to axon cameras only"))
-    return out

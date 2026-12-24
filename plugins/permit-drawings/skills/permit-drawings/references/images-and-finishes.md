@@ -24,7 +24,7 @@ Every image is an entry in `images`. A sheet places it by `id`. The file sits in
 - `source_id` links the image to its `sources` entry (`photo-to-plans.md` section 1), when it has one.
 - `north_deg` and `site_px` are for an aerial only (section 4).
 
-Files: JPEG (baseline or progressive, 8-bit, gray, RGB or CMYK) and PNG (any color type and bit depth, with or without transparency). The kit refuses an interlaced PNG, an arithmetic or lossless JPEG, and any other format, and says how to re-save the file. A phone JPEG that is turned by its EXIF orientation prints upright. QA warns when an image prints below 100 dpi; supply a larger file.
+Files: JPEG (baseline or progressive, 8-bit, gray, RGB or CMYK) and PNG (any color type and bit depth, with or without transparency). The kit refuses an interlaced PNG, an arithmetic or lossless JPEG, and any other format, and says how to re-save the file. A phone JPEG that is turned by its EXIF orientation prints upright. The kit leaves the place, date, camera and thumbnail out of what it puts on a sheet; the file itself stays as it is. QA warns when an image prints below 100 dpi; supply a larger file.
 
 `validate` refuses a missing file, a path outside the project folder, a duplicate id and an unknown `source_id`.
 

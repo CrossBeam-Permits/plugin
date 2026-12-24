@@ -19,7 +19,9 @@ Names:
 - An opening's `wall` is the `id` of the wall item it sits in. When `walls` is not empty, `validate` warns if no wall has that `id`.
 - An opening's `type` is one of `door`, `window`, `slider`, `bifold`, `bypass`, `cased`, `dutch_door`, `pocket`, `overhead` (a garage door) and `skylight`. `symbols.opening_tag` (also `annot.opening_tag`) draws `window` and `skylight` as windows (hexagon) and the rest as doors (circle); `tag_shape` overrides. `Panel.opening_schedule` prints the tag, `desc` (or the action and `type`), `width`, `height`, `sill`, `head` and `note`.
 - An existing opening whose door leaf was removed is `type: "cased"` with `action: "existing"`. Say in `note` that the leaf is gone.
-- The sheet scripts draw the walls and openings. These lists record what the scripts draw, so a reader and `validate` can check the names.
+- An opening may say how it is drawn: `swing` (N, S, E or W) and `hinge` (`start` or `end`, along the wall's run) for a door; `operation` (`XO`, `OX`, `casement`, `fixed`, `single-hung`, `double-hung`) for a window.
+- With a `model3d` block, `model3d.walls` and `model3d.elevation` draw the walls and openings from the file (`plans-and-3d.md`). Without one, the sheet scripts draw them and these lists record what the scripts draw. QA `openings_drawn` checks that each opening is on a drawing.
+- A `rooms` item with `x0 y0 x1 y1` (its inside faces) also names the room in the CrossBeam 3D.
 
 Each geometry item may have an `action`:
 
