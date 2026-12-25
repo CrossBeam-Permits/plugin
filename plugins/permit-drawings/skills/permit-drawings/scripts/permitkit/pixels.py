@@ -47,7 +47,7 @@ class Straight:
         return min(p[0] for p in ps), min(p[1] for p in ps), max(p[0] for p in ps), max(p[1] for p in ps)
 
 
-def _around_mid(turn, b) -> tuple:
+def around_mid(turn, b) -> tuple:
     """The box moved with its middle, its size kept."""
     x, y = turn(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))
     hw, hh = (b[2] - b[0]) / 2, (b[3] - b[1]) / 2
@@ -72,12 +72,12 @@ class Scan:
     def ink(self, box, along: str, pad: float = 2.2, most: float = 40.0):
         """The box around the letters at `box`, followed past its sides (not past its ends `along` the line) for as
         long as the next ink is within `pad`. None when nothing is printed there."""
-        got = self._dark_in(box)
+        got = self.dark_in(box)
         while got:
             i = 1 if along == "across" else 0
             wide = [v - pad if n < 2 else v + pad for n, v in enumerate(got)]
             wide[1 - i], wide[3 - i] = box[1 - i], box[3 - i]
-            more = self._dark_in(wide)
+            more = self.dark_in(wide)
             if more == got:
                 return got
             got = more
@@ -93,17 +93,41 @@ class Scan:
 
         def dark(i, j):
             (x0, x1), (y0, y1) = side(x, i), side(y, j)
-            return self._dark_in((x0, y0, x1, y1))
+            return self.dark_in((x0, y0, x1, y1))
         return bool(dark(1, 1) and dark(-1, -1) or dark(1, -1) and dark(-1, 1))
 
-    def _dark_in(self, box):
-        x0, y0, x1, y1 = (int(round(v / self.k)) for v in _around_mid(self.straight.back, box))
+    def dark_in(self, box):
+        """The box around the ink inside `box`, or None when that is bare paper."""
+        x0, y0, x1, y1 = (int(round(v / self.k)) for v in around_mid(self.straight.back, box))
         rows = [(y, self.dark[y * self.w + x0:y * self.w + x1]) for y in range(max(y0, 0), min(y1, self.h))]
         rows = [(y, r) for y, r in rows if b"\x01" in r]
         if not rows:
             return None
         a, b = min(r.index(b"\x01") for _, r in rows), max(r.rindex(b"\x01") for _, r in rows) + 1
-        return _around_mid(self.straight.to, tuple(v * self.k for v in (x0 + a, rows[0][0], x0 + b, rows[-1][0] + 1)))
+        return around_mid(self.straight.to, tuple(v * self.k for v in (x0 + a, rows[0][0], x0 + b, rows[-1][0] + 1)))
+
+
+    def letters(self, box, most: float):
+        """The box around the ink in `box` that is no higher than `most`: the letters of a tag, not the bubble around
+        them. Ink hangs together when its pixels touch; a speck of the scanner does not count."""
+        x0, y0, x1, y1 = (int(round(v / self.k)) for v in around_mid(self.straight.back, box))
+        left = {(x, y) for y in range(max(y0, 0), min(y1, self.h)) for x in range(max(x0, 0), min(x1, self.w)) if self.dark[y * self.w + x]}
+        found = []
+        while left:
+            blot, edge = [], [left.pop()]
+            while edge:
+                x, y = edge.pop()
+                blot.append((x, y))
+                near = {(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)} & left
+                left -= near
+                edge += near
+            ys = [y for _, y in blot]
+            if len(blot) > 2 and (max(ys) + 1 - min(ys)) * self.k <= most:
+                found += blot
+        if not found:
+            return None
+        xs, ys = zip(*found)
+        return around_mid(self.straight.to, tuple(v * self.k for v in (min(xs), min(ys), max(xs) + 1, max(ys) + 1)))
 
 
 def gray(pdf_path: str, page: int, dpi: int = DPI):

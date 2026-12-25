@@ -3,16 +3,27 @@
 A redraw is a list of plain moves in sheet points, top left origin (revise.json gives 0-1 fractions):
 
     wipes    [{"box": box, "paper": [r, g, b]}]   in a picture: `box` becomes bare paper, 0-1 colors (white when left out)
-    pieces   [{"from": box, "to": box}]    what is inside `from` lands on `to`, moved or stretched. `keep`: the boxes of marks in it that stay.
+    pieces   [{"from": box, "to": box}]    what is inside `from` lands on `to`, moved or stretched. `tip`: it is the end of a wall.
+             `keep`: the boxes of marks in it that stay,
+             also in cuts, fills and copies: a grid line or a fire line that runs on through a wall
              `slant`: a line that ends in it follows with that end, also one that then points another way: the cross in a shower
-    cuts     [{"box": box, "within": box}] lines are cut away inside `box` (only marks that lie in `within`)
+    cuts     [{"box": box, "within": box}] lines are cut away inside `box` (only marks that lie in `within`).
+             `run`: "level" or "up", the way a wall runs: only lines between its two sides, so what crosses the wall stays.
+             "in": only lines that lie wholly inside
     fills    [{"box": box, "from": box, "within": box}]   `box` is filled with a copy of the lines at `from`
+             `slant`: only its slanted lines, the hatch
+    adds     [{"lines": [line], "like": line}]   new lines [x0, y0, x1, y1], in the pen of the sheet's own line at `like`
+    drops    [{"box": box}]                what lies wholly inside is taken out: a door's swing, a tag's bubble
+    copies   [{"from": box, "to": box}]    what lies wholly inside `from` is drawn once more at `to`, stretched when that is wider
     words    [{"box": box, "old": "4'-6\\"", "new": "5'-0\\"", "by": [dx, dy]}]
     rows     [{"from": box, "to": box, "words": {"B": "E"}}]   a schedule row, drawn again with other words
 
 Lines are moved by their ends: an end inside a piece moves, an end outside stays, so a wall slides and the walls
 that meet it follow, in the architect's own pens. A picture (a scan, a rendered elevation) is cut and slid
 instead. A word is set again in the sheet's own font, so the old number is gone from the file.
+
+A place in cuts, fills, drops and copies can stand at an angle: `corners` [x0, y0, x1, y1, x2, y2, x3, y3], and
+`from_corners` for what is copied from. `trim`: a fill stops at the sides of these corners. The first side runs along the wall. `box`, `from` and `to` are then around them.
 
 `redraw(sheet, plan)` answers the changed page and what it did: marks moved, words changed, words its font has
 no letters for (revise prints those itself), and every mark that would change outside the boxes given.
@@ -21,6 +32,7 @@ from __future__ import annotations
 
 import math
 from collections import Counter
+from dataclasses import replace
 
 from .pdfmarks import Sheet, paper_bytes, path_bytes, segment_bytes, show_bytes, tile_bytes
 
@@ -31,7 +43,31 @@ _CURVES = (b"c", b"v", b"y")
 
 
 def inside(p, b) -> bool:
+    if len(b) == 8:
+        return all(d >= -EPS for d in _depths(p, b))
     return b[0] - EPS <= p[0] <= b[2] + EPS and b[1] - EPS <= p[1] <= b[3] + EPS
+
+
+def _depths(p, b) -> list:
+    """How far a point lies inside each side of a place given by its four corners."""
+    q = list(zip(b[::2], b[1::2]))
+    turn = 1 if sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(q, q[1:] + q[:1])) > 0 else -1
+    return [turn * ((x1 - x0) * (p[1] - y0) - (y1 - y0) * (p[0] - x0)) / max(math.dist((x0, y0), (x1, y1)), 1e-9)
+            for (x0, y0), (x1, y1) in zip(q, q[1:] + q[:1])]
+
+
+def corners(d, name="corners"):
+    """A cut's, a fill's or a copy's place at an angle, as the box's own corners when it has none."""
+    b = d.get(name) or d[{"corners": "to" if "to" in d else "box", "from_corners": "from"}[name]]
+    return tuple(b) if len(b) == 8 else (b[0], b[1], b[2], b[1], b[2], b[3], b[0], b[3])
+
+
+def turned_to(p, a, b) -> tuple:
+    """The point that lies in the corners b as p lies in the corners a."""
+    ux, uy, vx, vy = a[2] - a[0], a[3] - a[1], a[6] - a[0], a[7] - a[1]
+    x, y, area = p[0] - a[0], p[1] - a[1], ux * vy - uy * vx
+    u, v = (x * vy - y * vx) / area, (ux * y - uy * x) / area
+    return tuple(b[k] + u * (b[2 + k] - b[k]) + v * (b[6 + k] - b[k]) for k in (0, 1))
 
 
 def grown(b, by) -> tuple:
@@ -46,6 +82,13 @@ def clip(line, b):
     """The part of (x0, y0, x1, y1) inside the box as (start, end) shares of the line, or None."""
     x0, y0, x1, y1 = line
     a, z = 0.0, 1.0
+    if len(b) == 8:
+        for d0, d1 in zip(_depths((x0, y0), b), _depths((x1, y1), b)):
+            if d0 < 0 and d1 < 0:
+                return None
+            if (d0 < 0) != (d1 < 0):
+                a, z = (max(a, d0 / (d0 - d1)), z) if d0 < 0 else (a, min(z, d0 / (d0 - d1)))
+        return (a, z) if z - a > 1e-6 else None
     for d, lo, hi, v in ((x1 - x0, b[0], b[2], x0), (y1 - y0, b[1], b[3], y0)):
         if abs(d) < 1e-9:
             if not lo <= v <= hi:
@@ -54,6 +97,17 @@ def clip(line, b):
             s, e = sorted(((lo - v) / d, (hi - v) / d))
             a, z = max(a, s), min(z, e)
     return (a, z) if z - a > 1e-6 else None
+
+
+def merged(boxes, by=0.0) -> list:
+    """The boxes, with those that touch within `by` taken together."""
+    out: list = []
+    for b in boxes:
+        while (hit := next((o for o in out if overlap(grown(o, by), b)), None)):
+            out.remove(hit)
+            b = min(b[0], hit[0]), min(b[1], hit[1]), max(b[2], hit[2]), max(b[3], hit[3])
+        out.append(b)
+    return out
 
 
 def _at(line, t):
@@ -68,7 +122,7 @@ def outside(lines, b) -> list:
         if c is None:
             out.append(ln)
             continue
-        least = 0.3 / max(math.dist(ln[:2], ln[2:]), 1e-9)      # a shorter rest prints as a dot
+        least = 1.0 / max(math.dist(ln[:2], ln[2:]), 1e-9)      # a shorter rest prints as a dot
         if c[0] > least:
             out.append((*ln[:2], *_at(ln, c[0])))
         if c[1] < 1 - least:
@@ -85,11 +139,13 @@ class _Piece:
         self.whole = bool(d.get("whole"))                   # takes only what lies wholly inside: a tick, a tag's bubble
         self.keep = [tuple(b) for b in d.get("keep") or ()]  # marks in it, by their boxes, that belong to something else
         self.slant = bool(d.get("slant"))
+        self.tip = bool(d.get("tip"))                       # the end of a wall: another wall's end may lie on the same corner
         self.even = abs(self.sx - self.sy) < 1e-6           # grows both ways alike, so an arc stays an arc
+        self.turn = (corners(d, "from_corners"), corners(d)) if d.get("corners") else None
 
     def takes(self, mark) -> bool:
         return (self.pens is None or any(_near_color(mark.pen[0], c) for c in self.pens)) and \
-            not any(all(abs(p - q) < 0.1 for p, q in zip(mark.box, b)) for b in self.keep)
+            not _one_of(mark, self.keep)
 
     def put(self, p):
         return self.b[0] + (p[0] - self.a[0]) * self.sx, self.b[1] + (p[1] - self.a[1]) * self.sy
@@ -97,6 +153,15 @@ class _Piece:
     def shift(self, p):
         q = self.put(p)
         return q[0] - p[0], q[1] - p[1]
+
+
+def _one_of(mark, boxes) -> bool:
+    return any(all(abs(p - q) < 0.1 for p, q in zip(mark.box, b)) for b in boxes or ())
+
+
+def _in(mark, part) -> bool:
+    """A cut or a fill reaches this mark: it lies in `within` and is none of `keep`."""
+    return not _one_of(mark, part.get("keep")) and (part.get("within") is None or all(inside(q, grown(part["within"], 0.3)) for q in mark.pts))
 
 
 def gray(color) -> float | None:
@@ -143,6 +208,8 @@ def _moved(mark, pieces, stays=None) -> list:
             continue
         # the first piece that has any of it says: a line that ends in two jambs is theirs, not their wall's
         first = next((p for p in mine if (all if p.whole else any)(inside(q, p.a) for q in run)), None)
+        if first and first.tip:         # at a corner where two walls get shorter, each takes its own end line
+            first = next((p for p in mine if p.tip and all(inside(q, p.a) for q in run)), first)
         whole = first if first and all(inside(q, first.a) for q in run) else None
         if whole is not None:
             if whole.even:
@@ -158,6 +225,9 @@ def _moved(mark, pieces, stays=None) -> list:
             continue                    # a bubble or an arc half in the box is not part of what moves
         for i in range(a, b):
             piece = next((p for p in mine if not p.whole and inside(mark.pts[i], p.a)), None)
+            if piece is not None and piece.tip and len(run) == 2:       # and each wall's face goes along itself
+                other = run[1 - (i - a)]
+                piece = next((p for p in mine if p.tip and inside(mark.pts[i], p.a) and not _bent((mark.pts[i], other), (p.put(mark.pts[i]), other))), piece)
             if piece is not None:
                 pts[i] = piece.put(mark.pts[i])
         if any(_bent(run[i:i + 2], pts[a + i:a + i + 2]) for i in range(len(run) - 1)):
@@ -216,7 +286,8 @@ def redraw(sheet: Sheet, plan: dict) -> tuple:
     """(the changed page, what was done). `plan` holds pieces, cuts, fills, words, rows and the `boxes` they may touch."""
     pieces = [_Piece(d) for d in plan.get("pieces", ()) if not d.get("picture")]
     cuts, fills, rows = plan.get("cuts", ()), plan.get("fills", ()), plan.get("rows", ())
-    done = {"moved": 0, "cut": 0, "filled": 0, "words": [], "typed": [], "rows": 0, "pictures": 0, "missing": [], "outside": []}
+    adds, drops, copies = plan.get("adds", ()), plan.get("drops", ()), [_Piece(d) for d in plan.get("copies", ())]
+    done = {"moved": 0, "cut": 0, "filled": 0, "words": [], "typed": [], "rows": 0, "added": 0, "dropped": 0, "pictures": 0, "missing": [], "outside": []}
     edits: dict = {}
     words: dict = {}
     phrases = sheet.phrases()
@@ -256,9 +327,15 @@ def redraw(sheet: Sheet, plan: dict) -> tuple:
     # What closes a curve that stays (the back of a toilet's tank against the wall) stays with it too.
     held = {_near_point(q) for m in sheet.marks if m.kind == "line" for a, b, curved in _strokes(m)
             if curved and drawn[id(m)][a:b] == m.pts[a:b] for q in (m.pts[a], m.pts[b - 1])}
+    new_lines = _in_pens(sheet, adds, done)
     for mark in sheet.marks:
         if mark.kind in ("line", "fill"):
             pts = drawn[id(mark)]
+            again = b"\n".join(_copied(mark, copies))
+            if any(all(inside(q, d.get("corners") or d["box"]) for q in mark.pts) for d in drops):
+                edits[mark.where] = again or b"n"
+                done["dropped"] += 1
+                continue
             if pts != mark.pts and _tick_at(mark, stays) and not any(p.whole and p.takes(mark) and all(inside(q, p.a) for q in mark.pts) for p in pieces):
                 pts = mark.pts
             if pts != mark.pts and len(pts) == 2 and all(_near_point(q) in held for q in mark.pts):
@@ -276,24 +353,30 @@ def redraw(sheet: Sheet, plan: dict) -> tuple:
             elif straight and cuts:
                 kept = lines = mark.lines
                 for c in cuts:
-                    if c.get("within") is None or all(inside(q, grown(c["within"], 0.3)) for q in mark.pts):
-                        kept = outside(kept, c["box"])
+                    if _in(mark, c):
+                        kept = [ln for old in kept for ln in (outside([old], c.get("corners") or c["box"]) if _cuts(c, old) else [old])]
                 if kept != lines:
                     data = segment_bytes(mark, kept)
                     done["cut"] += 1
-            extra = []
+            extra = list(new_lines.get(id(mark), ()))
+            done["added"] += len(extra)
             if straight:
                 for f in fills:
-                    if f.get("within") is None or all(inside(q, grown(f["within"], 0.3)) for q in mark.pts):
-                        dx, dy = f["box"][0] - f["from"][0], f["box"][1] - f["from"][1]
+                    if _in(mark, f):
+                        a, b = corners(f, "from_corners"), corners(f)
                         for ln in mark.lines:
-                            c = clip(ln, f["from"])
+                            c = clip(ln, f["from"]) if not (f.get("slant") and _level(ln[:2], ln[2:])) else None
                             if c:
-                                (x0, y0), (x1, y1) = _at(ln, c[0]), _at(ln, c[1])
-                                extra.append((x0 + dx, y0 + dy, x1 + dx, y1 + dy))
+                                put = (*turned_to(_at(ln, c[0]), a, b), *turned_to(_at(ln, c[1]), a, b))
+                                c = clip(put, f["trim"]) if f.get("trim") else (0.0, 1.0)
+                                if c:
+                                    extra.append((*_at(put, c[0]), *_at(put, c[1])))
             if extra:
                 data = (data if data is not None else path_bytes(mark, mark.pts)) + b"\n" + segment_bytes(mark, extra)
-                done["filled"] += len(extra)
+                done["filled"] += len(extra) - len(new_lines.get(id(mark), ()))
+            if again:
+                data = (data if data is not None else path_bytes(mark, mark.pts)) + b"\n" + again
+                done["added"] += 1
             for r in rows:
                 if r.get("lines") and all(inside(q, r["from"]) for q in mark.pts):
                     dx, dy = r["to"][0] - r["from"][0], r["to"][1] - r["from"][1]
@@ -319,12 +402,68 @@ def redraw(sheet: Sheet, plan: dict) -> tuple:
 
     out = [(k, v) for k, v in edits.items() if k[0] != "copy"]
     for where, (show, changes) in words.items():
-        copies = edits.get(("copy", where), [])
-        if changes and copies:
-            done["missing"].append({"old": "a word that is both changed and copied", "found": 1})
-        out.append((where, show_bytes(show, copies, copy=True) if copies else show_bytes(show, changes)))
+        out.append((where, show_bytes(show, changes, edits.get(("copy", where), []))))
     done["outside"] = done["outside"][:20]
     return sheet.edited(out), done
+
+
+def _cuts(cut, line) -> bool:
+    """The cut takes this line: always, or with `run` only when it lies between the wall's two sides, faces and hatch."""
+    if not cut.get("run"):
+        return True
+    if cut["run"] == "in":
+        return inside(line[:2], cut["box"]) and inside(line[2:], cut["box"])
+    if cut.get("corners"):                                  # its first and third sides are the wall's faces
+        return all(d > -0.6 for q in (line[:2], line[2:]) for d in _depths(q, cut["corners"])[::2])
+    i = 1 if cut["run"] == "level" else 0
+    return all(cut["box"][i] - 0.6 <= line[k] <= cut["box"][i + 2] + 0.6 for k in (i, i + 2))
+
+
+def _in_pens(sheet, adds, done) -> dict:
+    """{id of a mark: the new lines it draws}: each list goes to the line that lies on its `like`."""
+    out: dict = {}
+    for a in adds:
+        x0, y0, x1, y1 = a["like"]
+        mid = (x0 + x1) / 2, (y0 + y1) / 2
+        apart = lambda p, q: math.dist(p, (x0, y0)) + math.dist(q, (x1, y1))
+        near = [(min(apart(ln[:2], ln[2:]), apart(ln[2:], ln[:2])), i) for i, m in enumerate(sheet.marks)
+                if m.kind == "line" and m.paint == b"S" and all(op in (b"m", b"l") for op, _ in m.path)
+                for ln in m.lines for c in (clip(ln, grown((*mid, *mid), 1.0)),) if c]
+        if not near:
+            done["missing"].append({"old": "a line to take the pen of", "found": 0})
+            continue
+        out.setdefault(id(sheet.marks[min(near)[1]]), []).extend(tuple(ln) for ln in a["lines"])
+    return out
+
+
+def _copied(mark, copies) -> list:
+    """The mark drawn once more by each copy that has all of it. A speck is a floor's pattern, no part of a window or door."""
+    if max(mark.box[2] - mark.box[0], mark.box[3] - mark.box[1]) < 0.8:
+        return []
+    out = []
+    for c in (c for c in copies if c.takes(mark) and all(inside(q, c.turn[0] if c.turn else c.a) for q in mark.pts)):
+        if c.turn:
+            one = _without_boxes(mark)
+            out.append(path_bytes(one, [turned_to(q, *c.turn) for q in one.pts]))
+        else:
+            out.append(path_bytes(mark, _moved(mark, [c])))
+    return out
+
+
+def _without_boxes(mark):
+    """The mark with each rectangle drawn as four lines, so that it can stand at an angle."""
+    path, pts, i = [], [], 0
+    for op, nums in mark.path:
+        n = 2 if op == b"re" else len(nums) // 2
+        own, i = mark.pts[i:i + n], i + n
+        if op == b"re":
+            (x0, y0), (x1, y1) = own
+            own = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+            path += [(b"m", [0, 0]), (b"l", [0, 0]), (b"l", [0, 0]), (b"l", [0, 0]), (b"h", [])]
+        else:
+            path.append((op, nums))
+        pts += own
+    return replace(mark, path=path, pts=pts)
 
 
 def _redraw_pictures(sheet, plan, edits, done) -> None:
@@ -333,7 +472,7 @@ def _redraw_pictures(sheet, plan, edits, done) -> None:
     pictures = [m for m in sheet.marks if m.kind == "picture" and m.text and min(m.box[2] - m.box[0], m.box[3] - m.box[1]) >= PICTURE]
     bare = lambda items: [(None, tuple(w["box"]), w.get("paper") or (1, 1, 1)) for w in items]
     jobs = bare(plan.get("wipes", ()))
-    jobs += [(tuple(f["from"]), tuple(f["box"]), None) for f in plan.get("fills", ())]
+    jobs += [(tuple(f["from"]), tuple(f["box"]), None) for f in plan.get("fills", ()) if not f.get("corners")]
     jobs += [(tuple(p["from"]), tuple(p["to"]), None) for p in plan.get("pieces", ())]
     jobs += bare(w for w in plan.get("words", ()) if w.get("size") and w.get("paper"))
     tilt = plan.get("tilt") or 0.0

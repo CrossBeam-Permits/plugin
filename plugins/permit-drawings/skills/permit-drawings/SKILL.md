@@ -2,7 +2,7 @@
 name: permit-drawings
 description: Turn rough sketches, tape measurements and phone photos into a complete building-permit drawing set, check it with CrossBeam until it passes, package it the way the city wants, and answer city plan-check corrections. Use when a homeowner, owner-builder or builder wants to draw their own permit plans; says "my contractor asked for drawings", "the city wants plans", "draw my floor plan for a permit", "turn my sketch into a plan set", "check my drawings with CrossBeam", or "the city sent plan-check comments". Also to fix sheets of an existing set from CrossBeam findings or City corrections ("fix my sheets", "fix cr-15 on A-5"). Also when someone starts from a room photo or a rendering (ChatGPT image, designer 3D view) and wants permit plans, wants an existing house drawn from photos or the plans in 3D, or already has drawings (hand sketch, other CAD, PDF) and asks "does my drawing meet code" before paying for a plan check. Needs the CrossBeam connector.
 metadata:
-  version: "0.21.0"
+  version: "0.27.0"
 ---
 
 # Permit drawings

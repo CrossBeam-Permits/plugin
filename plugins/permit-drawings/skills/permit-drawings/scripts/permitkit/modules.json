@@ -39,16 +39,20 @@
     },
     "patch": {
       "title": "A 3D change drawn on another architect's sheets",
-      "when": "a building was changed in 3D and its plan set was not drawn with this kit: the patch and retag commands, and revise on what they wrote (references/patch-sheets.md)",
+      "when": "a building was changed in 3D and its plan set was not drawn with this kit: the patch, retag and compare commands, and revise on what they wrote (references/patch-sheets.md)",
       "reference": "references/patch-sheets.md",
       "blocks": [],
       "files": [
         "scripts/permitkit/patch.py",
+        "scripts/permitkit/angled.py",
         "scripts/permitkit/beside.py",
+        "scripts/permitkit/built.py",
+        "scripts/permitkit/lost.py",
         "scripts/permitkit/patchset.py",
         "scripts/permitkit/place.py",
         "scripts/permitkit/pixels.py",
         "scripts/permitkit/redraw.py",
+        "scripts/permitkit/sizes.py",
         "scripts/permitkit/retag.py",
         "scripts/permitkit/pdfmarks.py"
       ]

@@ -320,6 +320,8 @@ def _fit(base, eff, want, allowed):
 
     ({value: inches to add}, parts that move along), or None.
     """
+    if any(v is None or base.get(n) is None for n, v in want.items()):       # a flat top that slopes now: no value holds that
+        return None
     delta = {n: v - base[n] for n, v in want.items()}
     first = [k for k in allowed if any(n in eff[k] for n in delta)]
     parts = {n[:2] for n in delta}
@@ -392,8 +394,7 @@ def _same_ids(plans, model):
     """Refuse a 3D whose parts have ids of their own, such as one built from a PDF: every part would read as new or gone."""
     ours, theirs = index(plans), index(model)
     if sum(k in theirs for k in ours) * 2 < len(ours):
-        raise LinkError("this 3D does not use the part ids in project.json, so its parts cannot be matched. "
-                        "Use a 3D that started from `permitkit model3d export`")
+        raise LinkError("this 3D does not use the part ids in project.json. Pair the two once: `permitkit model3d match`")
 
 
 class _ReadBack:
