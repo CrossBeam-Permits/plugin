@@ -93,10 +93,16 @@ def opening_span(wall, opening) -> tuple:
     return mid - opening["width"] / 2, mid + opening["width"] / 2
 
 
-def cut_walls(model, level) -> list:
-    """The straight walls a plan of this level cuts through."""
+def cut_walls(model, level, angled=False) -> list:
+    """The straight walls a plan of this level cuts through, or with `angled` the ones that stand at an angle."""
     y = next((lv["y"] for lv in model["levels"] if lv["id"] == level), 0) + CUT
-    return [w for w in model["walls"] if straight(w) and w["bottom"] <= y < max(w["top"], w.get("endTop") or w["top"])]
+    return [w for w in model["walls"] if (straight(w) is None) == angled and w["bottom"] <= y < max(w["top"], w.get("endTop") or w["top"])]
+
+
+def low_walls(model, level) -> list:
+    """The straight walls that stand on this level's floor and end under the plan's cut, such as a bar's."""
+    y = next((lv["y"] for lv in model["levels"] if lv["id"] == level), 0)
+    return [w for w in model["walls"] if straight(w) and w["bottom"] <= y + 0.5 and y + 0.5 < max(w["top"], w.get("endTop") or w["top"]) <= y + CUT]
 
 
 def plan_edges(model, level) -> list:
@@ -188,6 +194,7 @@ class Lines:
     """The sheet's upright and level lines, long enough to be an edge of the house."""
 
     def __init__(self, segments, slack=0.05):
+        self.all = segments
         up, level = [], []
         for x0, y0, x1, y1 in segments:
             if abs(x0 - x1) < slack and abs(y0 - y1) > 3:

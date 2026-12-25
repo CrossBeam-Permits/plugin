@@ -15,8 +15,9 @@ Read this when the project has a CrossBeam 3D model, or when someone wants to ch
 | nothing yet: make the 3D file | `permitkit model3d export project.json` | Send it with the plans (section 6). The file has the ids the other two commands need. |
 | the 3D | `permitkit model3d import project.json <3d.json> [--apply] [--out FILE] [--edits FILE]` | Without `--apply` it only reports. With it, `project.json` has the change. Build the sheets, then send the whole 3D (`--out`) with them (section 6), or save the edits to the 3D there is. |
 | the plans | `permitkit model3d update project.json <3d.json> --old <old project.json> [--out FILE] [--edits FILE]` | Send the whole 3D (`--out`) with the new plans (section 6), or save the edits to the 3D there is. `--old` is the `project.json` that the 3D last matched. |
+| nothing yet, and CrossBeam built the 3D from the PDF | `permitkit model3d match project.json <3d.json> [--first <original.json>] [--apply] [--out FILE] [--edits FILE]` | Once. After it, `import` and `update` work as above (section 7). |
 
-`<3d.json>` is the 3D as it is now, with everyone's changes. The edits are in the form `crossbeam_save_model` takes; send them with the version you read, so a newer save by someone else is never written over. Both commands work with a 3D whose parts have the ids in `project.json`. A 3D built from a PDF has ids of its own, and the commands refuse it.
+`<3d.json>` is the 3D as it is now, with everyone's changes. The edits are in the form `crossbeam_save_model` takes; send them with the version you read, so a newer save by someone else is never written over. Both commands work with a 3D whose parts have the ids in `project.json`. A 3D built from a PDF has ids of its own: pair it first (section 7).
 
 **Also for one window.** Do not type the new size into `project.json` by hand when `import` can bring it. The 3D measures to the middle of an opening in feet, the plans to its edge in inches, and `import` also finds what else moved along.
 
@@ -91,6 +92,30 @@ A set drawn from a `project.json` with a `model3d` block needs no build: CrossBe
 
 **The next version, when the project has a 3D.** Read that 3D (`crossbeam_export_model` with `include_json`). Bring it in step with the new plans: `import --apply --out` when the change was made in the 3D, `update --out` when it was made on the plans. Send that file as `model_upload_id`, with `project_id` and `model_base_sha256`, the sha256 of the 3D you read. Colors, furniture and yard stay. If someone saved the 3D in between, prepare says so and nothing starts: read it again. An `export` alone would lose what was added in the 3D.
 
+**When the project's 3D already shows the new plans** (it was changed there, the sheets are built from the import, and `model3d import` without `--apply` now lists no change and no question), you need not send a file: leave `model_upload_id` out and send `matches_3d_sha256`, the sha256 of the 3D you read, with `project_id` and `new_3d: false`. Only when every wall, opening and size of the two is the same (`3d-review.md` section 6). Otherwise the site calls the 3D old.
+
 **A 3D for plans that are there already:** `project_id` and `model_upload_id`, with no `upload_ids`.
 
 Send only the 3D of the same drawings. A 3D of another set, or one that is behind the sheets, shows people a house the plans do not have.
+
+## 7. Pair a 3D that has ids of its own
+
+A 3D that CrossBeam built from the PDF of this set names and places its parts its own way. `match` finds which part is which by where they stand, and keeps the pairs in `project.json`. The 3D keeps its ids and its place, so its links, colors, furniture and the copies other people have still work. No new build is needed.
+
+1. Read the 3D twice with `crossbeam_export_model` and `include_json`: the newest, and `version` `original` for `--first`. With `--first` it knows what somebody changed since: it asks about that and nothing else. When nobody saved a change, both files are the same and it asks nothing.
+2. Run `match` without `--apply` and read the report.
+
+| Field | What to do |
+|---|---|
+| `ask` | A size or place that differs by more than 2 inches. `parts` that differ alike are one question. Look at the sheet and at the 3D. When the plans are right, run again with `--plans <id> ...`, or `--plans all`. When the change in the 3D is wanted, leave it: `import` brings it to the plans afterwards. When you can't tell, ask the owner. |
+| `unsure` | More than one part of the 3D could be this one, or the mark in its id names another. Look, and run again with `--pair <id>=<3D id>`. |
+| `not_in_3d`, `only_in_3d` | Drawn another way on the other side, or not at all. Neither command touches these. Look for a pair it missed: a wall that is one piece here and two there has none. When a later change concerns one, `no_pair_in_3d` names it: change it in the 3D by hand (`crossbeam_save_model`), with the 3D's own id. |
+| `by_hand` | What somebody changed on a part without a pair, with the old and the new size. `import` names it too, for a change made later. It is told once. Draw it on the plans by hand (the place of a window or door in the 3D is its middle, so one that got wider grew on both sides: change where it starts too), or ask the owner whether it stays. When the answer has to wait, write it down with `history note` (`versions.md`). |
+| `added_since` | What somebody added in the 3D: a window, a wall. `import` brings it to the plans afterwards. |
+| `small_changes_undone` | Parts somebody changed by less than 2 inches, which now follow the plans. Tell the owner. |
+
+3. Run it with `--apply`. It keeps the pairs, and how far each part was read off its place. Their own 3D has not changed.
+4. Run `import` with the same file, `--apply` and `--edits back.json`, for the changes that are wanted, and draw what `by_hand` names. `import` first puts every pair on the plans' exact size, so only what somebody changed comes over. Build the set and look at it.
+5. `back.json` holds those small corrections too, up to 2 inches a part. Save it in the 3D with `crossbeam_save_model` and say what it does. Look before and after (`crossbeam_see_model`): it should look the same. When the owner did not ask to have the 3D changed, offer it. Until it is saved, each later `import` and `update` does the same again (`lined_up` says for how many parts).
+
+`match` refuses a 3D whose walls do not lie on the walls of these plans: another house, or one that is turned or mirrored. For a set another architect drew there is no `project.json`: use `patch-sheets.md`.

@@ -372,9 +372,14 @@ def _bubble_at(view, p, number, sheet_ref, r):
 
 
 def cloud_segments(box, r: float = 6.0):
-    """Scalloped outline around a box (x0, y0, x1, y1) in points. Scallops bulge outward."""
-    x0, y0, x1, y1 = box
-    corners = [(x0, y0), (x0, y1), (x1, y1), (x1, y0)]      # clockwise in y-up axes
+    """Scalloped outline around a box (x0, y0, x1, y1) in points, or around four corners in order. Scallops bulge outward."""
+    if len(box) == 8:
+        corners = list(zip(box[::2], box[1::2]))
+        if sum(ax * by - bx * ay for (ax, ay), (bx, by) in zip(corners, corners[1:] + corners[:1])) > 0:
+            corners.reverse()
+    else:
+        x0, y0, x1, y1 = box
+        corners = [(x0, y0), (x0, y1), (x1, y1), (x1, y0)]      # clockwise in y-up axes
     segs = [("M",) + corners[0]]
     for i in range(4):
         ax, ay = corners[i]
@@ -415,9 +420,9 @@ def revision_cloud(view: View, x0, y0, x1, y1, delta_n: int, pad_pt: float = 4.0
     return cloud_box(view.page, box, delta_n, r=r, corner=corner, region=view.id, view=view.id)
 
 
-def cloud_box(page, box, delta_n: int, r: float = 6.0, corner: str = "tr", region=None, view=None):
-    """Cloud a box given in points. Records the cloud for QA."""
-    page.path(cloud_segments(box, r), stroke=INK, width=1.1, layer="annot", region=region)
+def cloud_box(page, box, delta_n: int, r: float = 6.0, corner: str = "tr", region=None, view=None, shape=None):
+    """Cloud a box given in points, or `shape` inside it, four corners. Records the cloud for QA."""
+    page.path(cloud_segments(shape or box, r), stroke=INK, width=1.1, layer="annot", region=region)
     x = box[2] + r + 8 if "r" in corner else box[0] - r - 8
     y = box[3] if "t" in corner else box[1]
     rec = delta(page, x, y, delta_n, region=region, view=view)

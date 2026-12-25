@@ -17,8 +17,9 @@
   python3 -m permitkit revise revise.json [--out DIR]   fixes drawn over a sheet the kit did not draw
   python3 -m permitkit patch --before a.json --after b.json --set plans.pdf   a 3D change on someone else's sheets
   python3 -m permitkit retag patch/revise.json --part ID --old W1 --new W3 --row 4 --set "3'-0\"=4'-0\""
+  python3 -m permitkit compare plans.pdf new.pdf [--pages 1-12]   what a redrawn set lost beside the original
   python3 -m permitkit history save|note|model|status|compare|restore|check|pack|unpack project.json   versions of the set
-  python3 -m permitkit model3d export|import|update project.json ...   plans and the CrossBeam 3D in step
+  python3 -m permitkit model3d export|import|update|match project.json ...   plans and the CrossBeam 3D in step
   python3 -m permitkit api [module ...]       every drawing call, with its signature
   python3 -m permitkit modules                which optional modules are installed (optional.py)
 
@@ -270,6 +271,19 @@ def cmd_patch(a) -> int:
     return 0
 
 
+def cmd_compare(a) -> int:
+    """What a finished plan set lost beside the original, whoever drew it (lost.py)."""
+    if not optional.installed("patch"):
+        return _missing("patch")
+    from . import lost
+    try:
+        got = lost.compare(a.old, a.new, _page_list(a.pages) if a.pages else None)
+    except (lost.PageError, OSError, ValueError) as exc:
+        return _fail(str(exc))
+    print(json.dumps({"ok": True, **got}, indent=1, ensure_ascii=False))
+    return 0
+
+
 def cmd_retag(a) -> int:
     """Give a changed opening its own tag and schedule row in revise.json (retag.py)."""
     if not optional.installed("patch"):
@@ -277,11 +291,20 @@ def cmd_retag(a) -> int:
     from . import patchset, retag
     try:
         words = dict(w.split("=", 1) for w in a.set or ())
-        got = retag.retag(a.spec, a.part, a.old, a.new or "", a.row, words)
+        got = retag.retag(a.spec, a.part, a.old, a.new or "", a.row, words, _fractions(a.row_box) if a.row_box else None,
+                          [c.strip() for c in a.cells.split("|")] if a.cells else None)
     except (patchset.PatchError, OSError, ValueError) as exc:
         return _fail(str(exc))
     print(json.dumps({"ok": True, **got}, indent=1, ensure_ascii=False))
     return 0
+
+
+def _fractions(text: str) -> list:
+    """0.1,0.2,0.3,0.4 as a box."""
+    out = [float(v) for v in text.split(",")]
+    if len(out) != 4 or not (0 <= out[0] < out[2] <= 1 and 0 <= out[1] < out[3] <= 1):
+        raise ValueError(f"{text} is not a box: left, top, right, bottom, each from 0 to 1")
+    return out
 
 
 def _page_list(text: str) -> list:
@@ -345,28 +368,63 @@ def _model3d_export(link3d, a) -> dict:
     return {"out": out, "parts": {k: len(model[k]) for k in link3d.KINDS if model[k]}, "no_3d_part": left_out}
 
 
+def _stamp(model) -> str:
+    return hashlib.sha256(json.dumps(model, sort_keys=True).encode()).hexdigest()
+
+
+def _model3d_out(link3d, a, model, edits, match, lining=()) -> dict:
+    """The edits in the 3D's own ids, saved where asked, with what they had to leave alone. `lining`: those that line a
+    3D up with the plans and are not saved in it yet. They come first."""
+    from . import match3d
+    edits, left = match3d.outward(edits, match, model)
+    if a.out:
+        _write_json(a.out, link3d.apply_edits(model, edits))
+    edits = [*lining, *edits]
+    if a.edits:
+        _write_json(a.edits, edits)
+    return {**({"lined_up": len(lining)} if lining else {}), **({"no_pair_in_3d": left} if left else {}), **({"out": a.out} if a.out else {}), "edits": a.edits or edits}
+
+
+def _model3d_match(link3d, a) -> dict:
+    from . import match3d
+    data, model = _read_json(a.project), _read_json(a.model)
+    match, edits, rep = match3d.find(_model3d_of(link3d, a.project), model, a.plans, [x.split("=", 1) for x in a.pair],
+                                      _read_json(a.first) if a.first else None)
+    out = _model3d_out(link3d, a, model, edits, None)
+    if a.apply:
+        data["model3d"]["match"] = match
+        data["model3d"].pop("read", None)
+        _write_json(a.project, data)
+    return {"applied": a.apply, **rep, **out}
+
+
 def _model3d_import(link3d, a) -> dict:
+    from . import match3d
     from .model import Project
     Project.load(a.project)                      # a project.json that does not load says so here
     before, model = _read_json(a.project), _read_json(a.model)
-    stamp = hashlib.sha256(json.dumps(model, sort_keys=True).encode()).hexdigest()
+    stamp, match = _stamp(model), match3d.fitting((before.get("model3d") or {}).get("match"), model)
     if (before.get("model3d") or {}).get("read") == stamp:
         raise link3d.LinkError("project.json already has the changes of this 3D, and this 3D does not have the edits that "
                                "came back. Save those edits to the 3D and use the new 3D, or go back to the project.json "
                                "from before that import")
-    data, edits, rep = link3d.read_back(before, model, a.on_plans, a.guesses, _model3d_of(link3d, a.old) if a.old else None)
+    old = _model3d_of(link3d, a.old) if a.old else None
+    model, lining = match3d.line_up(model, match)
+    changed = match3d.inward(model, match, old or _model3d_of(link3d, a.project))
+    data, edits, rep = link3d.read_back(before, changed, a.on_plans, a.guesses, old)
+    rep["put_back"] = match3d.outward(rep["put_back"], match, model)[0]
+    rep["by_hand"] += match3d.by_hand(model, match)
+    out = _model3d_out(link3d, a, model, edits, match, lining)      # before project.json: it can refuse
     if rep.get("kept_as_existing"):
         rep["sheets_to_point"] = link3d.old_names(data, os.path.dirname(os.path.abspath(a.project)), rep["kept_as_existing"])
     if a.apply:
         data["model3d"].pop("read", None)
         if edits:                                # until these are saved, reading the same 3D again would undo them
             data["model3d"]["read"] = stamp
+        if match:                                # told once: from here on, a change is one made after this import
+            data["model3d"]["match"]["seen"] = match3d.seen(model, match)
         _write_json(a.project, data)
-    if a.edits:
-        _write_json(a.edits, edits)
-    if a.out:
-        _write_json(a.out, link3d.apply_edits(model, edits))
-    return {"applied": a.apply, **rep, **({"out": a.out} if a.out else {}), "edits": a.edits or edits}
+    return {"applied": a.apply, **rep, **out}
 
 
 def _model3d_of(link3d, path) -> dict:
@@ -377,15 +435,14 @@ def _model3d_of(link3d, path) -> dict:
 
 
 def _model3d_update(link3d, a) -> dict:
-    edited = _read_json(a.model)
-    edits, rep = link3d.merge(_model3d_of(link3d, a.old), _model3d_of(link3d, a.project), edited)
-    now = link3d.apply_edits(edited, edits)
-    if a.edits:
-        _write_json(a.edits, edits)
-    if a.out:
-        _write_json(a.out, now)
-    return {**rep, "in_a_wall": link3d.in_the_way(now, edited), **({"out": a.out} if a.out else {}),
-            "edits": a.edits or edits}
+    from . import match3d
+    model, old = _read_json(a.model), _model3d_of(link3d, a.old)
+    match = match3d.fitting((_read_json(a.project).get("model3d") or {}).get("match"), model)
+    model, lining = match3d.line_up(model, match)
+    edited = match3d.inward(model, match, old)
+    edits, rep = link3d.merge(old, _model3d_of(link3d, a.project), edited)
+    return {**rep, "in_a_wall": link3d.in_the_way(link3d.apply_edits(edited, edits), edited),
+            **_model3d_out(link3d, a, model, edits, match, lining)}
 
 
 def _model3d_parser(sub) -> None:
@@ -409,6 +466,14 @@ def _model3d_parser(sub) -> None:
     p.add_argument("--apply", action="store_true", help="write project.json")
     p.add_argument("--edits", metavar="FILE", help="write the edits for the 3D to this file")
     p.add_argument("--out", metavar="FILE", help="write the whole 3D with those edits to this file, to send with the new plans")
+    p = act("match", "pair a 3D that has ids of its own, once (dry run unless --apply)", _model3d_match)
+    p.add_argument("model", help="the 3D model now, as JSON")
+    p.add_argument("--first", metavar="FILE", help="the 3D as CrossBeam first read it (version original): only changes made since are asked")
+    p.add_argument("--plans", nargs="+", default=[], metavar="ID", help="parts in ask where the plans are right and the 3D is not, or all")
+    p.add_argument("--pair", nargs="+", default=[], metavar="ID=3D-ID", help="parts in unsure or not_in_3d: which part of the 3D it is")
+    p.add_argument("--apply", action="store_true", help="keep the pairs in project.json")
+    p.add_argument("--edits", metavar="FILE", help="write the edits that line the 3D up with the plans to this file")
+    p.add_argument("--out", metavar="FILE", help="write the whole 3D with those edits to this file")
     p = act("update", "edits that bring a changed 3D onto new plans", _model3d_update)
     p.add_argument("model", help="the 3D model now, as JSON")
     p.add_argument("--old", required=True, metavar="FILE",
@@ -888,6 +953,11 @@ def main(argv=None) -> int:
     pt.add_argument("--name", help="short file-safe name for the new set")
     pt.add_argument("--pages", help="only these pages, such as 1-12,30")
     pt.set_defaults(fn=cmd_patch)
+    cp = sub.add_parser("compare", help="the finished plan set beside the original: what was taken away and not put back")
+    cp.add_argument("old", help="the untouched plan set PDF")
+    cp.add_argument("new", help="the finished one, with the same pages")
+    cp.add_argument("--pages", help="only these pages, such as 1-12,30")
+    cp.set_defaults(fn=cmd_compare)
     tg = sub.add_parser("retag", help="in patch's revise.json, give a changed window or door its own tag and schedule row")
     tg.add_argument("spec", help="the revise.json that patch wrote")
     tg.add_argument("--part", required=True, help="the opening's id in the 3D")
@@ -895,6 +965,8 @@ def main(argv=None) -> int:
     tg.add_argument("--new", help="its new tag; leave out to change the old tag's own schedule row")
     tg.add_argument("--row", type=int, help="the page with the schedule")
     tg.add_argument("--set", action="append", metavar="OLD=NEW", help="a word that differs in the schedule row; repeat for more")
+    tg.add_argument("--row-box", metavar="X0,Y0,X1,Y1", help="a box around the old tag's row, for a table without side lines (0-1 fractions)")
+    tg.add_argument("--cells", help="for a table in a scan: what the old tag's row prints, cell by cell, with | between")
     tg.set_defaults(fn=cmd_retag)
     _history_parser(sub)
     _model3d_parser(sub)

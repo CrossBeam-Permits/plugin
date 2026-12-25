@@ -18,21 +18,22 @@ import shutil
 import sys
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import replace
+from dataclasses import fields, replace
 
-from . import beside, patch, pixels, place
+from . import angled, beside, built, patch, pixels, place
 from .answers import BY_HAND, PICTURED, READ, STAMP, STANDARD, question
 from .display import Page
 from .pdf import write_pdf
 from .pdfmarks import Sheet
 from .pdfpage import PageError, count_pages, load
-from .redraw import PICTURE, grown, inside, overlap
+from .redraw import PICTURE, grown, inside, merged, overlap, redraw
 
 SCHEMA = "permitkit-revise/1"
 #: A moved line must sit this close to where the new 3D has it, in inches of the house.
 CLOSE_IN = 0.75
 _BOXES = ("from", "to", "box", "within")
-_LISTS = ("wipes", "pieces", "cuts", "fills", "words", "rows")
+_BUILT = {"plan": angled.on_plan, "elevation": built.Side}
+_LISTS = ("wipes", "pieces", "cuts", "fills", "adds", "drops", "copies", "words", "rows")
 
 class PatchError(ValueError):
     """The two 3Ds or the plan set cannot be used as they are."""
@@ -43,7 +44,7 @@ class PatchError(ValueError):
 def scaled(redraw: dict, w: float, h: float) -> dict:
     """The redraw's boxes and movements times (w, h): fractions to points, or back with 1/w and 1/h."""
     at = lambda v: [x * (w if i % 2 == 0 else h) for i, x in enumerate(v)]
-    one = lambda d: {k: [at(b) for b in v] if k == "keep" else at(v) if v is not None and k in (*_BOXES, "by", "at") else v for k, v in d.items()}
+    one = lambda d: {k: [at(b) for b in v] if k in ("keep", "lines") and isinstance(v, list) else at(v) if v is not None and k in (*_BOXES, "by", "at", "like", "corners", "from_corners", "trim") else v for k, v in d.items()}
     return {k: [one(d) for d in v] if k in _LISTS else v for k, v in redraw.items()}
 
 
@@ -62,32 +63,60 @@ def _short(value):
 def _pictures(sheet) -> list:
     """The boxes of the drawings on a page that are pictures, blocks that touch taken together."""
     boxes = [m.box for m in sheet.marks if m.kind == "picture" and min(m.box[2] - m.box[0], m.box[3] - m.box[1]) >= PICTURE]
-    out: list = []
-    for b in boxes:
-        while (hit := next((c for c in out if overlap(grown(b, 1.0), c)), None)) is not None:
-            out.remove(hit)
-            b = min(b[0], hit[0]), min(b[1], hit[1]), max(b[2], hit[2]), max(b[3], hit[3])
-        out.append(b)
     area = sheet.width * sheet.height
-    return [b for b in out if (b[2] - b[0]) * (b[3] - b[1]) > 0.02 * area]
+    return [b for b in merged(boxes, 1.0) if (b[2] - b[0]) * (b[3] - b[1]) > 0.02 * area]
 
 
-def _seen(sheet, before, after, find=True, tilt=None) -> tuple:
-    """How the 3D lies on a sheet: (read from its lines, read from its pictures or None, why not)."""
-    sp = patch.SheetPatch("", sheet, before, after, find=find)
+def scanned(sheet, tilt=None):
+    """The pictures on a page, read (pixels.Scan). None when it has none, or cannot be rendered here."""
     boxes = _pictures(sheet)
     if not boxes:
-        return sp, None, ""
+        return None
     page = Page("sheet", sheet.width, sheet.height)
     page.image(sheet.vp, (0, 0, sheet.width, sheet.height), fit="fill", layer="back")
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "page.pdf")
         write_pdf([page], path)
-        got = pixels.read(path, 1, boxes, tilt=tilt)
+        return pixels.read(path, 1, boxes, tilt=tilt)
+
+
+def _seen(sheet, before, after, find=True, tilt=None) -> tuple:
+    """How the 3D lies on a sheet: (read from its lines, read from its pictures or None, why not)."""
+    sp = patch.SheetPatch("", sheet, before, after, find=find)
+    if not _pictures(sheet):
+        return sp, None, ""
+    got = scanned(sheet, tilt)
     if got is None:
         return sp, None, "part of this page is a picture and pdftoppm is not installed, so it could not be read"
     pic = patch.SheetPatch("", sheet, before, after, lines=place.Lines(got.lines), tilt=got.tilt, find=find, picture=True, scan=got)
     return sp, pic, ""
+
+
+def _moved_on(views, sp, model) -> list:
+    """The views of a sheet, found before it was redrawn, on what is drawn there now."""
+    edges = {"plan": place.plan_edges, "elevation": place.side_edges}
+    return [replace(v, lines=sp.lines, edges=edges[v.kind](model, v.name) if v.kind in edges else v.edges) for v in views]
+
+
+def _in_steps(sheet, before, after, first) -> list:
+    """[(the draft of a step, its groups joined)] from the sheet's lines: each step on the sheet the last one left."""
+    out, sp = [], first
+    for a, b in patch.steps(before, after):
+        if out:
+            sp = patch.SheetPatch("", sheet, a, b, find=False)
+        else:
+            sp.before, sp.after = a, b
+        sp.views = _moved_on(first.views, sp, a) if out else sp.views
+        d = sp.draft(patch.changes(a, b))
+        groups = _joined(d.groups)
+        out.append((d, groups))
+        if groups:
+            plan = {"boxes": [g.box for g in groups]}
+            for g in groups:
+                for k, v in _body(g).items():
+                    plan.setdefault(k, []).extend(v)
+            sheet = Sheet(redraw(sheet, plan)[0])
+    return out
 
 
 def _page(job):
@@ -100,14 +129,14 @@ def _page(job):
     w, h = sheet.width, sheet.height
     found = patch.changes(before, after)
     sp, pic, blind = _seen(sheet, before, after)
-    drafts = [(sp.draft(found), None)]
+    drafts = [(d, groups, None) for d, groups in (_in_steps(sheet, before, after, sp) if sp.views else ())]
     if pic and pic.views:
-        drafts.append((pic.draft(found), pic.scan))
+        d = pic.draft(found)
+        drafts.append((d, _joined(d.groups, pic.scan.straight.around), pic.scan))
     changes, against = [], []
     at = lambda b: [v / (h if k % 2 else w) for k, v in enumerate(b)]
-    for d, scan in drafts:
-        seen = scan.straight.around if scan else (lambda b: b)
-        for g in _joined(d.groups, seen):
+    for n, (d, groups, scan) in enumerate(drafts):
+        for g in groups:
             body = _body(g)
             box = grown(g.box, 1.0)
             if scan and scan.paper:
@@ -115,11 +144,11 @@ def _page(job):
                     x["paper"] = scan.paper
             if scan and scan.tilt:
                 st = scan.straight
-                body = {k: [{n: _turned(v, st) if n in _BOXES and v else v for n, v in x.items()} for x in items]
+                body = {k: [{n: turned(v, st) if n in _BOXES and v else v for n, v in x.items()} for x in items]
                         for k, items in body.items()}
                 body["tilt"], box = st.tilt, st.around(box)
             box = max(box[0], 0), max(box[1], 0), min(box[2], w), min(box[3], h)
-            changes.append({"id": f"c{len(changes) + 1}", "what": g.what, "parts": g.parts,
+            changes.append({"id": f"c{len(changes) + 1}", "what": g.what, "parts": g.parts, **({"step": n + 1} if n and not scan else {}),
                             "box": [box[0] / w, box[1] / h, box[2] / w, box[3] / h],
                             "redraw": scaled({k: v for k, v in body.items() if v}, 1 / w, 1 / h)})
             against += [{**{k: t[k] for k in ("wall", "what", "side", "house", "mark", "runs_into")}, "change": changes[-1]["id"],
@@ -128,18 +157,18 @@ def _page(job):
                          **{k: [at(b) for b in t[k]] for k in ("keep", "touches")}, "can": t["can"], "end": _end(t["end"], at),
                          "sizes": [{k: {**scaled(_body(s), 1 / w, 1 / h), "box": at(s.box)} for k, s in size.items() if s} for size in t["sizes"]]}
                         for t in g.against]
-    skipped = list(dict.fromkeys(x for d, _ in drafts for x in d.skipped))
-    look = [x for d, _ in drafts for x in d.look] + ([PICTURED] if len(drafts) > 1 and drafts[1][0].groups else [])
-    return _short({"page": number, "views": [v.report() for d, _ in drafts for v in d.views], "changes": changes,
+    skipped = list(dict.fromkeys(x for d, _, _ in drafts for x in d.skipped))
+    look = [x for d, _, _ in drafts for x in d.look] + ([PICTURED] if any(scan and groups for _, groups, scan in drafts) else [])
+    return _short({"page": number, "views": [v.report() for s in (sp, pic) if s for v in s.views], "changes": changes,
                    "unsure": [*sp.unsure, *(pic.unsure if pic else ())],
                    "skipped": [f"{', '.join(p for p, y in skipped if y == why)}: {why}" for why in dict.fromkeys(y for _, y in skipped)],
-                   "look": list(dict.fromkeys(look)), "near": _once(x for d, _ in drafts for x in d.near.items()),
+                   "look": list(dict.fromkeys(look)), "near": _once(x for d, _, _ in drafts for x in d.near.items()),
                    "beside": against, "pictures": bool(pic or blind), "blind": blind, "title": _title(sp.phrases, w, h)})
 
 
 def _body(g) -> dict:
     """A group as the `redraw` of a change."""
-    body = {k: v for k in ("wipes", "pieces", "cuts", "fills") for v in [getattr(g, k)] if v}
+    body = {k: v for k in ("wipes", "pieces", "cuts", "fills", "adds", "drops", "copies", "rows") for v in [getattr(g, k)] if v}
     body["pieces"] = [{k: v for k, v in p.items() if k != "order"} for p in sorted(g.pieces, key=lambda p: p.get("order", 1))]
     body["words"] = [{k: v for k, v in x.items() if k != "area"} for x in g.words]
     return body
@@ -162,7 +191,7 @@ def _once(near) -> dict:
     return {k: v for k, v in out.items() if v}
 
 
-def _turned(b, st) -> tuple:
+def turned(b, st) -> tuple:
     """A box of the straightened sheet, on the crooked one: the same size, around the same spot."""
     x, y = st.back(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))
     hw, hh = (b[2] - b[0]) / 2, (b[3] - b[1]) / 2
@@ -187,7 +216,7 @@ def _joined(groups, seen=lambda b: b) -> list:
                 b = out.pop(j)
                 names = [x for x in dict.fromkeys(a.what.split("; ") + b.what.split("; ")) if x != "dimensions"]
                 out[i] = patch.Group("; ".join(names) or "dimensions", list(dict.fromkeys(a.parts + b.parts)),
-                                     a.pieces + b.pieces, a.cuts + b.cuts, a.fills + b.fills, a.words + b.words, a.wipes + b.wipes, a.against + b.against)
+                                     **{f.name: getattr(a, f.name) + getattr(b, f.name) for f in fields(a) if f.name not in ("what", "parts")})
                 again = True
                 break
     return out
@@ -240,6 +269,10 @@ def draft(before_path, after_path, set_path, out_dir, mode="", name="", pages=No
             others.append({"page": r["page"], "sheet": "", "title": r.get("title", ""), "code_says": _why(r), "needs": "", "who": ""})
     for n in sorted(set(range(1, total + 1)) - set(wanted)):
         others.append({"page": n, "sheet": "", "title": "", "code_says": "not read: left out with --pages", "needs": "", "who": ""})
+    drawn = {p for s in sheets for c in s["changes"] for p in c["parts"]}
+    for c in found:
+        if c.built and c.draws and c.part not in drawn and not (c.host and c.host["id"] in drawn and c.old):
+            c.draws, c.why = False, "no page shows it in a way the kit can draw on"
     spec = {"schema": SCHEMA, "mode": mode, "set_name": name or "revised-plans", "three_d": {"before": file["before"], "after": file["after"]},
             "changed_in_3d": [{"part": c.part, "what": c.what, "person_named_it": ""} for c in found if c.draws],
             "standard_plan": {"ask": STANDARD, "answer": ""},
@@ -319,18 +352,21 @@ def model(path) -> dict:
 
 # ------------------------------------------------------------------ after drawing
 
-def check(before: dict, after: dict, was: Sheet, now: Sheet, changes: list) -> tuple:
-    """(what was measured, what is wrong) on a sheet whose redraw changes are drawn.
+def check(before: dict, after: dict, was: Sheet, now: Sheet, changes: list, views=None) -> tuple:
+    """(what was measured, what is wrong, the views of the sheet) on a sheet whose redraw changes are drawn. `views`: as
+    an earlier step found them, so that a later one measures at the same place.
 
     Each moved line is looked for where the new 3D has it, and every printed size that measured true before must
     still measure true between its two ends."""
-    olds = _seen(was, before, after)
+    olds = _seen(was, before, after, find=views is None)
+    if views is not None:
+        olds[0].views = _moved_on(views, olds[0], before)
     news = _seen(now, before, after, find=False, tilt=olds[1].scan.tilt if olds[1] else None)
     wrong, off = [], []
     for old, new, st in ((olds[0], news[0], None), (olds[1], news[1], olds[1] and olds[1].scan.straight)):
         if old is not None and new is not None:
             _measure(old, new, st, changes, wrong, off)
-    return {"lines_measured": len(off), "worst_off_in": round(max(off, default=0.0), 2)}, list(dict.fromkeys(wrong))
+    return {"lines_measured": len(off), "worst_off_in": round(max(off, default=0.0), 2)}, list(dict.fromkeys(wrong)), olds[0].views
 
 
 def _measure(old, new, st, changes, wrong, off) -> None:
@@ -360,6 +396,11 @@ def _measure(old, new, st, changes, wrong, off) -> None:
                     off.append(miss)
         if old.picture:
             continue
+        for c in (c for c in patch.changes(old.before, old.after) if c.kind == "wall" and view.kind == "plan" and c.part in parts and abs(c.slide) > patch.EPS_FT):
+            faces = built.left_standing(view, there, c.old, old.after)
+            wrong += [f"{c.part}: it still stands where it was as well"] * faces
+        for c in (c for c in patch.changes(old.before, old.after) if c.built and c.draws and c.part in parts and view.kind in _BUILT):
+            wrong += _BUILT[view.kind](old, view, c, out).wrong(there)
         true = lambda sp: {i for i, (p, n) in enumerate(sp.lengths) if (sp.ends(view, p, n) or (0,))[-1] is True}
         t0, t1 = true(old), true(new)
         for i, (p, n) in enumerate(new.lengths):

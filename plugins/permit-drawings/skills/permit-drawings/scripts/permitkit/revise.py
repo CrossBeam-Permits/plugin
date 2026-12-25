@@ -231,8 +231,8 @@ def check_spec(spec: dict) -> None:
                 cloud = _box(ch["cloud"], f"{cw} cloud")
                 _need(cloud[0] <= box[0] and cloud[1] <= box[1] and cloud[2] >= box[2] and cloud[3] >= box[3],
                       f"{cw}: cloud must enclose box")
-            for other_id, other in boxes:
-                _need(not _overlap(box, other), f"{cw}: box overlaps change {other_id}; one spot, one change")
+            for other_id, other, *_ in (b for b in boxes if b[2] == ch.get("step", 1)):
+                _need(not _overlap(box, other), f"{cw}: box overlaps change {other_id}; one spot, one change, or a later step for the one drawn over it")
             if mode == "resubmittal":
                 rb = _box(sh["revision_entry"]["box"], f"{where} revision_entry")
                 _need(not _overlap(box, rb), f"{cw}: box overlaps the revision entry")
@@ -243,7 +243,13 @@ def check_spec(spec: dict) -> None:
                       f"{cw}: leader_to is [x, y], 0-1 of the sheet, the spot a note or table points at")
                 _need(not (box[0] <= pt[0] <= box[2] and box[1] <= pt[1] <= box[3]),
                       f"{cw}: leader_to must point outside the change's box")
-            boxes.append((cid, box))
+            _need(ch.get("step", 1) in range(1, 10), f"{cw}: step is 1 to 9, the order in which the changes are drawn")
+            for other_id, other, step, lines in boxes:
+                if lines != (kinds[0] == "redraw") and _overlap(box, other):
+                    first, then = (ch.get("step", 1), step) if lines is False else (step, ch.get("step", 1))
+                    _need(first < then, f"{cw}: box overlaps change {other_id}. The sheet's own lines are redrawn before any text, table, "
+                          "detail or remove is put on it, so the redraw takes the earlier step. To take lines away and draw others there, use one redraw")
+            boxes.append((cid, box, ch.get("step", 1), kinds[0] == "redraw"))
             _need(kinds[0] != "redraw" or sh.get("page_pdf") is not None,
                   f"{cw}: a redraw moves the sheet's own lines, so it needs page_pdf")
             _check_kind(kinds[0], ch[kinds[0]], cw)
@@ -300,8 +306,9 @@ def _check_kind(kind: str, body, cw: str) -> None:
 
 
 def _check_redraw(body: dict, cw: str) -> None:
-    must = {"wipes": ("box",), "pieces": ("from", "to"), "cuts": ("box",), "fills": ("box", "from"), "rows": ("from", "to")}
-    _need(body and not set(body) - {*must, "words", "tilt"}, f"{cw}: redraw holds wipes, pieces, cuts, fills, words, rows and tilt")
+    must = {"wipes": ("box",), "pieces": ("from", "to"), "cuts": ("box",), "fills": ("box", "from"), "rows": ("from", "to"),
+            "drops": ("box",), "copies": ("from", "to"), "adds": ()}
+    _need(body and not set(body) - {*must, "words", "tilt"}, f"{cw}: redraw holds {', '.join(must)}, words and tilt")
     number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and -1 <= v <= 2
     _need(number(body.get("tilt", 0)) and abs(body.get("tilt", 0)) < 0.1, f"{cw}: redraw.tilt is in radians, a crooked scan's")
     for key, items in body.items():
@@ -313,6 +320,13 @@ def _check_redraw(body: dict, cw: str) -> None:
                 b = d.get(k)
                 _need(isinstance(b, list) and len(b) == 4 and all(map(number, b)) and b[0] < b[2] and b[1] < b[3],
                       f"{cw}: redraw.{key}[{i}].{k} must be a box [x0, y0, x1, y1], 0-1 of the sheet")
+            for k in (k for k in ("corners", "from_corners", "trim") if d.get(k) is not None):
+                _need(isinstance(d[k], list) and len(d[k]) == 8 and all(map(number, d[k])),
+                      f"{cw}: redraw.{key}[{i}].{k} must be four points in order, [x0, y0, x1, y1, x2, y2, x3, y3], 0-1 of the sheet")
+            if key == "adds":
+                rows = [d.get("like"), *(d.get("lines") or [None])]
+                _need(all(isinstance(ln, list) and len(ln) == 4 and all(map(number, ln)) for ln in rows),
+                      f"{cw}: redraw.adds[{i}] needs lines, [x0, y0, x1, y1] each, and like: a line on the sheet whose pen they take")
             if key == "words":
                 _need(isinstance(d.get("old"), str) and d["old"].strip() and isinstance(d.get("new", ""), str),
                       f"{cw}: redraw.words[{i}] needs old, the words as printed, and new (leave new out to only move them)")
@@ -552,12 +566,38 @@ def _original(sh: dict, base_dir: str):
 
 
 def _redrawn(sh: dict, vp: VectorPage, models, frame) -> tuple:
-    """(the page with its own lines moved, what was done, words the kit has to print itself)."""
+    """(the page with its own lines moved, what was done, words the kit has to print itself, the sheets a hand drew on:
+    the original, and the one with the 3D's own steps when hand steps follow)."""
     changes = [dict(ch, points=[v * (frame.w, frame.h)[i % 2] for i, v in enumerate(ch["box"])])
                for ch in sh["changes"] if "redraw" in ch]
     if not changes:
-        return vp, None, []
+        return vp, None, [], [vp]
     where = f"sheet {sh['sheet_id']}"
+    patchset, redraw = _patch_module()
+    steps = patchset.patch.steps(*models) if models else []
+    facts, typed, views, was, drawn_on = {}, [], None, None, [vp]
+    for n in sorted({ch.get("step", 1) for ch in changes}):
+        mine = [ch for ch in changes if ch.get("step", 1) == n]
+        if steps and n > len(steps) and len(drawn_on) == 1:
+            drawn_on.append(vp)
+        vp, was, did, words, views = _one_step(vp, was, mine, steps[n - 1] if n <= len(steps) else None, frame, where, views)
+        typed += words
+        facts = _both(facts, did)
+    return vp, facts, typed, drawn_on
+
+
+def _both(a: dict, b: dict) -> dict:
+    """The report of two steps as one."""
+    if not a:
+        return b
+    out = {**a, **b}
+    for k in a.keys() & b.keys():
+        out[k] = _both(a[k], b[k]) if isinstance(a[k], dict) else max(a[k], b[k]) if k == "worst_off_in" else a[k] + b[k]
+    return out
+
+
+def _one_step(vp, was, changes, models, frame, where, views) -> tuple:
+    """One step of a 3D change drawn, and measured against the 3D after that step. was: the page vp as the last step read it."""
     patchset, redraw = _patch_module()
     plan: dict = {"boxes": [c["points"] for c in changes]}
     for ch in changes:
@@ -567,7 +607,7 @@ def _redrawn(sh: dict, vp: VectorPage, models, frame) -> tuple:
             else:
                 plan.setdefault(key, []).extend(items)
     try:
-        was = redraw.Sheet(vp)
+        was = was or redraw.Sheet(vp)
         new, done = redraw.redraw(was, plan)
         now = redraw.Sheet(new) if models else None
     except PageError as exc:
@@ -578,20 +618,20 @@ def _redrawn(sh: dict, vp: VectorPage, models, frame) -> tuple:
           + "; ".join(map(str, done["outside"][:4])) + ". Make the box of that change bigger, or its piece smaller")
     facts = redraw.summary(done)
     if models:
-        facts["measured"], wrong = patchset.check(*models, was, now, changes)
+        facts["measured"], wrong, views = patchset.check(*models, was, now, changes, views)
         _need(not wrong, f"{where}: drawn, then measured against the new 3D, and it does not match:\n- " + "\n- ".join(wrong)
               + "\nFix those changes in revise.json, or take the change off this sheet and list the sheet in other_sheets")
-    return new, facts, done["typed"]
+    return new, now, facts, done["typed"], views
 
 
 def _printed_words(vp: VectorPage, typed: list, frame) -> list:
-    """The box of every word on the sheet, in page points from the bottom left, with the ones the kit prints itself."""
+    """The box of every word on the sheet, a point of air around it, from the bottom left, with the ones the kit prints itself."""
     _, redraw = _patch_module()
     boxes = [p.box for p in redraw.Sheet(vp).phrases()]
     for t in typed:
         half = [abs(a) * tm.text_width(t["text"], t["size"], t["bold"]) / 2 + abs(b) * t["size"] / 2 for a, b in (t["turn"], t["turn"][::-1])]
         boxes.append((t["at"][0] - half[0], t["at"][1] - half[1], t["at"][0] + half[0], t["at"][1] + half[1]))
-    return [(x0, frame.h - y1, x1, frame.h - y0) for x0, y0, x1, y1 in boxes]
+    return [(x0 - 1, frame.h - y1 - 1, x1 + 1, frame.h - y0 + 1) for x0, y0, x1, y1 in boxes]
 
 
 def _clear_cloud(box, r: float, words: list, frame) -> tuple:
@@ -624,14 +664,98 @@ def _clear_cloud(box, r: float, words: list, frame) -> tuple:
     return best[1:]
 
 
+def _along(body: dict, frame):
+    """The four corners around a change that runs at an angle, such as a slanted wall. None when an upright box does as well."""
+    at = lambda v: [(x * frame.w, (1.0 - y) * frame.h) for x, y in zip(v[::2], v[1::2])]
+    lines = [at(ln) for a in body.get("adds") or () for ln in a["lines"]]
+    if not lines:
+        return None
+    (x0, y0), (x1, y1) = max(lines, key=lambda ln: math.dist(*ln))
+    long = math.dist((x0, y0), (x1, y1)) or 1.0
+    ux, uy = (x1 - x0) / long, (y1 - y0) / long
+    if min(abs(ux), abs(uy)) < 0.05:
+        return None
+    shut = lambda b: at((b[0], b[1], b[2], b[1], b[2], b[3], b[0], b[3]))
+    points = [p for ln in lines for p in ln]
+    for k, to in (("cuts", "box"), ("fills", "box"), ("drops", "box"), ("copies", "to")):
+        points += [p for d in body.get(k) or () for p in (at(d["corners"]) if d.get("corners") else shut(d[to]))]
+    points += [p for w in body.get("words") or () for p in shut(w["box"])]
+    s, c = [x * ux + y * uy for x, y in points], [y * ux - x * uy for x, y in points]
+    xs, ys = zip(*points)
+    if (max(s) - min(s)) * (max(c) - min(c)) > 0.6 * (max(xs) - min(xs)) * (max(ys) - min(ys)):
+        return None
+    pad = CLOUD_PAD
+    return tuple(v for a, b in ((min(s) - pad, min(c) - pad), (max(s) + pad, min(c) - pad), (max(s) + pad, max(c) + pad), (min(s) - pad, max(c) + pad))
+                 for v in (a * ux - b * uy, a * uy + b * ux))
+
+
+def _clouds(page: Page, marks: list, words: list, frame, n, where: str) -> None:
+    """One cloud and delta for each change, and one for changes that lie in the same spot."""
+    groups: list = []
+    size = lambda b: (b[2] - b[0]) * (b[3] - b[1])
+    around = lambda a, b: (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]))
+    for m in marks:
+        by_hand = m["ch"].get("cloud") or m["ch"].get("delta_corner")
+        same = None if by_hand else next((g for g in groups if not g["by_hand"] and size(around(m["used"], g["used"])) < 1.3 * max(size(m["used"]), size(g["used"]))
+                                          and _overlap(m["used"], g["used"])), None)
+        if same:
+            same.update(used=around(m["used"], same["used"]), along=None, marks=same["marks"] + [m])
+        else:
+            groups.append({"used": m["used"], "along": m["along"], "marks": [m], "by_hand": by_hand})
+    tags: list = []
+    for g in groups:
+        ch, cw = g["marks"][0]["ch"], f"{where} change {g['marks'][0]['ch']['id']}"
+        # The cloud hugs what changed: the drawn content, or the whole box where it was painted over.
+        cloud = frame.box(_box(ch["cloud"], cw)) if ch.get("cloud") else g["used"]
+        # Smaller scallops on a small change, so a cloud around one note in a dense list
+        # stays in the gaps between its neighbours as far as it can.
+        r, crossed = min(6.0, max(1.5, min(cloud[2] - cloud[0], cloud[3] - cloud[1]) / 10)), 0
+        pad = min(CLOUD_PAD, r / 3)
+        cloud = (cloud[0] - pad, cloud[1] - pad, cloud[2] + pad, cloud[3] + pad)
+        if words and not ch.get("cloud"):
+            cloud, r, crossed = _clear_cloud(cloud, r, words, frame)
+        shape = cloud
+        if g["along"] and not ch.get("cloud") and not ch.get("delta_corner"):
+            shape, r = g["along"], 4.0
+            crossed = sum(_strikes(shape, w, r) for w in words)
+            cloud = (min(shape[::2]), min(shape[1::2]), max(shape[::2]), max(shape[1::2]))
+        for m in g["marks"] if crossed else ():
+            m["row"]["cloud_crosses_words"] = crossed
+        tag = lambda c: (cloud[2] + r + 1 if "r" in c else cloud[0] - r - 15, cloud[3] - 6 if "t" in c else cloud[1] - 6)
+        place = lambda c: (*tag(c), tag(c)[0] + 14, tag(c)[1] + 13)
+        corner = ch.get("delta_corner") or next((c for c in ("tr", "tl", "br", "bl") if not any(_overlap(w, place(c)) for w in words + tags)), "tr")
+        _need(corner in ("tr", "tl", "br", "bl"), f"{cw}: delta_corner must be tr, tl, br or bl")
+        # cloud_box centres the 11 pt delta r + 8 pt outside the cloud's corner.
+        dx = cloud[2] + r + 8 + 7 if "r" in corner else cloud[0] - r - 8 - 7
+        dy = cloud[3] + 7 if "t" in corner else cloud[1] - 5
+        _need(cloud[0] >= 0 and cloud[1] >= 0 and cloud[2] <= frame.w and cloud[3] <= frame.h
+              and 0 <= dx <= frame.w and 0 <= dy <= frame.h,
+              f"{cw}: the cloud or its delta tag would run off the sheet; move the box in from the edge or pick "
+              "another delta_corner")
+        cloud_box(page, cloud, n, r=r, corner=corner, region="revise", shape=shape)
+        tags.append(place(corner))
+        for m in g["marks"]:
+            m["row"].update(delta=n, cloud=frame.frac(cloud))
+            if len(g["marks"]) > 1:
+                m["row"]["one_cloud_with"] = [o["ch"]["id"] for o in g["marks"] if o is not m]
+
+
+def _strikes(shape, word, r: float) -> bool:
+    """A side of the cloud, as deep as a scallop, runs over this word."""
+    q, near = list(zip(shape[::2], shape[1::2])), (word[0] - r, word[1] - r, word[2] + r, word[3] + r)
+    return any(near[0] < x < near[2] and near[1] < y < near[3] for (x0, y0), (x1, y1) in zip(q, q[1:] + q[:1])
+               for k in range(int(math.dist((x0, y0), (x1, y1)) / 2) + 1)
+               for t in (2 * k / math.dist((x0, y0), (x1, y1)),) for x, y in ((x0 + t * (x1 - x0), y0 + t * (y1 - y0)),))
+
+
 def build_page(sh: dict, spec: dict, base_dir: str, models=None) -> tuple[Page, dict]:
     sid = sh["sheet_id"]
     original, file_name, w_in, h_in = _original(sh, base_dir)
     frame = _Frame(w_in * PT, h_in * PT)
     source = original.sha256
-    typed, moved = [], None
+    typed, moved, drawn_on = [], None, []
     if isinstance(original, VectorPage):
-        original, moved, typed = _redrawn(sh, original, models, frame)
+        original, moved, typed, drawn_on = _redrawn(sh, original, models, frame)
     page = Page(sid, frame.w, frame.h)
     page.title = str(sh.get("title") or "")
     page.image(original, (0, 0, frame.w, frame.h), fit="fill", layer="back",
@@ -658,7 +782,8 @@ def build_page(sh: dict, spec: dict, base_dir: str, models=None) -> tuple[Page, 
         px_w, px_h = original.display_size
         report.update({"image": file_name, "image_sha256": original.sha256, "px": [px_w, px_h],
                        "dpi": round(px_w / w_in, 1)})
-    for ch in sh["changes"]:
+    marks = []
+    for ch in sorted(sh["changes"], key=lambda ch: ch.get("step", 1)):
         cw = f"sheet {sid} change {ch['id']}"
         b = frame.box(_box(ch["box"], cw))
         kind = next(k for k in KINDS if k in ch)
@@ -684,33 +809,13 @@ def build_page(sh: dict, spec: dict, base_dir: str, models=None) -> tuple[Page, 
         if ch.get("leader_to"):
             row["leader_to"] = list(ch["leader_to"])
         if resub:
-            # The cloud hugs what changed: the drawn content, or the whole box where it was painted over.
-            cloud = frame.box(_box(ch["cloud"], cw)) if ch.get("cloud") else used
-            # Smaller scallops on a small change, so a cloud around one note in a dense list
-            # stays in the gaps between its neighbours as far as it can.
-            r = min(6.0, max(1.5, min(cloud[2] - cloud[0], cloud[3] - cloud[1]) / 10))
-            pad = min(CLOUD_PAD, r / 3)
-            cloud = (cloud[0] - pad, cloud[1] - pad, cloud[2] + pad, cloud[3] + pad)
-            if words and not ch.get("cloud"):
-                cloud, r, crossed = _clear_cloud(cloud, r, words, frame)
-                if crossed:
-                    row["cloud_crosses_words"] = crossed
-            tag = lambda c: (cloud[2] + r + 1 if "r" in c else cloud[0] - r - 15, cloud[3] - 6 if "t" in c else cloud[1] - 6)
-            corner = ch.get("delta_corner") or next((c for c in ("tr", "tl", "br", "bl") if not any(
-                _overlap(w, (*tag(c), tag(c)[0] + 14, tag(c)[1] + 13)) for w in words)), "tr")
-            _need(corner in ("tr", "tl", "br", "bl"), f"{cw}: delta_corner must be tr, tl, br or bl")
-            # cloud_box centres the 11 pt delta r + 8 pt outside the cloud's corner.
-            dx = cloud[2] + r + 8 + 7 if "r" in corner else cloud[0] - r - 8 - 7
-            dy = cloud[3] + 7 if "t" in corner else cloud[1] - 5
-            _need(cloud[0] >= 0 and cloud[1] >= 0 and cloud[2] <= frame.w and cloud[3] <= frame.h
-                  and 0 <= dx <= frame.w and 0 <= dy <= frame.h,
-                  f"{cw}: the cloud or its delta tag would run off the sheet; move the box in from the edge or pick "
-                  "another delta_corner")
-            cloud_box(page, cloud, spec["revision"]["n"], r=r, corner=corner, region="revise")
-            row["delta"] = spec["revision"]["n"]
-            row["cloud"] = frame.frac(cloud)
+            marks.append({"row": row, "ch": ch, "used": used, "along": kind == "redraw" and _along(ch["redraw"], frame)})
         report["changes"].append(row)
+    listed = [ch["id"] for ch in sh["changes"]]             # drawn step by step, told in the order of revise.json
+    report["changes"].sort(key=lambda row: listed.index(row["id"]))
+    marks.sort(key=lambda mark: listed.index(mark["row"]["id"]))
     if resub:
+        _clouds(page, marks, words, frame, spec["revision"]["n"], f"sheet {sid}")
         _revision_entry(page, frame.box(_box(sh["revision_entry"]["box"], f"sheet {sid}")), spec["revision"],
                         sh["revision_entry"].get("text"), sid,
                         [(frame.box(_box(c["box"], f"sheet {sid}")), c["text"]) for c in sh["revision_entry"].get("cells") or ()])
@@ -718,7 +823,25 @@ def build_page(sh: dict, spec: dict, base_dir: str, models=None) -> tuple[Page, 
         report["warning"] = (f"drawn over a picture of the sheet ({report['dpi']} dpi), not the sheet's own PDF page: "
                              "use download.vector_page from crossbeam_get_sheet_image download: true as page_pdf "
                              "when it is there")
+    if look := _look_again(sid, drawn_on, page):
+        report["look_again"] = look
     return page, report
+
+
+def _look_again(sid: str, drawn_on: list, page: Page) -> list:
+    """Every spot of the finished sheet that looks damaged beside the ones it was drawn on (lost.py)."""
+    if not drawn_on or not optional.installed("patch"):
+        return []
+    from . import lost
+    try:
+        now = lost.Sheet(load_page(write_pdf([page])))
+        spots = lost.look_again(lost.Sheet(drawn_on[0]), now)
+        for before in drawn_on[1:]:                         # what a hand took from the lines the kit drew, not named yet
+            spots += [s for s in lost.look_again(lost.Sheet(before), now)
+                      if not any(s["what"] == t["what"] and _overlap(s["box"], t["box"]) for t in spots)]
+    except PageError as exc:
+        return [{"sheet": sid, "what": f"the kit cannot read this sheet's lines ({exc}): compare it with the original by eye", "at": []}]
+    return [{"sheet": sid, **row} for row in lost.in_short(spots)]
 
 
 def _response_md(spec: dict, reports: list) -> str:
@@ -763,11 +886,12 @@ def revise(spec_path: str, out_dir: str | None = None) -> dict:
             models = [patchset.model(p) for p in paths]
         except patchset.PatchError as exc:
             raise ReviseError(str(exc)) from None
-    pages, reports = [], []
+    pages, reports, look = [], [], []
     for sh in spec["sheets"]:
         page, report = build_page(sh, spec, base, models)
         pages.append(page)
         reports.append(report)
+        look += report.pop("look_again", [])
     os.makedirs(out, exist_ok=True)
     name = spec["set_name"]
     sheet_pdfs = {}
@@ -784,7 +908,7 @@ def revise(spec_path: str, out_dir: str | None = None) -> dict:
         write_pdf(pages, os.path.join(out, set_pdf), title=name)
     found = answers.left_over(spec) if spec.get("three_d") else {}
     first = ("still_to_ask_the_person", "changed_in_3d_but_not_named", "changes_a_pre_approved_plan", "may_also_need_a_change")
-    report = {**{k: found.pop(k) for k in first if k in found}, "schema": SCHEMA, "mode": spec["mode"], "set_name": name, "source": spec.get("source"),
+    report = {**{k: found.pop(k) for k in first if k in found}, **({"look_again": look} if look else {}), "schema": SCHEMA, "mode": spec["mode"], "set_name": name, "source": spec.get("source"),
               "revision": spec.get("revision"), "set_pdf": set_pdf, "sheet_pdfs": sheet_pdfs, "sheets": reports}
     if whole:
         report["set_pdf_holds"] = (f"every page of {spec['sheets'][0]['page_pdf']}, with only pages "

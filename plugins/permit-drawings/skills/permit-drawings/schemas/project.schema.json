@@ -484,6 +484,12 @@
                 "properties": {"azimuth": {"type": "number"}, "altitude": {"type": "number"}}},
         "elements": {"type": "array", "items": {"$ref": "#/$defs/Element3D"}},
         "read": {"type": "string", "description": "Written by `permitkit model3d import --apply`: sha256 of the CrossBeam 3D whose changes this file holds."},
+        "match": {"type": "object", "additionalProperties": false, "required": ["ids", "at"],
+                  "description": "Written by `permitkit model3d match --apply`: the pairs of this file's parts with a CrossBeam 3D that has ids of its own.",
+                  "properties": {
+                    "ids": {"type": "object", "description": "By kind: a part's id here to its id in the 3D."},
+                    "at": {"type": "array", "items": {"type": "number"}, "description": "Where this file's zero point is in the 3D, in feet."},
+                    "no_pair": {"type": "object"}, "only_3d": {"type": "object"}, "seen": {"type": "object"}, "shape": {"type": "object"}, "lines_up": {"type": "array", "items": {"type": "object"}}}},
         "cameras": {"type": "array", "items": {"$ref": "#/$defs/Camera3D"}},
         "note": {"type": "string"}
       }

@@ -22,6 +22,7 @@ import math
 import re
 import zlib
 from dataclasses import dataclass, field
+from functools import cached_property
 
 from .pdfpage import Name, PageError, Raw, Ref, VectorPage, _literal, parse
 
@@ -210,12 +211,12 @@ class Mark:
     size: float = 0.0
     turn: tuple = (1.0, 0.0)    # a word: the way it reads
 
-    @property
+    @cached_property                # a mark is never changed, only replaced; both are asked for millions of times
     def box(self):
         xs, ys = [p[0] for p in self.pts], [p[1] for p in self.pts]
         return min(xs), min(ys), max(xs), max(ys)
 
-    @property
+    @cached_property
     def lines(self):
         """[(x0, y0, x1, y1)] every straight part."""
         out, at, first = [], None, None
@@ -623,19 +624,19 @@ def segment_bytes(mark: Mark, segments: list) -> bytes:
     return b"\n".join(out + [b"S" if out else b"n"])
 
 
-def show_bytes(show: Show, changes: list, copy: bool = False) -> bytes:
+def show_bytes(show: Show, changes: list, copies: list = ()) -> bytes:
     """The text operator with some of its characters taken out, moved or changed.
 
     changes: [((first, last), new text or None to keep the characters, (dx, dy) on the sheet, centered)].
-    The characters left keep their places, and so does whatever text comes after. With `copy` nothing is taken
-    out: the changed characters are printed as well, at their new place.
+    The characters left keep their places, and so does whatever text comes after. copies, in the same form: these are
+    printed as well, and what they are copied from stays.
     """
     m, (char, word, scale) = show.tlm, show.spacing
     out, extra = [], []
     items = show.items
     x = show.shift
     kern = lambda adv: _n(-adv * 1000 / (show.size * scale)) if show.size and scale else b"0"
-    taken = {i for (a, b), *_ in changes for i in range(a, b)} if not copy else set()
+    taken = {i for (a, b), *_ in changes for i in range(a, b)}
     place = {}
     for i, (code, adv) in enumerate(items):
         place[i] = x
@@ -646,7 +647,7 @@ def show_bytes(show: Show, changes: list, copy: bool = False) -> bytes:
             out.append(show.font.hexed([code]))
     place[len(items)] = x
     back = invert(show.ctm)
-    for (a, b), text, (dx, dy), centered in changes:
+    for (a, b), text, (dx, dy), centered in (*changes, *copies):
         ux, uy = back[0] * dx + back[2] * dy, back[1] * dx + back[3] * dy
         if text is None:
             body = [kern(adv) if code is None else show.font.hexed([code]) for code, adv in items[a:b]]

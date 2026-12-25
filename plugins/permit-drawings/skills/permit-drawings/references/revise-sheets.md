@@ -86,6 +86,8 @@ python3 -m permitkit revise revise.json            # writes revised/
 python3 -m permitkit preview revised --dpi 100     # revised/png/<sheet>.png
 ```
 
+When `revise` lists `look_again`, zoom in on each of those places first: a line, a dimension or a wall's fill was cut there and not put back. Fix it, or name it to the person (`patch-sheets.md` section 6).
+
 Look at every change zoomed in, at 150 to 200 dpi (crop the sheet PDF with `pdftoppm -r 200 -x … -y … -W … -H …`), next to its neighbours:
 
 - Does the text size match theirs?
