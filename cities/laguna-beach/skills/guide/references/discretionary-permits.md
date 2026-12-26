@@ -7,7 +7,7 @@ right-of-way?"
 
 **Sources.** Integrated LBMC Chapter 25.05 (the municipal code (LBMC 25.05)),
 as amended by Urgency Ord. 1732 §§5, 6, 9 (effective dates and new 25.05.060); Chapter 21.08 as
-amended by Ord. 1732 (the municipal code (LBMC 21.08)); Chapter 25.95 (the municipal code (LBMC 25.95));
+amended by Ord. 1732 (the municipal code (LBMC 21.08)); former Chapter 25.95 (expired; reserved in the code);
 Chapter 11.50 (a CrossBeam reference that is not included in this plugin). City application list and
 links: `../../city-website/references/planning-applications.md`. Fees: call the fee estimate.
 
@@ -164,7 +164,7 @@ adjoining parcels" (Gov. Code 66412(d)). Check each condition against the facts:
   tract and parcel maps (21.08.130(j), 21.08.155(d)) and gives the Council map extensions
   (21.08.100(b)). Lean: the Planning Commission hears the tentative parcel map, with the Council
   acting on the dedication and fee items it names; confirm the final decider at pre-application.
-  SB 9 urban lot splits are ministerial instead (Ch. 25.95, below).
+  SB 9 urban lot splits are ministerial instead (below).
 - **Merging lots** is an LLA when the parcels are legal building sites and the result meets (a)
   ("interior parcel lines are eliminated for the purpose of consolidation"). When it is not (a lot is
   not a legal building site, or more than four parcels), the Map Act lets an owner use "tentative,
@@ -190,16 +190,20 @@ adjoining parcels" (Gov. Code 66412(d)). Check each condition against the facts:
 - A pending LLA never carries a new lot or a variance; each needs its own application
   (`planning-approvals` Step 1a item 7).
 
-## SB 9 two-unit projects and urban lot splits — LBMC Chapter 25.95
+## SB 9 two-unit projects and urban lot splits (state law; no Laguna chapter in force)
 
-- State law (Gov. Code 65852.21 and 66411.7) makes these ministerial. For the state rules, use
-  `../../single-family-residential/SKILL.md` and then a CrossBeam reference that is not included in this plugin; this file gives only the Laguna delta.
-- Laguna applies Chapter 25.95 in the R-1, R/HP, Lagunita and Three Arch Bay zones: ministerial, no
-  discretionary review or hearing, if the listed site conditions are met (25.95.040).
-- Any other permit the project needs (for example Design Review or a CUP) must be obtained **before**
-  the SB 9 lot split application (25.95.060(J)).
-- The LCP and Coastal Act still apply, but the City holds no public hearing on the CDP
-  (25.95.040(F)).
+- **Laguna has no SB 9 chapter in force.** Former Chapter 25.95 (urgency Ords. 1668, 1671, 1685) has
+  expired and the code now shows it as reserved (eCode360, read 2026-12-23). Its replacement, Ord.
+  1692, is still listed as pending Coastal Commission certification; the Commission approved it with
+  modifications on February 8, 2024 (LCP-5-LGB-23-0038-3). Never quote 25.95 as a current rule, even
+  though the City's SB 9 Application (Aug. 2026) still names it.
+- State law (Gov. Code 65852.21 and 66411.7) governs: ministerial, no hearing on the SB 9 approval.
+  For the rules, use `../../single-family-residential/SKILL.md` and then
+  a CrossBeam reference that is not included in this plugin. The zone's own objective standards still apply where
+  state law allows them.
+- In the coastal zone a CDP is still required (City SB 9 Application). SB 9 itself says the local
+  agency "shall not be required to hold public hearings" on that CDP (Gov. Code 65852.21(k),
+  66411.7(n)).
 - The City's SB 9 Application (doc 26958) still prints the June 2026 major remodel handout; the
   October 2026 handout governs (`../../residential-remodel/references/city-major-remodel-methodology.md`).
 

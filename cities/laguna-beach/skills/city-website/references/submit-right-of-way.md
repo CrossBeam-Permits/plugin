@@ -109,7 +109,8 @@ All nine, alphabetically: **Business License**, **Conditions of Approval**,
 **Contractor License**, **Insurance**, **Letter of Authorization**, **Location
 Map**, **Plans**, **ROW Photos**, **Traffic Control**. Every one takes PDF plus
 JPEG/JPG/TIF/TIFF/PNG and unlimited files, except **Plans** ("Project Plans for
-Reviews"), which is PDF-only.
+Reviews"), which is PDF-only, and **Letter of Authorization**, which the City cut to
+PDF only between 2026-12-07 and 2026-12-14 [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/315/0/0, attachment setup read through the portal's public API, as of 2026-12-14].
 
 - **Location Map** and **Traffic Control** are the two the City's instruction actually asks for; the traffic-control page count also goes in the Traffic Control Plan quantity field.
 - **Business License**, **Contractor License**, and **Insurance** hold the credentials behind the required licence and workers'-comp fields.
@@ -182,8 +183,8 @@ contractor licence number or class is asked.
 "Applicants must submit the following: Haul Route (if applicable) / CA MUTCD /
 WATCH application (if applicable)". The nine optional slots: **Business
 License**, **Conditions of Approval**, **Haul Route**, **Insurance**, **Letter of
-Authorization**, **Location Map**, **Plans** (PDF only), **ROW Photos**, **Traffic
-Control** — the rest take PDF plus JPEG/JPG/TIF/TIFF/PNG. There is no slot named
+Authorization** (PDF only since December 2026), **Location Map**, **Plans** (PDF only), **ROW Photos**, **Traffic
+Control** — the rest take PDF plus JPEG/JPG/TIF/TIFF/PNG. [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/394/0/0, attachment setup read through the portal's public API, as of 2026-12-14] There is no slot named
 for the MUTCD/WATCH application; ask Public Works where it goes.
 
 **Contacts.** On the default work class: Applicant is required; Customer/Resident,

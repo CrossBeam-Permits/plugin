@@ -271,7 +271,7 @@ Key paths:
 - **AB 2011** (Gov. Code §65912.100-65912.139) — Ministerial approval for 100% affordable on commercial corridors, and mixed-income on commercial corridors. The 2025 Housing Element progress report counts 0 units under AB 2011 / SB 6 (City record; see a CrossBeam reference that is not included in this plugin).
 - **AB 1287** (effective Jan 1 2024) — Stacked density bonus, up to 100% bonus for very-low + moderate-income projects. Layers on top of Ch. 25.96.
 - **Density Bonus Law** (Gov. Code §65915) — Codified in Laguna at Ch. 25.96. Forces concessions, parking reductions, waiver of development standards (including zone height limits and the §25.51.010 ceiling) when no feasibility-justified denial is supported.
-- **SB 9** (Gov. Code §66411.7) — Codified at Ch. 25.95 with restrictive Laguna posture (1,000 sf cap, 16 ft height, 3-year owner-occupancy, no rooftop decks). SB 9 is an R-1 pathway but can produce duplex/4-plex outcomes that flow through this skill.
+- **SB 9** (Gov. Code §66411.7) — State law alone. Laguna's former Ch. 25.95 (1,000 sf cap, 16 ft height, no rooftop decks) has expired; do not apply its limits. SB 9 is an R-1 pathway but can produce duplex/4-plex outcomes that flow through this skill.
 
 #### Step 10 — Verify Submittal Package
 

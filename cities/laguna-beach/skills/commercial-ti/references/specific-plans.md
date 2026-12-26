@@ -105,7 +105,7 @@ Read the zone's own chapter for permitted and conditional uses, lot, setback, he
 | **VHFHSZ** | Ch. 14.70 WUI requirements (see `wui-commercial.md`) |
 | **Historic Register / 1980-81 Inventory** | Heritage Committee review (see `heritage.md`) |
 | **Fuel Modification designation** | Pre-permit fuel modification plans (see `wui-commercial.md` §8) |
-| **FEMA flood zone** | Floodplain Development Permit under Ch. 14.78 (typically not commercial-TI-relevant unless the building footprint is altered) |
+| **FEMA flood zone** | Floodplain Development Permit under Ch. 25.38 (typically not commercial-TI-relevant unless the building footprint is altered) |
 | **Caltrans frontage (PCH / Laguna Canyon Rd)** | Caltrans encroachment permit (see `submittal-package.md`) |
 
 ---

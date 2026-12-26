@@ -1,7 +1,7 @@
 # Submit: Sign Permit — EnerGov type 197
 
-The building permit for a sign. It is the **lightest application in the whole
-Laguna Beach catalog**: one required attachment, no intake questions at all, and
+The building permit for a sign. It is one of the **lightest applications in the
+Laguna Beach catalog**: two required attachments, no intake questions at all, and
 a wizard you can finish in a sitting.
 
 Note what this type is *not*. Planning runs its own **Sign Permit Review** as a
@@ -23,8 +23,8 @@ the mirrored pull is the City source document (not included in this plugin).
 
 ## Before you start
 
-- **A signed permit application.** The only required attachment on this type is "Permit Application", described by the City simply as "Building Application". Sign it before you upload.
-- **Plans are optional here.** The City's written instruction says "Project plans (if applicable)", and the Plans slot on this type is configured as optional. That is unusual — on Grading (214) and Residential (183) it is required.
+- **A signed permit application.** The "Permit Application" upload, described by the City simply as "Building Application", is required. Sign it before you upload.
+- **Plans are required.** Between 2026-12-14 and 2026-12-21 the City moved this type to its full building file set, the same one Residential (183) uses, and its **Plans** slot ("Project Plans for Reviews", one PDF) is required. Before that, plans were optional here. The City's written instruction still says "Project plans (if applicable)"; the portal marks the Plans upload required, so have the sign drawings ready. [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/197/0/0, attachment setup read through the portal's public API, as of 2026-12-21]
 - **A portal account.** See `how-to-submit.md` → "Before any of this".
 - *Our note, not the City's:* the Planning Division publishes its own [Sign Permit application form](https://www.lagunabeachcity.net/home/showpublisheddocument/26375/639192070419070000), and the City publishes a [Sign Brochure](https://www.lagunabeachcity.net/home/showpublisheddocument/12310/637952216925200000). Neither is a portal requirement on this building-permit type; both are worth reading before you draw the sign. See `planning-applications.md` and `forms-index.md`. [source: https://www.lagunabeachcity.net/government/departments/community-development/planning-zoning/applications-handouts, as of 2026-08-09]
 
@@ -52,7 +52,7 @@ and **Engineer**, each "(If applicable)".
 "Helpful forms can be found on the City's website" —
 [Building Applications & Forms](https://www.lagunabeachcity.net/government/departments/community-development/building-permits/applications-forms).
 
-**5 — Attachments.** Signed application; project plans if applicable. See below.
+**5 — Attachments.** Signed application and project plans, both required. See below.
 
 **6 — Signature and submit.** An electronic signature is required.
 
@@ -68,35 +68,45 @@ description and your plans, which is a good argument for writing both carefully.
 
 ## Required attachments
 
-One, PDF, one file:
+Two, PDF, one file each:
 
 | Attachment | The City's description |
 |---|---|
 | Permit Application | Building Application |
+| Plans | Project Plans for Reviews |
 
-The City's written instruction on this step names something different from the
-required slot: "Applicants must submit the following: Project plans (if
-applicable)" — plans, hedged, and no mention of the application. Read together:
-the application is the hard requirement, the plans are the expected-but-optional
-addition. The rest of the instruction, condensed: submit all required documents
-to avoid delays — an incomplete application draws a correction request *before*
-the plans are reviewed at all.
+[source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/197/0/0, attachment setup read through the portal's public API, as of 2026-12-21]
+
+The City's written instruction on this step was not updated: it still reads
+"Applicants must submit the following: Project plans (if applicable)". Go by the
+required slots: the portal marks both uploads required. For a sign, the plans are the
+sign drawings: elevation, dimensions, mounting, and the sign in context on the
+façade. The rest of the instruction, condensed: submit all required documents to
+avoid delays — an incomplete application draws a correction request *before* the
+plans are reviewed at all.
 [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/197/0/0, as of 2026-08-10]
 
 ## Optional attachment slots worth knowing
 
-Eight more categories exist on this type, all PDF unless noted, unlimited files
-unless noted:
+Since a change between 2026-12-14 and 2026-12-21 this type carries the City's full building file set: 55 optional
+slots beyond the two required ones, the same list Residential (183) has (see
+`submit-residential-permit.md`). Before that it had 17 optional slots. All are PDF
+only unless noted, unlimited files unless noted. The ones a sign applicant is likely
+to use:
 
-- **Plans** — "Project Plans for Reviews", one file. Optional on this type, but the City's instruction asks for it "if applicable" and a sign is a drawing-driven review. Volunteer it: elevation, dimensions, mounting, and the sign in context on the façade.
 - **Specification Sheets** — "Project Specification Sheets". Materials, illumination, and cabinet details.
-- **Plan Check Responses** (.doc/.docx/.pdf/.jpg/.jpeg) — where you upload your answers to a correction letter on a resubmittal.
-- **Revision Form** — for a change after the permit exists. The slot's description now links the City's **Building Plan Revision** form directly, https://www.lagunabeachcity.net/home/showpublisheddocument/23603/639274900407100000 (it pointed to the Applications & Forms page before). [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/197/0/0, attachment setup read through the portal's public API, as of 2026-11-24]
+- **Fabrication or Shop Drawings** and **Installation Manual** — the sign maker's drawings and the product's mounting instructions.
+- **Structural Calculations** — for a sign whose mounting or size needs them.
+- **Plan Check Responses** (.doc/.docx/.pdf/.jpg/.jpeg), plus separate **Building**, **Planning**, **Fire**, **Public Works** and **Water Quality Plan Check Response** slots — where you upload your answers to a correction letter on a resubmittal.
+- **Revision Form** and **Revised Permit Application** — for a change after the permit exists. The Revision Form slot's description links the City's **Building Plan Revision** form, https://www.lagunabeachcity.net/home/showpublisheddocument/23603/639274900407100000. [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/197/0/0, attachment setup read through the portal's public API, as of 2026-12-21]
 - **Energy Calculations** and **Energy Calculation Addendum** — Title 24; relevant only if the scope triggers it.
 - **Mechanical Equipment Guide** — the slot is inherited from the City's standard file set; its description carries the standard "REQUIRED FOR ALL A/C PERMITS BY PLANNING" words, which have nothing to do with a sign. Only the Mechanical Permit (186) repeats the instruction on its More Info step.
+- **Issuance paperwork** — the 16 optional slots the City added to the building file sets in December 2026 (SCAQMD receipts, sewer video receipt, school fee receipt, construction staging, MEP Takeoff Sheet, utility approvals and others). What they line up with, and what to tell an applicant: `how-to-submit.md` → "Upload slots for issuance paperwork". [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/197/0/0, attachment setup read through the portal's public API, as of 2026-12-21]
 - **Miscellaneous** (.pdf/.tif/.tiff/.jpeg/.jpg/.png) — photos of the existing façade go well here.
 
-[source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/197/0/0, as of 2026-08-10]
+The rest (grading, soils, water quality, asbestos, survey and similar) rarely apply to a sign.
+
+[source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/197/0/0, attachment setup read through the portal's public API, as of 2026-12-21]
 
 ## Contacts and licences
 
@@ -133,7 +143,7 @@ not quote figures from `fees.md`.
 
 > **Next step:** file a Sign Permit in the City's permit portal —
 > [Sign Permit (type 197)](https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/197/0/0).
-> The signed application is the only required upload; add your sign drawings under the optional **Plans** slot anyway.
+> Upload the signed application and your sign drawings (the **Plans** slot); both are required.
 > Forms live on the [Building Applications & Forms page](https://www.lagunabeachcity.net/government/departments/community-development/building-permits/applications-forms).
 > You'll need a portal account first — [registration guide](https://www.lagunabeachcity.net/home/showpublisheddocument/20625/638678768735230000).
 > Questions: Building Division (949) 497-0715; sign design questions, Planning (949) 497-0713.

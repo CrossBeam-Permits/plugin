@@ -61,7 +61,7 @@ Example: 8" wall on 20" footing = 6" on each side. 8" wall on 24" footing = 8" o
 
 ### Transverse Bars (Optional for Standard Walls)
 For taller walls (>4 ft) or wide footings (>24"):
-- #3 or #4 stirrups/ties at 12"-24" OC perpendicular to wall
+- #3 or #4 stirrups/ties on that project"-24" OC perpendicular to wall
 - Helps resist shear and distributes bearing loads
 
 ---

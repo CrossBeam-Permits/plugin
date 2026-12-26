@@ -2,7 +2,7 @@
 title: "State Housing Law Preemption — Laguna Beach Multi-Unit"
 category: preemption
 relevance: critical
-key_code_sections: "Gov. Code §65915 (Density Bonus); Gov. Code §65913.4 (SB 35 / SB 423 streamlining); Gov. Code §65913.16 (SB 4, faith and college land); Gov. Code §65913.6 (AB 2244, religious-use parking); Gov. Code §65912.100-65912.139 (AB 2011); Gov. Code §66411.7 (SB 9); Gov. Code §65589.5 (Housing Accountability Act); LBMC Ch. 25.95 (SB 9 local impl.); LBMC Ch. 25.96 (Affordable Housing Programs / Density Bonus local impl.)"
+key_code_sections: "Gov. Code §65915 (Density Bonus); Gov. Code §65913.4 (SB 35 / SB 423 streamlining); Gov. Code §65913.16 (SB 4, faith and college land); Gov. Code §65913.6 (AB 2244, religious-use parking); Gov. Code §65912.100-65912.139 (AB 2011); Gov. Code §66411.7 (SB 9); Gov. Code §65589.5 (Housing Accountability Act); LBMC Ch. 25.96 (Affordable Housing Programs / Density Bonus local impl.)"
 ---
 
 # State Housing Law Preemption — Laguna Beach Multi-Unit
@@ -21,7 +21,7 @@ This reference covers the **Laguna-specific interaction** with state law. For th
 | **SB 423 (eff. Jan 1, 2024)** | Same as SB 35 but extends streamlining + narrows Coastal Zone exemption | None | **Some Coastal Zone parcels now SB 35/423 eligible** |
 | **SB 4 (Gov. Code §65913.16, as amended by SB 597)** | Zoning use, density, height (plus one story or 11 ft) and discretionary review for a 100% lower-income project on land a religious institution or independent college owned by Jan 1, 2024 | None (state preempts directly) | **Coastal zone is not an exclusion**, but a CDP is still required (see "SB 4" below) |
 | **AB 2011 (Gov. Code §65912.100-139)** | Discretionary review on commercial-corridor parcels (becomes ministerial) for 100% affordable or mixed-income housing | None | Coastal Act applies but project is ministerial |
-| **SB 9 (Gov. Code §66411.7)** | R-1 only — urban lot splits + duplex by-right | **Ch. 25.95** (Laguna's restrictive impl.: 1,000 sf cap, 16 ft height, 3-year owner-occupancy, no rooftop decks) | Coastal Zone partially preemption-limited; CCC reviewed Laguna SB 9 impl. in 2024 |
+| **SB 9 (Gov. Code §66411.7)** | R-1 only — urban lot splits + duplex by-right | None in force. Former Ch. 25.95 (1,000 sf cap, 16 ft height, no rooftop decks) has expired; do not apply its limits | Coastal Zone partially preemption-limited; the Commission approved Ord. 1692, a new Laguna SB 9 chapter, with modifications in Feb. 2024; the City still lists it as pending |
 | **Housing Accountability Act (Gov. Code §65589.5)** | DRB / Planning Commission ability to deny or downzone housing | None (state preempts directly) | Coastal Act doesn't override HAA findings standard |
 | **Builder's Remedy** | Allows projects to exceed local zoning when city Housing Element not certified | None | Available when triggered |
 
@@ -150,7 +150,7 @@ AB 2011 applies to commercial-zoned parcels in Laguna. The DSP commercial fronta
 
 ### SB 9 Doesn't Directly Hit R-2/R-3
 
-SB 9 is a single-family-residential (R-1) preemption pathway. It can produce duplex / 4-plex outcomes by combining lot splits + duplexes, but it does not directly override R-2 / R-3 zoning. If an SB 9 project is presented as "multi-unit," classify the underlying parcel zoning first — if R-1, route through `../../single-family-residential/SKILL.md` skill + Ch. 25.95. If R-2/R-3, SB 9 does not apply.
+SB 9 is a single-family-residential (R-1) preemption pathway. It can produce duplex / 4-plex outcomes by combining lot splits + duplexes, but it does not directly override R-2 / R-3 zoning. If an SB 9 project is presented as "multi-unit," classify the underlying parcel zoning first — if R-1, route through `../../single-family-residential/SKILL.md` skill and Gov. Code §65852.21 and §66411.7. If R-2/R-3, SB 9 does not apply.
 
 ## Common FAIL / FLAG Patterns
 
@@ -165,7 +165,7 @@ SB 9 is a single-family-residential (R-1) preemption pathway. It can produce dup
 | DRB applies subjective design findings to deny a density bonus project | **FAIL** | Gov. Code §65915 + §65589.5 (HAA) — only objective standards apply |
 | Density Bonus parking treated as base ratio (not §65915(p)) | **FAIL** | Gov. Code §65915(p) — 0.5/studio, 1/1BR, 1.5/2-3BR, 2.5/4+BR |
 | Inclusionary fee disputed without checking current Council resolution | FLAG | Ch. 25.96.070 — fee set annually |
-| SB 9 invoked on R-2/R-3 parcel | **FAIL** | SB 9 / Ch. 25.95 is R-1 only |
+| SB 9 invoked on R-2/R-3 parcel | **FAIL** | Gov. Code §65852.21(a), §66411.7(a)(3)(A): SB 9 is for single-family zones only |
 
 ## Action: Always Run This Test
 

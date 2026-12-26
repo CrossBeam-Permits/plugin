@@ -4,7 +4,7 @@
 **Authority:** LBMC Chapter 25.23 (Ord. 1353, Ord. 1651; certified by the Coastal Commission in
 2020)
 (codified through 2026-04-28); LBMC 25.05.020 (Administrative Use Permit); LBMC 25.96.030(C);
-LBMC 25.95 (SB 9); City short-term lodging page (as of 2026-09-28).
+Gov. Code 65852.21(e) and 66411.7(h) (SB 9; former LBMC 25.95 expired); City short-term lodging page (as of 2026-09-28).
 **Use for:** "Can I rent my house on Airbnb?", "Can I rent my ADU short-term?", "Where is
 short-term rental allowed?", "What permit do I need?", "I bought a house with an existing STR
 permit."
@@ -69,9 +69,9 @@ days" (certified 25.17.050(K)).)
 | Unit | Restriction | Authority |
 |---|---|---|
 | Residential units built with the infill and mixed-use exceptions in C-N, C-1, SLV | Recorded covenant that the units will not be converted to short-term lodging, binding on future owners, recorded before building permits | LBMC 25.96.030(C) |
-| SB 9 units and lots | Rent only for terms **longer than 30 days**; City deed restriction recorded before building permits | LBMC Ch. 25.95 |
+| SB 9 units and lots | Rent only for terms **longer than 30 days** | Gov. Code 65852.21(e), 66411.7(h) |
 | ADUs whose owner takes the affordable-ADU fee refund | Deed restriction that includes the short-term rental prohibition, at least 10 years | LBMC 25.17.070(B) (certified LCP text; the current ADU urgency text, Ord. 1713, may differ, so confirm with Planning) |
-| State-law ADUs | Rental terms longer than 30 days for units created under Gov. Code 66323 | Gov. Code 66323(e); `../../adu/SKILL.md` for the state floor |
+| State-law ADUs | Rental terms longer than 30 days for units created under Gov. Code 66323 | Gov. Code 66323(e) (66323(f) from January 1, 2027); `../../adu/SKILL.md` for the state floor |
 
 In R-1, R-2 and R-3 the zoning ban in 25.23.030(A) also stops a new short-term rental of an ADU; the ADU ordinance's own ban (above) applies first.
 

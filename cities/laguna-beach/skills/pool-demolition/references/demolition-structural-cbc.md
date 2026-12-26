@@ -113,7 +113,7 @@ Table 1705.6 requires:
 
 Fill material shall not include organic, frozen or other deleterious materials. Rock or similar irreducible material greater than 12 inches (305 mm) in any dimension shall not be included in fills.
 
-> **Pool demo application**: Backfill cannot contain organic material, and no rock/debris pieces larger than 12 inches. Demolished bond beam and coping fragments placed on the gravel layer should not exceed 3 inches per standard practice (more conservative than the 12-inch code limit for general fills).
+> **Pool demo application**: Backfill cannot contain organic material, and no rock/debris pieces larger than 12 inches. Demolished bond beam and coping fragments placed on the gravel layer should not exceed 3 inches per standard practice (more conservative than that project's-inch code limit for general fills).
 
 ### J107.5 Compaction
 
