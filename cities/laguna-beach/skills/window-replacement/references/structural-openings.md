@@ -86,11 +86,11 @@ Cripples or blocking above the header are **not required** for non-bearing heade
 ### Single-Member Headers (R602.7.1)
 - Single flat 2" nominal member or wall plate
 - Width not less than wall studs
-- Face nailed top and bottom with 10d box nails at 12" OC
+- Face nailed top and bottom with 10d box nails on that project" OC
 
 ### Built-Up Headers
 - Two or more members with 1/2" spacer
-- Face nailed with 16d common at 16" OC each edge, or 16d box at 12" OC each edge
+- Face nailed with 16d common at 16" OC each edge, or 16d box on that project" OC each edge
 
 ### Rim Board Headers (R602.7.2)
 - Supported at each end by full-height studs

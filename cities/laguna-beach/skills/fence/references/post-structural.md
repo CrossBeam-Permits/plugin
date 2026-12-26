@@ -52,7 +52,7 @@ Source: 2025 California Building Code (Title 24, Part 2), Section 1807.3 — Emb
 | Chain link (residential) | 10 ft OC | Per manufacturer; terminal posts at ends/corners/gates |
 | Ornamental iron | 6-8 ft OC | Per manufacturer; depends on panel weight |
 | Vinyl fence | 6-8 ft OC | Per manufacturer (check wind rating) |
-| Masonry / block wall | N/A (continuous wall) | Pilasters at 12-16 ft OC for walls over 4 ft |
+| Masonry / block wall | N/A (continuous wall) | Pilasters on that project-16 ft OC for walls over 4 ft |
 
 **Wind exposure adjustment:** In high-wind areas (coastal, hilltops, open terrain), reduce post spacing or increase post size. A solid 6 ft fence in 110 mph wind zone can experience 15-20 psf wind pressure.
 

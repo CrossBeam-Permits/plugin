@@ -1,4 +1,4 @@
-# Laguna Beach ADU/JADU Standards — Ord. 1713 (in force) and certified Chapter 25.17 (LCP)
+# Laguna Beach ADU/JADU Standards — Ord. 1713 (expired December 9, 2026) and certified Chapter 25.17 (LCP)
 
 Sources:
 - Urgency Ord. 1713, adopted 2025-03-11, effective on adoption; LBMC 25.17.010 and 25.17.020. Text: the City source document (not included in this plugin) (official PDF https://ecode360.com/LA4953/laws/LF2319836.pdf).
@@ -13,9 +13,9 @@ Law as of 2026-10-10. This file lists Laguna rules. Where a rule only repeats st
 
 | Question | Answer | Source |
 |---|---|---|
-| Local ADU permit for an application filed on or after 3/12/2025 | Ord. 1713 | eCode360 Ch. 25.17 editor's note (2026-09-17); City ADU & JADU Application (Aug. 2026), footnote 3 |
-| Expiry | eCode360 lists Ord. 1713 "Expires December 9, 2026". UNSETTLED what applies after that date; confirm with Planning at pre-application | eCode360 New Laws |
-| Permanent replacement | Ord. 1715, adopted 2025-03-25, pending at the Coastal Commission as LCP-5-LGB-25-0036-1 (Oct. 2026 agenda item 17b, postponed). Not in force | the City source document (not included in this plugin) |
+| Local ADU permit for an application filed 3/12/2025 through 12/9/2026 | Ord. 1713 | eCode360 Ch. 25.17 editor's note (2026-09-17); City ADU & JADU Application (Aug. 2026), footnote 3 |
+| Local ADU permit for an application filed after 12/9/2026 | The certified Chapter 25.17 (Part C), with state ADU law over it: where the certified text is stricter than Gov. Code 66310-66342, the state rule applies (Gov. Code 66316). Ord. 1713 expired December 9, 2026 and no Council agenda through December 15, 2026 extends it | eCode360 Ordinance List (read 2026-12-23); Gov. Code 66316 |
+| Permanent replacement | Ord. 1715, adopted 2025-03-25, approved by the Coastal Commission with suggested modifications on November 5, 2026 (LCP-5-LGB-25-0036-1, item Th10a). Not in force until the Council adopts them and the Commission certifies | the City source document (not included in this plugin) |
 | LCP-conformity finding on a CDP | Certified Chapter 25.17 (Ord. 1687/1691) and the rest of the certified LCP | 25.17.010(d)(1)(B); 25.17.020(d)(1); 25.07.012(G)(1) |
 | Certification of Ord. 1713 | None found. The City relied on Conway v. City of Imperial Beach (1997) 52 Cal.App.4th 78 to make the interim ordinance effective without certification. Ord. 1713 recites that Commission staff said some AB 2533 / SB 1211 changes "are not authorized to be made via an interim ordinance without Coastal Commission certification" | the City source document (not included in this plugin) |
 
@@ -201,4 +201,4 @@ track; they differ only in the vehicle.
 
 ## Fees
 
-Do not quote dollar amounts. Use the fee tool (`estimate_fees`, Master Fee Schedule). Impact-fee limits (none under 750 sf; proportional above) are state floor; Ord. 1713 restates them in 25.17.010(h).
+Do not quote dollar amounts. Use the fee tool (`estimate_fees`, Master Fee Schedule). Impact-fee limits (none under 750 sf; proportional above) are state floor; Ord. 1713 restates them in 25.17.010(h). From January 1, 2027, for up to two ADUs on the lot, only the area over 750 sq ft is charged, in proportion to the main house (Gov. Code § 66311.5(c)(1)).

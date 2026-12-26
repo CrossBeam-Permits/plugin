@@ -5,7 +5,7 @@ metadata:
   version: "2.0"
   source: "HCD ADU Handbook, January 2025 (54 pages) + January 2026 Addendum (pages 55-58); Urgency Ord. 1713 (adopted 2025-03-11; LBMC 25.17.010, 25.17.020); certified LCP Chapter 25.17 (Ord. 1687 and 1691, certified 2023-09-07); LBMC Ch. 25.07 (CDPs); Urgency Ord. 1732 (LBMC 25.05.040, 25.05.045, 25.08 ESA definition); City ADU & JADU Application (Updated August 2026); Coastal Commission report F9a, Nov. 2024; Gov. Code 66317, 66329"
   authority: "California Building Standards Commission and City of Laguna Beach"
-  law_as_of: "2026-10-10"
+  law_as_of: "2026-12-23"
   generated: "Generated from the CrossBeam corpus. Edit the source, not this file."
 ---
 
@@ -142,16 +142,18 @@ Laguna ADUs are harder than in most California cities. Most of the city is in th
 
 ### STEP 0: Which Chapter 25.17 applies (read first)
 
-| Text | Status as of 2026-10-10 | Use it for | Source |
+| Text | Status as of 2026-12-23 | Use it for | Source |
 |---|---|---|---|
-| **Urgency Ord. 1713** (sections 25.17.010 and 25.17.020) | In force. Applies to applications that include an ADU or JADU filed on or after March 12, 2025. eCode360 lists it "Expires December 9, 2026". Not certified by the Coastal Commission. | The local ADU permit: approval path, local standards, process | the City source document (not included in this plugin); City ADU & JADU Application (Aug. 2026), footnote 3: "As of March 2025, LBMC Chapter 25.17 is replaced by Urgency Ordinance No. 1713." |
-| **Certified LCP Chapter 25.17** (Ord. 1687 and 1691; sections 25.17.010-25.17.110) | Certified 2023-09-07. Still the text eCode360 shows. | The LCP-conformity finding for an ADU that needs a CDP | the municipal code (LBMC 25.17); the City source document (not included in this plugin) |
+| **Urgency Ord. 1713** (sections 25.17.010 and 25.17.020) | **Expired December 9, 2026** (the City's Ordinance List on eCode360; no extension on any City Council agenda through December 15, 2026). Not certified by the Coastal Commission. | The local ADU permit for an application filed March 12, 2025 through December 9, 2026: approval path, local standards, process | the City source document (not included in this plugin); City ADU & JADU Application (Aug. 2026), footnote 3: "As of March 2025, LBMC Chapter 25.17 is replaced by Urgency Ordinance No. 1713." |
+| **Certified LCP Chapter 25.17** (Ord. 1687 and 1691; sections 25.17.010-25.17.110) | Certified 2023-09-07. The codified text on eCode360, and the only City ADU chapter in force since Ord. 1713 expired. | The LCP-conformity finding for an ADU that needs a CDP, and the local rules for an application filed after December 9, 2026 | the municipal code (LBMC 25.17); the City source document (not included in this plugin) |
 | Urgency Ord. 1707 / 1709 | Applied to ADU applications filed 12/11/2024-1/14/2025 (1707) and 1/1/2025-3/11/2025 (1709) | Older applications only | eCode360 editor's note, recorded in the Ord. 1713 file |
-| **Ord. 1715** (permanent replacement, adopted 2025-03-25) | NOT certified. Pending as LCP-5-LGB-25-0036-1; on the October 2026 Commission agenda (item 17b) and postponed | Nothing yet | the City source document (not included in this plugin) |
+| **Ord. 1715** (permanent replacement, adopted 2025-03-25) | NOT in force. The Commission approved it **with suggested modifications** on November 5, 2026 (LCP-5-LGB-25-0036-1, item Th10a). It takes effect only after the City Council adopts the modifications and the Commission certifies; no Council item through December 15, 2026 | Nothing yet | the City source document (not included in this plugin); [staff report Th10a](https://documents.coastal.ca.gov/reports/2026/11/Th10a/Th10a-11-2026-report.pdf) |
 
 - Ord. 1713 renumbers the chapter. Cite 25.17.010(a)-(j) and 25.17.020(a)-(d). Do not cite the certified section numbers (25.17.030, 25.17.040, 25.17.050) as the local rule.
 - Ord. 1730 and Ord. 1732 do not amend Chapter 25.17.
-- **UNSETTLED:** which ADU rules apply to an application filed after December 9, 2026, or after Ord. 1715 is certified. Confirm with Planning at pre-application.
+- **Application filed after December 9, 2026:** use the certified Chapter 25.17 (25.17.010-25.17.110) with state ADU law over it. The certified text predates the 2025 and 2026 state amendments, and under Gov. Code 66316 an ADU ordinance that does not meet state law is "null and void" and the state standards apply until the City adopts one that does. So where the certified text is stricter than Gov. Code 66310-66342, apply the state rule and say so. In the coastal zone the LCP findings still use the certified text (STEP 4).
+- The steps below quote Ord. 1713. For an application filed after December 9, 2026, use them only for the state-law points they restate, and take local limits from the certified text.
+- **UNSETTLED:** eCode360's editor's note on Chapter 25.17 (September 17, 2026) still says the urgency ordinance "remains in effect"; it was written before the expiry date. If the City shows a later extension, that extension governs.
 
 Full standards for both texts: `references/city-adu-ordinance.md`.
 
@@ -398,7 +400,7 @@ Load these on demand. Paths are relative to this file.
 **Laguna Beach rules**
 
 - `references/city-adu-faq.md` — Laguna Beach ADU/JADU — FAQ & Coastal Development Permit Process
-- `references/city-adu-ordinance.md` — Laguna Beach ADU/JADU Standards — Ord. 1713 (in force) and certified Chapter 25.17 (LCP)
+- `references/city-adu-ordinance.md` — Laguna Beach ADU/JADU Standards — Ord. 1713 (expired December 9, 2026) and certified Chapter 25.17 (LCP)
 - `references/city-coastal-permits.md` — Laguna Beach ADU — Coastal Development Permit Requirements
 
 ---

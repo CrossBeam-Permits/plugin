@@ -11,9 +11,9 @@ Sources:
 
 ## Chapter Reconciliation — Ch. 25.38 is Operative
 
-Earlier versions of this overlay incorrectly cited "Ch. 14.78." That chapter does not exist in the current LBMC. The operative floodplain management chapter is **LBMC Ch. 25.38**, sitting under Title 25 (Zoning). Verified via a clean scrape of the ecode360 table of contents on 2026-05-12.
+Earlier versions of this overlay incorrectly cited "Ch. 14.78" for floodplain rules. Ch. 14.78 is real, but it is **Geology Report: Preparation and Requirements** (Title 14, Buildings and Construction), not floodplain management. The operative floodplain management chapter is **LBMC Ch. 25.38**, sitting under Title 25 (Zoning). Verified against the eCode360 Title 14 and Title 25 tables of contents on 2026-12-21.
 
-Always cite **Ch. 25.38**. If a downstream artifact still references "Ch. 14.78," it is stale and should be patched.
+For floodplain rules always cite **Ch. 25.38**. Cite Ch. 14.78 only for geology reports.
 
 ---
 

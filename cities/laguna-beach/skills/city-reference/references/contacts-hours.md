@@ -99,7 +99,7 @@ states these hours.
 The appointment page says **"walk-ins are served in the afternoon"** with no appointment
 necessary. That is the **04/19/2021** edition of the handout, which set walk-in OTC at
 **12:30 – 4:00 p.m.** The City replaced it on **06/08/2026** with the 7:30 a.m. – 2:00 p.m.
-window and the 12:45 p.m. last check-in. The web page has not been updated. [source: https://www.lagunabeachcity.net/government/departments/community-development/building-permits/appointment-for-counter-plan-review, as of 2026-06-18]
+window and that project's:45 p.m. last check-in. The web page has not been updated. [source: https://www.lagunabeachcity.net/government/departments/community-development/building-permits/appointment-for-counter-plan-review, as of 2026-06-18]
 
 **How to answer:** give the handout hours — a resident who arrives at 8 a.m. expecting an
 afternoon-only walk-in window loses a morning. Say the City's page still shows the old

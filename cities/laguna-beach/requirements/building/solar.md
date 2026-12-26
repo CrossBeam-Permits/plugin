@@ -22,7 +22,7 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Scopes: Residential solar
 - Applies when: Is this an ordinary roof-mounted PV plan-check submittal, including a mixed packet whose other application is a reroof, remodel, or similar non-SolarAPP+ filing, rather than a standalone SolarAPP+ automated issuance packet?
   - If yes: Submit the digital plan set for the roof-mounted PV system.
-  - If no: Do not omit it because solar equipment or SolarAPP+ documents appear on a reroof, remodel, or other non-SolarAPP+ application.
+  - If no: Solar equipment or SolarAPP+ documents on a reroof, remodel, or other non-SolarAPP+ application do not make it inapplicable.
 - What the City asks for: Submit the digital plan set for the roof-mounted PV system.
 - Source: City of Laguna Beach Building Division staff guidance
 - Note: Reported by City staff. It is not printed in a published City handout. Confirm with the Building Division.

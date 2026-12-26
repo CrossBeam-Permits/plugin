@@ -8,7 +8,7 @@ The City's published lists (the plan-sheet matrix, `residential-plan-sheets.md` 
 
 ## When a required sheet is complete enough
 
-For the Site Plan, Title Sheet, Cross Sections, Elevation Views and Floor Plans, the intake planner accepts the sheet when the elements the City lists for it are substantially shown. As observed at the City's intake, a sheet is generally accepted when at least 50% of the elements that apply to the project are shown. An element that does not apply to the project is not counted. When a sheet falls short, the City names each missing element in the words of its application, not just the sheet.
+For the Site Plan, Title Sheet, Cross Sections, Elevation Views, Roof Plan and Floor Plans, the intake planner accepts the sheet when the elements the City lists for it are substantially shown. As observed at the City's intake, a sheet is generally accepted when at least 50% of the elements that apply to the project are shown. An element that does not apply to the project is not counted. When a sheet falls short, the City names each missing element in the words of its application, not just the sheet.
 
 Basis: Planning Division staff guidance, September 2026; Planning Division staff guidance, May 2026
 
