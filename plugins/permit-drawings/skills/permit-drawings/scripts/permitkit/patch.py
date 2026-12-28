@@ -242,7 +242,7 @@ def _opening_change(oid, a, b, wall, new_wall) -> list:
     if bool(a.get("sliding")) != bool(b.get("sliding")):
         other = [Change(oid, "opening", f"{word} {'now slides' if b.get('sliding') else 'no longer slides'}", a, b, draws=False,
                         why="another type of door is another symbol: draw it by hand, with its tag and schedule row")]
-    y = [(w["bottom"] + o["sill"], w["bottom"] + o["sill"] + o["height"]) for w, o in ((wall, a), (new_wall, b))]
+    y = place.opening_heights(a), place.opening_heights(b)
     d = [lo2 - lo, hi2 - hi, y[1][0] - y[0][0], y[1][1] - y[0][1]]
     if max(map(abs, d)) < EPS_FT:
         return other

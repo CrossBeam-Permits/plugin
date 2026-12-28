@@ -59,7 +59,7 @@ class Scan:
     """A page's pictures, read: `lines` as if the sheet lay straight, `paper` the color of its bare paper."""
     lines: list
     straight: Straight
-    paper: tuple
+    paper: tuple | None
     dark: bytes
     w: int
     h: int
@@ -142,8 +142,9 @@ def gray(pdf_path: str, page: int, dpi: int = DPI):
     return int(m[1]), int(m[2]), run.stdout[m.end():]
 
 
-def read(pdf_path: str, page: int, boxes, tilt=None, dpi: int = DPI):
-    """What a page's pictures show (`Scan`), or None when the page cannot be rendered here."""
+def read(pdf_path: str, page: int, boxes, tilt=None, dpi: int = DPI, paper=True):
+    """What a page's pictures show (`Scan`), or None when the page cannot be rendered here. paper: its color is wanted
+    too, which renders the page once more."""
     got = gray(pdf_path, page, dpi)
     if got is None:
         return None
@@ -165,7 +166,7 @@ def read(pdf_path: str, page: int, boxes, tilt=None, dpi: int = DPI):
             (p, q) = (straight.to(e if flat else e[::-1]) for e in ends)
             mid = (p[1] + q[1]) / 2 if flat else (p[0] + q[0]) / 2
             out.append((p[0], mid, q[0], mid) if flat else (mid, p[1], mid, q[1]))
-    return Scan(out, straight, _paper(pdf_path, page, dpi, ink, w, h, boxes, k), ink, w, h, k)
+    return Scan(out, straight, _paper(pdf_path, page, dpi, ink, w, h, boxes, k) if paper else None, ink, w, h, k)
 
 
 def _paper(pdf_path, page, dpi, ink: bytes, w: int, h: int, boxes, k: float, side: float = 16.0) -> tuple:

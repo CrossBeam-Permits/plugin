@@ -20,7 +20,7 @@ import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import fields, replace
 
-from . import angled, beside, built, patch, pixels, place
+from . import angled, beside, built, patch, pixels, place, strayed
 from .answers import BY_HAND, PICTURED, READ, STAMP, STANDARD, question
 from .display import Page
 from .pdf import write_pdf
@@ -29,8 +29,6 @@ from .pdfpage import PageError, count_pages, load
 from .redraw import PICTURE, grown, inside, merged, overlap, redraw
 
 SCHEMA = "permitkit-revise/1"
-#: A moved line must sit this close to where the new 3D has it, in inches of the house.
-CLOSE_IN = 0.75
 _BOXES = ("from", "to", "box", "within")
 _BUILT = {"plan": angled.on_plan, "elevation": built.Side}
 _LISTS = ("wipes", "pieces", "cuts", "fills", "adds", "drops", "copies", "words", "rows")
@@ -67,7 +65,7 @@ def _pictures(sheet) -> list:
     return [b for b in merged(boxes, 1.0) if (b[2] - b[0]) * (b[3] - b[1]) > 0.02 * area]
 
 
-def scanned(sheet, tilt=None):
+def scanned(sheet, tilt=None, paper=True):
     """The pictures on a page, read (pixels.Scan). None when it has none, or cannot be rendered here."""
     boxes = _pictures(sheet)
     if not boxes:
@@ -77,19 +75,22 @@ def scanned(sheet, tilt=None):
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "page.pdf")
         write_pdf([page], path)
-        return pixels.read(path, 1, boxes, tilt=tilt)
+        return pixels.read(path, 1, boxes, tilt=tilt, paper=paper)
 
 
-def _seen(sheet, before, after, find=True, tilt=None) -> tuple:
+def _in_picture(sheet, before, after, scan, find=True):
+    return patch.SheetPatch("", sheet, before, after, lines=place.Lines(scan.lines), tilt=scan.tilt, find=find, picture=True, scan=scan)
+
+
+def _seen(sheet, before, after, find=True, tilt=None, paper=True) -> tuple:
     """How the 3D lies on a sheet: (read from its lines, read from its pictures or None, why not)."""
     sp = patch.SheetPatch("", sheet, before, after, find=find)
     if not _pictures(sheet):
         return sp, None, ""
-    got = scanned(sheet, tilt)
+    got = scanned(sheet, tilt, paper)
     if got is None:
         return sp, None, "part of this page is a picture and pdftoppm is not installed, so it could not be read"
-    pic = patch.SheetPatch("", sheet, before, after, lines=place.Lines(got.lines), tilt=got.tilt, find=find, picture=True, scan=got)
-    return sp, pic, ""
+    return sp, _in_picture(sheet, before, after, got, find), ""
 
 
 def _moved_on(views, sp, model) -> list:
@@ -358,15 +359,32 @@ def check(before: dict, after: dict, was: Sheet, now: Sheet, changes: list, view
 
     Each moved line is looked for where the new 3D has it, and every printed size that measured true before must
     still measure true between its two ends."""
-    olds = _seen(was, before, after, find=views is None)
+    olds = _seen(was, before, after, find=views is None, paper=False)
     if views is not None:
         olds[0].views = _moved_on(views, olds[0], before)
-    news = _seen(now, before, after, find=False, tilt=olds[1].scan.tilt if olds[1] else None)
+    news = _seen(now, before, after, find=False, tilt=olds[1].scan.tilt if olds[1] else None, paper=False)
     wrong, off = [], []
     for old, new, st in ((olds[0], news[0], None), (olds[1], news[1], olds[1] and olds[1].scan.straight)):
         if old is not None and new is not None:
             _measure(old, new, st, changes, wrong, off)
     return {"lines_measured": len(off), "worst_off_in": round(max(off, default=0.0), 2)}, list(dict.fromkeys(wrong)), olds[0].views
+
+
+def by_hand(models, sheets: list, now: Sheet, boxes: list, views=None) -> list:
+    """[(what, box)] of the walls and openings that the hand's own drawing in the boxes took from where the 3D has them
+    (strayed.py). sheets: as they were before a hand came to them, the original first. views: as `check` found them."""
+    first = sheets[0]
+    if views is None:
+        views = patch.SheetPatch("", first, *models).views
+    out = []
+    if edges := strayed.touched(*models, views, boxes):
+        out += strayed.away(edges, [strayed.lines(s, edges) for s in sheets], strayed.lines(now, edges), boxes)
+    if any(overlap(p, b) for p in _pictures(first) for b in boxes) and (was := scanned(first, paper=False)):
+        back = was.straight.back
+        if edges := strayed.touched(*models, _in_picture(first, *models, was).views, boxes, back):
+            rest = [scanned(s, was.tilt, paper=False).lines for s in (*sheets[1:], now)]
+            out += strayed.away(edges, [was.lines, *rest[:-1]], rest[-1], boxes, back)
+    return out
 
 
 def _measure(old, new, st, changes, wrong, off) -> None:
@@ -390,7 +408,7 @@ def _measure(old, new, st, changes, wrong, off) -> None:
                 if start is None:
                     continue
                 miss = None if got is None else abs(got - start) / view.per_ft * 12
-                if miss is None or miss > CLOSE_IN:
+                if miss is None or miss > place.CLOSE_IN:
                     wrong.append(f"{c.part}: its {e.what} is not where the new 3D has it")
                 else:
                     off.append(miss)

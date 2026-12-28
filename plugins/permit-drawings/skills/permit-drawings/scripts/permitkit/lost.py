@@ -27,7 +27,7 @@ from .built import _runs, _strokes_of
 from .patch import _around
 from .pdfmarks import Sheet
 from .pdfpage import PageError, count_pages, load
-from .redraw import _at, clip, gray, grown, inside, merged, outside, overlap
+from .redraw import _at, clip, gray, grown, inside, merged, overlap, uncovered
 
 #: Two places are the same place within this many points.
 SAME = 0.6
@@ -54,10 +54,7 @@ class _Page:
                 continue
             whole = set(m.lines)
             for ln in dict.fromkeys(_strokes_of(m)):
-                left = [ln]
-                for at, box in self.covers:
-                    left = outside(left, box) if at > i else left
-                for part in left:
+                for part in uncovered([ln], i, self.covers):
                     if math.dist(part[:2], part[2:]) > 0.05:
                         self.lines.append(part)
                         self.straight.append(ln in whole)

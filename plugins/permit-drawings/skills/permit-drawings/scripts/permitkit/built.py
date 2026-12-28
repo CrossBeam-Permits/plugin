@@ -434,7 +434,7 @@ class Plan(_Drawn):
         if c.kind == "wall" and c.old:
             edges = [bare for e in edges for bare in self._bare(wall, e)]
         now = place.plan_edges(self.sp.after, self.view.name)
-        close = 0.75 / 12                                   # feet, as patchset.CLOSE_IN
+        close = place.CLOSE_IN / 12
         out = []
         for e in edges:
             if c.old and any(n.axis == e.axis and abs(n.at - e.at) < 2 * close and n.lo < e.hi and n.hi > e.lo for n in now):
