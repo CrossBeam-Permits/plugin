@@ -54,6 +54,7 @@
         "scripts/permitkit/redraw.py",
         "scripts/permitkit/sizes.py",
         "scripts/permitkit/retag.py",
+        "scripts/permitkit/strayed.py",
         "scripts/permitkit/pdfmarks.py"
       ]
     }

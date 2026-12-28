@@ -130,6 +130,13 @@ def outside(lines, b) -> list:
     return out
 
 
+def uncovered(lines, i, covers) -> list:
+    """What is left of the lines of mark number i under the covers [(mark number, box)] that are drawn later."""
+    for at, box in covers:
+        lines = outside(lines, box) if at > i else lines
+    return lines
+
+
 class _Piece:
     def __init__(self, d):
         self.a, self.b = tuple(d["from"]), tuple(d["to"])
@@ -287,7 +294,7 @@ def redraw(sheet: Sheet, plan: dict) -> tuple:
     pieces = [_Piece(d) for d in plan.get("pieces", ()) if not d.get("picture")]
     cuts, fills, rows = plan.get("cuts", ()), plan.get("fills", ()), plan.get("rows", ())
     adds, drops, copies = plan.get("adds", ()), plan.get("drops", ()), [_Piece(d) for d in plan.get("copies", ())]
-    done = {"moved": 0, "cut": 0, "filled": 0, "words": [], "typed": [], "rows": 0, "added": 0, "dropped": 0, "pictures": 0, "missing": [], "outside": []}
+    done = {"moved": 0, "cut": 0, "filled": 0, "words": [], "typed": [], "rows": 0, "added": 0, "dropped": 0, "pictures": 0, "hidden": 0, "missing": [], "outside": []}
     edits: dict = {}
     words: dict = {}
     phrases = sheet.phrases()
@@ -482,6 +489,7 @@ def _redraw_pictures(sheet, plan, edits, done) -> None:
             streams.setdefault(m.where[0], []).append(m)
     for mine in streams.values():
         here = max(mine, key=lambda m: m.where[1])
+        done["hidden"] += _is_tile(sheet, here)
         out = [b"/" + here.text.encode("latin-1") + b" Do", b""]
         for a, t, paper in jobs:
             if a is None:
@@ -492,6 +500,14 @@ def _redraw_pictures(sheet, plan, edits, done) -> None:
                     out.append(tile_bytes(m, [_cut_to(a, t, m.box)], here, tilt))
                     done["pictures"] += 1
         edits[here.where] = b"\n".join(out) + b"\n"
+
+
+def _is_tile(sheet, picture) -> bool:
+    """A redraw put this picture there (pdfmarks.tile_bytes): paper, the same shape as a clip, and the picture in it. What
+    is drawn after it, in its place, shows only inside that clip."""
+    i = next(i for i, m in enumerate(sheet.marks) if m is picture)
+    before = sheet.marks[max(i - 2, 0):i]
+    return [m.kind for m in before] == ["fill", "clip"] and before[0].box == before[1].box
 
 
 def _cut_to(a, t, b):

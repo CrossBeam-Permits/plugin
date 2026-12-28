@@ -34,6 +34,7 @@ BIAS = 40000                # room to shift both ways
 REACH = 2.2                 # points: a line this close to an edge can be that edge
 CLOSE = 1.6                 # points: the most the settled edges may be off, nine times in ten
 CLOSE_FT = 1.2 / 12         # and the same in the house's own size, so a tiny scale cannot hide a bad fit
+CLOSE_IN = 0.75             # inches of the house: a line that was drawn must sit this close to where the new 3D has it
 MIDDLE = 0.5                # points: the most the middle edge may be off; edges near lines by chance are about 1 off
 CHANCE = 0.55               # the least a fit must beat what the same edges land on when slid about at random
 SMALLEST, LARGEST = 8.0, 80.0       # points per foot: the sizes a view is looked for at
@@ -91,6 +92,11 @@ def opening_span(wall, opening) -> tuple:
     way = 1 if wall["b"][i] >= wall["a"][i] else -1
     mid = wall["a"][i] + way * opening["offset"]
     return mid - opening["width"] / 2, mid + opening["width"] / 2
+
+
+def opening_heights(opening) -> tuple:
+    """The heights of an opening's sill and head. In the 3D a sill is a height in the house, not above its wall's foot."""
+    return opening["sill"], opening["sill"] + opening["height"]
 
 
 def cut_walls(model, level, angled=False) -> list:
@@ -154,13 +160,13 @@ def side_edges(model, side) -> list:
         seen[w["id"]] = (w, b, front)
         for o in (o for o in model["openings"] if o["wall"] == w["id"]):
             lo, hi = opening_span(w, o)
-            y0, y1 = w["bottom"] + o["sill"], w["bottom"] + o["sill"] + o["height"]
+            y0, y1 = opening_heights(o)
             if any(a < (lo + hi) / 2 < c and lowest < (y0 + y1) / 2 < top for a, c, _, lowest, top in front):
                 continue
             u0, u1 = sorted((sign * lo, sign * hi))
             out += [Edge("u", u0, -y1, -y0, o["id"], "jamb"), Edge("u", u1, -y1, -y0, o["id"], "jamb"),
                     Edge("v", -y1, u0, u1, o["id"], "head")]
-            if o["sill"] > 0.3:
+            if y0 - w["bottom"] > 0.3:
                 out.append(Edge("v", -y0, u0, u1, o["id"], "sill"))
     i = 0 if along == "x" else 1
     for w, b, front in seen.values():

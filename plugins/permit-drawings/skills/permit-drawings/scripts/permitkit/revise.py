@@ -567,23 +567,30 @@ def _original(sh: dict, base_dir: str):
 
 def _redrawn(sh: dict, vp: VectorPage, models, frame) -> tuple:
     """(the page with its own lines moved, what was done, words the kit has to print itself, the sheets a hand drew on:
-    the original, and the one with the 3D's own steps when hand steps follow)."""
+    the original, and each one where hand steps follow the 3D's own, the views the kit measured at or None)."""
     changes = [dict(ch, points=[v * (frame.w, frame.h)[i % 2] for i, v in enumerate(ch["box"])])
                for ch in sh["changes"] if "redraw" in ch]
     if not changes:
-        return vp, None, [], [vp]
+        return vp, None, [], [vp], None
     where = f"sheet {sh['sheet_id']}"
     patchset, redraw = _patch_module()
     steps = patchset.patch.steps(*models) if models else []
-    facts, typed, views, was, drawn_on = {}, [], None, None, [vp]
+    facts, typed, views, was, drawn_on, kits = {}, [], None, None, [vp], False
     for n in sorted({ch.get("step", 1) for ch in changes}):
         mine = [ch for ch in changes if ch.get("step", 1) == n]
-        if steps and n > len(steps) and len(drawn_on) == 1:
+        by_hand = any(not ch.get("parts") for ch in mine)
+        if by_hand and kits:
             drawn_on.append(vp)
+        kits = any(ch.get("parts") for ch in mine) or kits and not by_hand
         vp, was, did, words, views = _one_step(vp, was, mine, steps[n - 1] if n <= len(steps) else None, frame, where, views)
+        # The kit's own step may touch a picture that lies under its lines; what a hand means for the picture would not show.
+        under_lines = did.keys() & {"moved", "cut", "filled"} and not any(ch["redraw"].get("wipes") for ch in mine)
+        _need(not did.pop("hidden", 0) or under_lines or not by_hand,
+              f"{where}: part of it is a picture, and a picture is cut and slid in one step. Give its wipes, pieces, fills and words with a paper "
+              "the step of the others there, or draw over it with remove, text or detail")
         typed += words
         facts = _both(facts, did)
-    return vp, facts, typed, drawn_on
+    return vp, facts, typed, drawn_on, views
 
 
 def _both(a: dict, b: dict) -> dict:
@@ -753,9 +760,9 @@ def build_page(sh: dict, spec: dict, base_dir: str, models=None) -> tuple[Page, 
     original, file_name, w_in, h_in = _original(sh, base_dir)
     frame = _Frame(w_in * PT, h_in * PT)
     source = original.sha256
-    typed, moved, drawn_on = [], None, []
+    typed, moved, drawn_on, views = [], None, [], None
     if isinstance(original, VectorPage):
-        original, moved, typed, drawn_on = _redrawn(sh, original, models, frame)
+        original, moved, typed, drawn_on, views = _redrawn(sh, original, models, frame)
     page = Page(sid, frame.w, frame.h)
     page.title = str(sh.get("title") or "")
     page.image(original, (0, 0, frame.w, frame.h), fit="fill", layer="back",
@@ -823,22 +830,33 @@ def build_page(sh: dict, spec: dict, base_dir: str, models=None) -> tuple[Page, 
         report["warning"] = (f"drawn over a picture of the sheet ({report['dpi']} dpi), not the sheet's own PDF page: "
                              "use download.vector_page from crossbeam_get_sheet_image download: true as page_pdf "
                              "when it is there")
-    if look := _look_again(sid, drawn_on, page):
+    if look := _look_again(sh, drawn_on, page, models, views):
         report["look_again"] = look
     return page, report
 
 
-def _look_again(sid: str, drawn_on: list, page: Page) -> list:
-    """Every spot of the finished sheet that looks damaged beside the ones it was drawn on (lost.py)."""
+def _look_again(sh: dict, drawn_on: list, page: Page, models, views) -> list:
+    """Every spot of the finished sheet that looks damaged beside the ones it was drawn on (lost.py), and every wall and
+    opening that a hand took from its place in the 3D (strayed.py). models, views: as `_redrawn` takes and gives them."""
+    sid, size = sh["sheet_id"], (page.width, page.height)
     if not drawn_on or not optional.installed("patch"):
         return []
     from . import lost
     try:
-        now = lost.Sheet(load_page(write_pdf([page])))
-        spots = lost.look_again(lost.Sheet(drawn_on[0]), now)
-        for before in drawn_on[1:]:                         # what a hand took from the lines the kit drew, not named yet
-            spots += [s for s in lost.look_again(lost.Sheet(before), now)
+        now, sheets = lost.Sheet(load_page(write_pdf([page]))), [lost.Sheet(vp) for vp in drawn_on]
+        spots = lost.look_again(sheets[0], now)
+        for before in sheets[1:]:                           # what a hand took from the lines the kit drew, not named yet
+            spots += [s for s in lost.look_again(before, now)
                       if not any(s["what"] == t["what"] and _overlap(s["box"], t["box"]) for t in spots)]
+        boxes = [[v * size[i % 2] for i, v in enumerate(ch["box"])] for ch in sh["changes"]
+                 if not ch.get("parts") and ch.keys() & {"redraw", "detail", "remove"}]
+        if models and boxes:
+            try:
+                spots += [{"what": what, "box": [v / size[i % 2] for i, v in enumerate(box)]}
+                          for what, box in _patch_module()[0].by_hand(models, sheets, now, boxes, views)]
+            except (ArithmeticError, LookupError, TypeError, ValueError) as exc:           # it only advises: the drawing is not lost for it
+                spots += [{"what": f"your own drawing could not be measured against the 3D ({type(exc).__name__}: {exc}): compare them by eye", "box": box}
+                          for box in ([v / size[i % 2] for i, v in enumerate(b)] for b in boxes)]
     except PageError as exc:
         return [{"sheet": sid, "what": f"the kit cannot read this sheet's lines ({exc}): compare it with the original by eye", "at": []}]
     return [{"sheet": sid, **row} for row in lost.in_short(spots)]
