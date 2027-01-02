@@ -112,7 +112,7 @@ Applies "to the C-N, C-1, and SLV zoning districts only" (§25.96.030(B)). Every
 | **(2) Nonconforming open space.** Residential above an existing commercial ground floor may reduce the nonresidential open space "only as necessary to accommodate access improvements, bicycle storage, and trash storage serving the residential use" | Existing commercial ground floor | §25.96.030(C)(2) |
 | **(3) Major-remodel nonconformities.** "Residential additions that constitute a major remodel of an existing building or structure shall not be required to bring nonconformities associated with the non-residential use or uses into compliance with this Title, including nonconforming parking, provided that the project constitutes a major remodel due to the size of the floor area addition only." | Not available "when a project meets one or more of the major remodel demolition thresholds"; bluff and shoreline policies (LUE 7.3, 10.2) still apply | §25.96.030(C)(3) |
 
-That project's letter (2026-10-08) and, per the Tyler record summary, that project's resolution (2026-0844) cite this as "25.95.030(C)(3)". Ch. 25.95 is the SB 9 chapter; the codified section is §25.96.030(C)(3).
+That project's letter (2026-10-08) and, per the Tyler record summary, that project's resolution (2026-0844) cite this as "25.95.030(C)(3)". Ch. 25.95 was the SB 9 chapter (expired); the codified section is §25.96.030(C)(3).
 
 Related rules in Ch. 25.96:
 

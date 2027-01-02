@@ -1,6 +1,6 @@
 # Laguna Beach ADU/JADU — FAQ & Coastal Development Permit Process
 
-Source: `adu-jadu-faq.pdf` (City of Laguna Beach, LBMC Chapter 25.17). The current City ADU & JADU Application (Updated August 2026) carries a newer FAQ as its Exhibit A.
+Source: `adu-jadu-faq.pdf` (City of Laguna Beach, LBMC Chapter 25.17). The current City ADU & JADU Application (Updated December 2026) carries a newer FAQ as its Exhibit C.
 
 > **Read with `../SKILL.md`.** This FAQ predates Urgency Ord. 1713 and the 2025 state amendments. Three points below are corrected as of 2026-10-10: (1) a JADU is CDP-exempt only when it converts existing livable space (Ord. 1713, 25.17.010(d)(1)(C)(ii)); (2) an ADU-only CDP is decided within 60 days, concurrently with the ADU, with no required hearing and no Coastal Commission appeal (Gov. Code 66329(a), (c)); (3) fee amounts are removed; use the fee tool (`estimate_fees`, Master Fee Schedule).
 

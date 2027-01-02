@@ -11,7 +11,7 @@ A handout with no file is not reproduced here. Items that cite it quote the word
 | Code | Handout | Edition | File | Items citing it |
 |---|---|---|---|---|
 | NM | [Building Plan Check Submittal Requirements for New Construction, Additions & Major Remodels](https://www.lagunabeachcity.net/home/showpublisheddocument/5103) | 2025 code cycle | `sources/nm.md` | 23 |
-| EP | [Digital Plan Submittal Guide (E-Plan)](https://www.lagunabeachcity.net/government/departments/community-development/building-permits) | received from the City 2026-08-12 | `sources/ep.md` | 12 |
+| EP | [Digital Plan Submittal Guide (E-Plan)](https://www.lagunabeachcity.net/government/departments/community-development/building-permits) | received from the City 2026-08-12 | `sources/ep.md` | 13 |
 | RR | [Reroofing guide](https://www.lagunabeachcity.net/government/departments/community-development/building-permits) | received from the City 2026-08-12 | `sources/rr.md` | 15 |
 | PU | [Panel Upgrade E-Permit guide](https://www.lagunabeachcity.net/government/departments/community-development/building-permits) | received from the City 2026-08-12 | `sources/pu.md` | 10 |
 | WH | [Water Heater Replacement E-Permit guide](https://www.lagunabeachcity.net/government/departments/community-development/building-permits) | received from the City 2026-08-12 | `sources/wh.md` | 11 |

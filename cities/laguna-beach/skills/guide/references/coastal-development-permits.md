@@ -253,7 +253,7 @@ Code 66329(a), (c)). A CDP that also covers other work follows the normal appeal
   lot staff may also open an ADR record beside the ADU for its non-ADU pieces (`planning-approvals`
   4h).
 
-**SB 9.** The City does not hold public hearings on CDPs for SB 9 projects (25.95.040(F)).
+**SB 9.** State law does not require the City to hold a public hearing on the CDP for an SB 9 project (Gov. Code 65852.21(k), 66411.7(n)). Laguna's own SB 9 chapter, 25.95, has expired (`discretionary-permits`).
 
 ## Three Arch Bay, Irvine Cove and Blue Lagoon (deferred certification)
 

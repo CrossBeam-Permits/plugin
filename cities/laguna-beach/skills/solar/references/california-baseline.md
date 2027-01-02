@@ -8,7 +8,9 @@ This skill contains California state-level residential solar PV installation rul
 
 **What this covers**: State electrical, fire, and building code -- the requirements that apply everywhere in California. Every city must enforce at least these standards.
 
-**What this does NOT cover**: City-specific ordinances, expedited/insta-permit processes, local fee schedules, utility interconnection agreements, or project-specific structural engineering. Use the city-level solar skill (e.g., `costa-mesa-solar`) for those.
+It also holds the State's permit rules for solar: see "Permit Review and Deadlines" below.
+
+**What this does NOT cover**: City-specific ordinances and checklists, a city's own review targets, local fee schedules, utility interconnection agreements, or project-specific structural engineering. Use the city-level solar skill (e.g., `costa-mesa-solar`) for those.
 
 ### How to Use This Skill
 
@@ -35,6 +37,7 @@ After loading references, check the **Quick-Reference Tables** below for the key
 | **Energy Storage System (ESS) question** | `ess-requirements.md` |
 | **Labeling and marking question** | `labeling-marking-690.md` |
 | **General solar code question** | `pv-systems-690.md` |
+| **Permit timing, expedited review or HOA question** | None: read "Permit Review and Deadlines" below |
 
 #### STEP 2: Walk the Review Checklist
 
@@ -72,6 +75,24 @@ For each checklist item, output one of:
 - **FAIL** -- requirement not met, cite code section and explain what is wrong
 - **FLAG** -- cannot determine from submitted data, explain what additional info is needed
 - **N/A** -- does not apply to this installation
+
+---
+
+### Permit Review and Deadlines (Gov. Code §§ 65850.5, 65850.52)
+
+**State law sets no number of days for a city to review a solar permit.** It has no 3-, 5- or 10-business-day deadline, by counter or online. Do not cite one. A city's own code or website may set a target; that target is the city's commitment, so cite the city's section for it.
+
+- **Administrative review.** The city approves the application with a building permit or similar permit, and review is limited to health and safety (§ 65850.5(b)).
+- **Use permit.** The city may require one only when the building official finds, on substantial evidence, that the system could have a specific, adverse impact on public health or safety (§ 65850.5(b)). That decision may be appealed to the planning commission (§ 65850.5(d)).
+- **Expedited path for small rooftop systems (AB 2188 of 2014).** Every city and county must have an expedited process and a checklist (§ 65850.5(g)). An application that meets the checklist is complete, and the city must then approve it and issue the permits. For an incomplete one, the city must send a written correction notice listing every deficiency.
+- **What counts as small.** A system of 10 kW AC or less (or 30 kW thermal or less) on a single-family or duplex home, within the height limit (§ 65850.5(j)(3)).
+- **Electronic filing.** The city must accept electronic submittal. It must accept electronic signatures unless its ordinance states why it cannot (§ 65850.5(g)).
+- **One inspection.** A small rooftop system on the expedited path gets one inspection, done in a timely manner. A system that fails may be inspected again (§ 65850.5(h)).
+- **HOA approval.** The city may not make the permit wait on approval by a homeowners association (§ 65850.5(i)).
+
+**Instant online permits (SB 379, § 65850.52).** Most cities and counties must run an online automated platform, such as SolarAPP+, that issues permits in real time to a licensed contractor. It covers residential solar of 38.4 kW AC or less, and storage paired with it, that the platform can process. The duty began September 30, 2023, or September 30, 2024 for cities of 50,000 people or fewer. Exempt: cities under 5,000 people, counties under 150,000 people, and every city in such a county.
+
+SB 379 is § 65850.52, not § 65850.5.
 
 ---
 

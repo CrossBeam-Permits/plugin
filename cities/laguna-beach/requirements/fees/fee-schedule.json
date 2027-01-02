@@ -26,8 +26,9 @@
     "bsasrf": true,
     "bsasrf_cite": "California Health & Safety Code §18931.6",
     "bsasrf_owner_division": "State of California",
-    "school_fee_residential_per_sqft": 5.38,
-    "school_fee_commercial_per_sqft": 0.87,
+    "school_fee_residential_per_sqft": 2.05,
+    "school_fee_commercial_per_sqft": 0.33,
+    "school_fee_is_district_rate": true,
     "school_fee_min_area_sqft": 500,
     "school_fee_exempt_through_sqft_by_permit_type": {
       "adu": 750,
@@ -35,7 +36,7 @@
     },
     "school_fee_excludes_existing_habitable_conversion": true,
     "school_fee_applies_when": "For an ADU, evaluate each unit separately and apply only when that unit is over 750 sq ft; never add multiple ADU areas together. Do not apply to conversion of existing habitable space.",
-    "school_fee_cite": "Laguna Beach Unified School District Level 1 developer fee notice effective 2026-05-13",
+    "school_fee_cite": "Laguna Beach Unified School District school development fees",
     "school_fee_owner_division": "Laguna Beach Unified School District"
   },
   "output_policy": {
@@ -3663,6 +3664,7 @@
     {
       "id": "adu",
       "label": "ADU permit",
+      "covers": "A new ADU, attached or detached, built or converted, and everything that serves only the ADU (its own heat pump, water heater or electrical panel). Not a JADU, which stays on the main application.",
       "permit_type": "adu",
       "permit_types": [
         "adu",

@@ -3,9 +3,9 @@ name: ev-charger
 description: "EV Charger permits in Laguna Beach, CA. An EV charging circuit and its panel or service work at a dwelling or parking area. Works in two modes: (A) BUILDER/HOMEOWNER — scopes the project, checks it against California code and Laguna Beach rules, and prepares a portal-ready submission; (B) CITY REVIEWER — runs the plan-check checklist on a submittal and produces tight corrections output. Use when the user mentions ev charger in Laguna Beach."
 metadata:
   version: "2.0"
-  source: "2025 California Electrical Code (Title 24, Part 3) — Articles 625, 220, 230, 240, 250, 310, 210, 110"
+  source: "2025 California Electrical Code (Title 24, Part 3) — Articles 625, 220, 230, 240, 250, 310, 210, 110; Government Code §§ 65850.7 and 65850.71, current text and the text effective January 1, 2027 (SB 1283)"
   authority: "California Building Standards Commission and City of Laguna Beach"
-  law_as_of: "January 1, 2025"
+  law_as_of: "January 1, 2025 (electrical code); December 29, 2026 (Government Code permit rules)"
   generated: "Generated from the CrossBeam corpus. Edit the source, not this file."
 ---
 

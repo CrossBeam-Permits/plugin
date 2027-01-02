@@ -39,7 +39,7 @@ tab; full list including handouts in forms-index.md):
 | Revocable Encroachment Permit | https://www.lagunabeachcity.net/home/showpublisheddocument/26469/639198116032630000 |
 | SB 9 | https://www.lagunabeachcity.net/home/showpublisheddocument/26958/639232726993730000 |
 | SB 330 | https://www.lagunabeachcity.net/home/showpublisheddocument/25865/639149016472470000 |
-| Short-Term Lodging – Administrative Use Permit | https://www.lagunabeachcity.net/home/showpublisheddocument/26459/639198108475000000 |
+| Short-Term Lodging – Administrative Use Permit (package "Updated July 2026"; the City re-posted it under a new document id in December 2026, and the old link now returns 404) | https://www.lagunabeachcity.net/home/showpublisheddocument/25753/639324022858870000 |
 | Sign Permit | https://www.lagunabeachcity.net/home/showpublisheddocument/26375/639192070419070000 |
 | Temporary Use Permit | https://www.lagunabeachcity.net/home/showpublisheddocument/26473/639198118552870000 |
 | Tentative Parcel and Tract Map | https://www.lagunabeachcity.net/home/showpublisheddocument/26471/639198118248270000 |
@@ -277,7 +277,7 @@ takes effect 14 calendar days after the decision unless it is appealed
 
 ## Historic preservation
 
-- ⚠️ **Mills Act applications are not being accepted this year** while the City undertakes a comprehensive review of the program, to align it with current best practices before re-launch. [source: https://www.lagunabeachcity.net/government/departments/community-development/planning-zoning/historic-preservation, as of 2026-06-18; still posted 2026-11-10]
+- **Mills Act applications reopen for the 2027 cycle.** At its December 8, 2026 meeting the City Council voted to resume accepting Mills Act applications. Application materials will be available in early February 2027, with a submittal deadline of March 31, 2027. Through 2026 the City had paused applications while it reviewed the program. [source: https://www.lagunabeachcity.net/government/departments/community-development/planning-zoning/historic-preservation, as of 2026-12-21]
 - Getting on the Historic Register is the **first** step; only once registered can a property be eligible for the Mills Act. The City normally processes Mills Act applications **once a year, with the application process starting in January**. [source: https://www.lagunabeachcity.net/government/departments/community-development/planning-zoning/historic-preservation, as of 2026-06-18]
 - **There is no application fee for placement on the register.** The owner completes the department's application; the Heritage Committee reviews it and may request additional information, plans for future changes, or a rating assessment (the applicant may use the City's consultant architectural historian). Designation procedures and criteria are in LBMC Chapter 25.45. [source: https://www.lagunabeachcity.net/government/departments/community-development/planning-zoning/historic-preservation, as of 2026-06-18]
 - A property approved for the Register is not formally designated until the owner signs the preservation agreement and it is recorded with the County; the agreement then binds later owners. [source: LBMC 25.45 text quoted on https://www.lagunabeachcity.net/government/departments/community-development/planning-zoning/historic-preservation, as of 2026-11-10]

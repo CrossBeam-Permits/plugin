@@ -27,7 +27,7 @@ This is a completeness reference. It does not check the design against the build
 
 - `building/residential.md` — New homes, additions, ADUs and major remodels (40 items)
 - `building/interior-alterations.md` — Interior alterations (kitchen, bath, room remodel) (16 items)
-- `building/grading.md` — Grading permit (more than 20 cubic yards outside the footprint) (5 items)
+- `building/grading.md` — Grading permit (more than 20 cubic yards outside the footprint) (7 items)
 - `building/demolition.md` — Standalone demolition (6 items)
 - `building/pool-spa.md` — Pool or spa (4 items)
 - `building/wui-amendments.md` — Wildland-Urban Interface (fire hazard zone) amendments (2 items)
@@ -36,7 +36,7 @@ This is a completeness reference. It does not check the design against the build
 - `building/ev-charging.md` — EV charging stations (14 items)
 - `building/solar.md` — Residential solar (8 items)
 - `building/walls-fences.md` — Fences, block walls and retaining walls (13 items)
-- `building/staff-reported.md` — Other counter requirements reported by City staff (6 items)
+- `building/staff-reported.md` — Other counter requirements reported by City staff (9 items)
 - `building/site-improvements.md` — New decks and patio covers, hardscape, retaining walls and accessory structures (full review) (5 items)
 - `building/deferred-submittals.md` — Deferred submittals (roof trusses, elevator, fire sprinklers) (2 items)
 - `building/multi-unit.md` — Multi-unit residential (3 or more units) (13 items)
@@ -72,7 +72,7 @@ This is a completeness reference. It does not check the design against the build
 - `building/resubmittal-mechanics.md` — how to resubmit on the portal
 - `plan-sheets/plan-set-standards.md` — plan-set standards for both lanes
 
-The plan-sheet matrix lists 21 project types across 16 columns.
+The plan-sheet matrix lists 20 project types across 16 columns.
 
 Rules for using this data:
 

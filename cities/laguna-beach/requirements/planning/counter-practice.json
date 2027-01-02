@@ -37,7 +37,7 @@
           "source": "Planning Division staff guidance, September 2026"
         },
         {
-          "when": "A trigger is established but the selected matrix cell is blank, including Upper-Level Additions or >15 ft above grade.",
+          "when": "A trigger is established but the selected matrix cell is blank, including Additions >15' above grade.",
           "timing": "The City decides case by case. Ask the City.",
           "raise_with_city": "LBMC 25.05.040(B)(1)(c) requires an exterior lighting plan, but the matrix cell is blank. Which governs at intake?",
           "source": "Planning Division staff guidance, September 2026"
@@ -134,7 +134,10 @@
       "Title Sheet",
       "Cross Sections",
       "Elevation Views",
-      "Floor Plans"
+      "Roof Plan",
+      "Floor Plans",
+      "Tentative Map",
+      "Final Map or Parcel Map"
     ],
     "threshold_percent": 50,
     "source": "Planning Division staff guidance, September 2026; Planning Division staff guidance, May 2026",

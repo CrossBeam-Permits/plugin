@@ -147,7 +147,7 @@
               "key": "affidavit_use_disclosure",
               "title": "Affidavit and Use and Disclosure of Architectural Drawings",
               "required": "baseline",
-              "detail": "the City states: \"Affidavit and Use Architectural Drawings – sign and submit Exhibits I and J.\""
+              "detail": "the City states: \"Affidavit and Use Architectural Drawings – sign and submit Exhibits A and B.\""
             }
           ]
         },
@@ -358,7 +358,7 @@
               "key": "affidavit_use_disclosure",
               "title": "Affidavit and Use and Disclosure of Architectural Drawings",
               "required": "baseline",
-              "detail": "the City states: \"Affidavit and Use Architectural Drawings – sign and submit Exhibits I and J.\""
+              "detail": "the City states: \"Affidavit and Use Architectural Drawings – sign and submit Exhibits A and B.\""
             }
           ]
         },
@@ -391,7 +391,7 @@
             },
             {
               "key": "wqmp",
-              "title": "Water Quality Management Plan (WQMP) and WQMP Submittal Form (Exhibit M)",
+              "title": "Water Quality Management Plan (WQMP) and WQMP Submittal Form (Exhibit K)",
               "required": "conditional",
               "detail": "An intake requirement only for a new home or major remodel on a slope greater than 25 percent, established from the survey or site facts. A slope alone does not establish new-home or major-remodel scope. At 25 percent or below, use the LID checklist. When the intake trigger applies, provide the WQMP and applicable submittal form; the same requirement governs its full-sized plan sheet."
             },
@@ -405,7 +405,7 @@
               "key": "coastal_hazards_study",
               "title": "Coastal Hazards Study and Bluff Edge Determination",
               "required": "conditional",
-              "detail": "trigger stated by the City: oceanfront or bluff property, when the project proposes new development (including accessory structures), major remodels, or additions. The wave uprush and impact report considers a seasonally eroded beach combined with long-term (75 year) erosion, high tide conditions combined with long-term (75 year) projections for sea level rise, and storm waves from a 100-year event or a storm comparable to the 1982/83 El Niño event, prepared by a licensed civil engineer with expertise in coastal processes. Coastal bluff lots identify the bluff edge location per Land Use Element Definitions 101 and 102; Exhibit O carries the City's guidance."
+              "detail": "trigger stated by the City: oceanfront or bluff property, when the project proposes new development (including accessory structures), major remodels, or additions. The wave uprush and impact report considers a seasonally eroded beach combined with long-term (75 year) erosion, high tide conditions combined with long-term (75 year) projections for sea level rise, and storm waves from a 100-year event or a storm comparable to the 1982/83 El Niño event, prepared by a licensed civil engineer with expertise in coastal processes. Coastal bluff lots identify the bluff edge location per Land Use Element Definitions 101 and 102; Exhibit M carries the City's guidance."
             },
             {
               "key": "geotechnical_study",
@@ -521,7 +521,7 @@
               "key": "coastal_development_permit_application",
               "title": "Coastal Development Permit Application",
               "required": "conditional",
-              "detail": "trigger stated by the City: a CDP is required by LBMC Chapters 25.17 and 25.07, as further explained in Exhibit B of this application. The City states: \"If required, the Coastal Development Permit Application must be processed concurrently with this ADU/JADU Application.\" The City also quotes Government Code Section 66329: the local government approves or denies the CDP within 60 days of a completed application, and processes it concurrently with the ADU application; section 66329(a) does not require a public hearing on it. After C1 establishes that the City/local government is the CDP decision maker and the CDP covers only the ADU, Government Code section 66329(c) also makes that local-government decision not subject to appeal under Public Resources Code section 30603, even if the parcel is ordinarily in a Chapter 25.07 appeal category. A CDP that also covers other development follows the appeal area. Do not apply this local procedure to a Coastal Commission decision or unresolved authority. For a conversion, as-built floor plans control the trigger: existing habitable space needs only the ADU & JADU Application; non-habitable space or new floor area also needs the CDP Application."
+              "detail": "trigger stated by the City: a CDP is required by LBMC Chapters 25.17 and 25.07, as further explained in Exhibit D of this application. The City states: \"If required, the Coastal Development Permit Application must be processed concurrently with this ADU/JADU Application.\" The City also quotes Government Code Section 66329: the local government approves or denies the CDP within 60 days of a completed application, and processes it concurrently with the ADU application; section 66329(a) does not require a public hearing on it. After C1 establishes that the City/local government is the CDP decision maker and the CDP covers only the ADU, Government Code section 66329(c) also makes that local-government decision not subject to appeal under Public Resources Code section 30603, even if the parcel is ordinarily in a Chapter 25.07 appeal category. A CDP that also covers other development follows the appeal area. Do not apply this local procedure to a Coastal Commission decision or unresolved authority. For a conversion, as-built floor plans control the trigger: existing habitable space needs only the ADU & JADU Application; non-habitable space or new floor area also needs the CDP Application."
             }
           ]
         },
@@ -573,7 +573,7 @@
               "key": "affidavit_use_disclosure",
               "title": "Affidavit and Use and Disclosure of Architectural Drawings",
               "required": "baseline",
-              "detail": "the City states: \"Affidavit and Use Architectural Drawings – sign and submit Exhibits I & J.\""
+              "detail": "the City states: \"Affidavit and Use Architectural Drawings – sign and submit Exhibits A & B.\""
             }
           ]
         },
@@ -585,7 +585,7 @@
               "key": "historic_assessment",
               "title": "Historic Assessment",
               "required": "conditional",
-              "detail": "Clearly identify the character-defining features and the development that will be removed and retained. The City retains an outside consultant to review it, and when the Director requires the assessment the applicant provides the required deposit and the Advance Deposit and Reimbursement Agreement (Exhibit E)."
+              "detail": "Clearly identify the character-defining features and the development that will be removed and retained. The City retains an outside consultant to review it, and when the Director requires the assessment the applicant provides the required deposit and the Advance Deposit and Reimbursement Agreement (Exhibit G)."
             },
             {
               "key": "wqmp",
@@ -710,7 +710,7 @@
           ]
         },
         {
-          "heading": "WHICH PLAN SHEETS APPLY (EXHIBIT C)",
+          "heading": "WHICH PLAN SHEETS APPLY (EXHIBIT D)",
           "sheet": null,
           "items": [
             {
@@ -734,7 +734,7 @@
               "detail": "provide address of site and assessor's parcel number, legal description of the site, and contact information for the property owner, project architect or designer, civil engineer, and other design professionals (names, addresses, phone numbers, email addresses).",
               "must_show": [
                 "Include a detailed scope of work and a plan sheet index.",
-                "Include the Project Summary Table in the format and content of the City's template (Exhibit D).",
+                "Include the Project Summary Table in the format and content of the City's template (Exhibit E).",
                 "State the zoning designation.",
                 "State site constraints, environmentally sensitive areas, and fire safety designation, if applicable. The City points to its GIS map for this information."
               ]
@@ -749,7 +749,7 @@
               "key": "topographic_survey",
               "title": "Topographic Survey",
               "required": "conditional",
-              "detail": "trigger: Exhibit C requires a survey for the project's type. Required scale 1/8\" = 1'-0\". Depict existing conditions and all public and private easements. Prepared, signed, and stamped by a licensed surveyor or civil engineer. The Site Survey Requirements handout (Exhibit E) carries additional requirements."
+              "detail": "trigger: Exhibit D requires a survey for the project's type. Required scale 1/8\" = 1'-0\". Depict existing conditions and all public and private easements. Prepared, signed, and stamped by a licensed surveyor or civil engineer. The Site Survey Requirements handout (Exhibit F) carries additional requirements."
             },
             {
               "key": "record_of_survey",
@@ -767,7 +767,7 @@
               "key": "site_plan",
               "title": "Site Plan",
               "required": "conditional",
-              "detail": "trigger: Exhibit C requires a site plan for the project's type. Required scale 1/8\" = 1'-0\".",
+              "detail": "trigger: Exhibit D requires a site plan for the project's type. Required scale 1/8\" = 1'-0\".",
               "must_show": [
                 "Include a north arrow (magnetic and project north).",
                 "Include a legend (line types, hatched and shaded areas, abbreviations).",
@@ -781,7 +781,7 @@
                 "Note the average driveway gradient, calculated from the property line to the face of the garage or parking spaces [LBMC 25.52.008(I)(3)].",
                 "On vacant and oceanfront sites, show the immediate outline of existing structures on adjacent contiguous properties.",
                 "Locate and dimension the trash storage area [LBMC 25.53.012].",
-                "For new development, major remodels (defined in Exhibit F), and additions exceeding 50 percent of the existing structure size, note that all utility lines to the nearest existing pole will be undergrounded [LBMC 25.53.010]. Specify the type and location of the utility connection (pole or box) and indicate the size of all utility boxes.",
+                "For new development, major remodels (defined in Exhibit G), and additions exceeding 50 percent of the existing structure size, note that all utility lines to the nearest existing pole will be undergrounded [LBMC 25.53.010]. Specify the type and location of the utility connection (pole or box) and indicate the size of all utility boxes.",
                 "Show the proposed connection to the public sewer system, if applicable."
               ]
             }
@@ -795,7 +795,7 @@
               "key": "roof_plan",
               "title": "Roof Plan",
               "required": "conditional",
-              "detail": "trigger: Exhibit C requires a roof plan for the project's type. Required scale 1/8\" = 1'-0\". Dimension and show the existing and proposed roof plans.",
+              "detail": "trigger: Exhibit D requires a roof plan for the project's type. Required scale 1/8\" = 1'-0\". Dimension and show the existing and proposed roof plans.",
               "must_show": [
                 "On the existing roof plan, delineate and dimension the existing roof area and the proposed demolition areas (eaves are included in roof area). Provide a table that tallies the existing and demolition roof areas.",
                 "Show the roof form (ridges, hips, valleys, crickets, parapets) and note elevation heights of ridges, eaves, skylights, and chimneys. Show roof slopes and pitch, show the solar-ready roof area, and dimension eave overhangs."
@@ -811,7 +811,7 @@
               "key": "floor_plans",
               "title": "Floor Plans (as-built and proposed)",
               "required": "conditional",
-              "detail": "trigger: Exhibit C requires floor plans for the project's type. Required scale 1/4\" = 1'-0\".",
+              "detail": "trigger: Exhibit D requires floor plans for the project's type. Required scale 1/4\" = 1'-0\".",
               "must_show": [
                 "Orient the plans to match the site plan, including a north arrow (magnetic and project north) and property lines.",
                 "Indicate the use and dimensions of all existing and proposed rooms and interior garages.",
@@ -829,7 +829,7 @@
               "key": "elevations",
               "title": "Elevation Views (as-built and proposed)",
               "required": "conditional",
-              "detail": "trigger: Exhibit C requires elevation views for the project's type. Required scale 1/4\" = 1'-0\".",
+              "detail": "trigger: Exhibit D requires elevation views for the project's type. Required scale 1/4\" = 1'-0\".",
               "must_show": [
                 "Label height elevations of roofs, floors, plate lines, decks, and railings. Dimension ceiling heights.",
                 "Differentiate new from existing construction using shading or crosshatching, and provide a legend stating what the shading or crosshatch represents.",
@@ -849,7 +849,7 @@
               "key": "cross_sections",
               "title": "Cross Sections",
               "required": "conditional",
-              "detail": "trigger: Exhibit C requires cross sections for the project's type. Required scale 1/4\" = 1'-0\". Provide a minimum of two perpendicular views through the complete site showing the structure and the lines of existing and proposed grade. Include the maximum allowed building envelope and elevation heights, and site improvements such as walls, terraces, and pools or spas. The City states that existing and proposed building heights are measured from the outside structural walls, including retaining walls when below grade."
+              "detail": "trigger: Exhibit D requires cross sections for the project's type. Required scale 1/4\" = 1'-0\". Provide a minimum of two perpendicular views through the complete site showing the structure and the lines of existing and proposed grade. Include the maximum allowed building envelope and elevation heights, and site improvements such as walls, terraces, and pools or spas. The City states that existing and proposed building heights are measured from the outside structural walls, including retaining walls when below grade."
             }
           ]
         },
@@ -861,7 +861,7 @@
               "key": "floor_area_calculations",
               "title": "Floor Area Calculations",
               "required": "conditional",
-              "detail": "trigger: Exhibit C requires floor area calculations for the project's type. Required scale 1/4\" = 1'-0\". Provide a separate, dimensioned plan using geometric shapes to show the method used to determine the existing and proposed floor areas. Identify living, garage, deck, and storage or mechanical areas, referenced to a table that itemizes and tallies each area. Floor area is calculated from the outside structural wall, including retaining walls when below grade."
+              "detail": "trigger: Exhibit D requires floor area calculations for the project's type. Required scale 1/4\" = 1'-0\". Provide a separate, dimensioned plan using geometric shapes to show the method used to determine the existing and proposed floor areas. Identify living, garage, deck, and storage or mechanical areas, referenced to a table that itemizes and tallies each area. Floor area is calculated from the outside structural wall, including retaining walls when below grade."
             }
           ]
         },
@@ -901,7 +901,7 @@
               "key": "landscape_plan",
               "title": "Landscape Plan",
               "required": "conditional",
-              "detail": "the matrix marks a landscape plan for the Landscape Improvements project type only. Required scale 1/8\" = 1'-0\". When landscape scope is in play, provide landscape plans including new and existing-to-remain plant material. The Landscape Submittal Checklist (Exhibit G) carries the comprehensive list of requirements. A pool, ground-level lounge deck, patio cover, or lawn shown incidentally does not by itself create landscape scope.",
+              "detail": "the matrix marks a landscape plan for the Landscape Improvements project type only. Required scale 1/8\" = 1'-0\". When landscape scope is in play, provide landscape plans including new and existing-to-remain plant material. The Landscape Submittal Checklist (Exhibit H) carries the comprehensive list of requirements. A pool, ground-level lounge deck, patio cover, or lawn shown incidentally does not by itself create landscape scope.",
               "must_show": [
                 "For R-1 zoned property, provide a landscape open space dimensioned plan [LBMC 25.10.008(O)]."
               ]
@@ -916,7 +916,7 @@
               "key": "lighting_plan",
               "title": "Lighting Plan",
               "required": "conditional",
-              "detail": "trigger: Exhibit C requires a lighting plan for the project's type. The matrix marks no lighting plan for any of the ministerial project types, so on a Zone Clearance this sheet is rarely in play. Required scale 1/8\" = 1'-0\". Show exterior site lighting, including all lighting fixtures proposed for the exterior of the building (soffit and surface mounted). Include a summary table, keyed to the plan, indicating proposed fixture type, quantity, lumens, and wattage. Include lighting cut sheets for verification against the City's Good Neighbor Outdoor Lighting requirements [LBMC 7.70]."
+              "detail": "trigger: Exhibit D requires a lighting plan for the project's type. The matrix marks no lighting plan for any of the ministerial project types, so on a Zone Clearance this sheet is rarely in play. Required scale 1/8\" = 1'-0\". Show exterior site lighting, including all lighting fixtures proposed for the exterior of the building (soffit and surface mounted). Include a summary table, keyed to the plan, indicating proposed fixture type, quantity, lumens, and wattage. Include lighting cut sheets for verification against the City's Good Neighbor Outdoor Lighting requirements [LBMC 7.70]."
             }
           ]
         },
@@ -982,7 +982,7 @@
               "key": "affidavit",
               "title": "Affidavit",
               "required": "baseline",
-              "detail": "the City states: \"Affidavit – sign and submit Exhibits H.\" The property owner signs it. The City states acceptable signatures are a wet signature (a scan is acceptable) or an authenticated electronic signature such as DocuSign, and that a typed name alone is not sufficient."
+              "detail": "the City states: \"Affidavit – sign and submit Exhibit A.\" The property owner signs it. The City states acceptable signatures are a wet signature (a scan is acceptable) or an authenticated electronic signature such as DocuSign, and that a typed name alone is not sufficient."
             }
           ]
         },
@@ -1154,18 +1154,18 @@
           ]
         },
         {
-          "heading": "BASIC SITE AND FLOOR PLANS (EXHIBIT B)",
+          "heading": "BASIC SITE AND FLOOR PLANS (EXHIBIT D)",
           "sheet": null,
           "items": [
             {
               "key": "basic_site_plan",
-              "title": "Basic Site Plan (Exhibit B)",
+              "title": "Basic Site Plan (Exhibit D)",
               "required": "conditional",
               "detail": "\"You may draw the basic site plan or use the City's Geographic Information System (GIS) or other mapping system to create the plan. Instructions for preparing a site plan through the City's GIS map viewer are available here. The plan must include all of the following:\""
             },
             {
               "key": "basic_floor_plan",
-              "title": "Basic Floor Plan (Exhibit B)",
+              "title": "Basic Floor Plan (Exhibit D)",
               "required": "conditional"
             }
           ]
@@ -1200,7 +1200,7 @@
               "key": "affidavit_use_disclosure",
               "title": "Owner Affidavit and Use and Disclosure of Architectural Drawings",
               "required": "baseline",
-              "detail": "the City states: \"sign and submit Exhibits I and J.\" Exhibit I is titled \"Affidavit\"; Exhibit J is titled \"Use and Disclosure of Architectural Drawings.\""
+              "detail": "the City states: \"sign and submit Exhibits A and B.\" Exhibit A is titled \"Affidavit\"; Exhibit B is titled \"Use and Disclosure of Architectural Drawings.\""
             },
             {
               "key": "hazardous_waste_form",
@@ -1346,7 +1346,7 @@
               "key": "affidavit_use_disclosure",
               "title": "Affidavit and Use and Disclosure of Architectural Drawings",
               "required": "baseline",
-              "detail": "the City states: \"Affidavit and Use Architectural Drawings – sign and submit Exhibits H and I.\""
+              "detail": "the City states: \"Affidavit and Use Architectural Drawings – sign and submit Exhibits A and B.\""
             }
           ]
         },
@@ -1811,7 +1811,7 @@
               "key": "wireless_facility_permit_application",
               "title": "Wireless Facility Permit Application",
               "required": "baseline",
-              "detail": "— A.1 and A.18: completed application/checklist, with applicable sections answered (explained N/A allowed) and owner affidavit/drawing disclosure, Exhibits B and C."
+              "detail": "— A.1 and A.18: completed application/checklist, with applicable sections answered (explained N/A allowed) and owner affidavit/drawing disclosure, Exhibits A and B."
             },
             {
               "key": "fee_signal",
@@ -2011,6 +2011,18 @@
       "detail": "trigger as the City states it: \"an application to subdivide land requiring the approval of a Tentative Parcel Map or Tentative Tract Map,\" and the requirements for condominium conversions per LBMC Chapter 25.47. The City states a Tentative Parcel Map is required for a subdivision creating four or fewer parcels and a Tentative Tract Map for five or more. Filing is governed by LBMC 21.08.090."
     },
     {
+      "key": "final_map_filing",
+      "title": "Final Map Filing",
+      "required": "conditional",
+      "detail": "trigger: a final map or parcel map prepared for recording after the tentative map was approved (LBMC Chapter 21.16)."
+    },
+    {
+      "key": "hedge_height_claim_application",
+      "title": "Hedge Height Claim",
+      "required": "conditional",
+      "detail": "trigger: a property owner's claim that a neighbor's vegetation blocks a view or sunlight or is a safety hazard (LBMC 12.14.050)."
+    },
+    {
       "key": "revocable_encroachment_permit_application",
       "title": "Revocable Encroachment Permit Application",
       "required": "conditional",
@@ -2044,7 +2056,7 @@
       "key": "wireless_facility_permit_application",
       "title": "Wireless Facility Permit Application",
       "required": "conditional",
-      "detail": "trigger as the City states it: \"A WFP is required for any new, collocated, or modified wireless facility located within the public right-of-way, and may take the form of a Planning Commission Wireless Facility Permit or an Administrative Wireless Facility Permit (Director approval).\" Terms are defined in LBMC Chapter 11.06. This form predates the July 2026 revision; it is stamped \"Updated April 2026\"."
+      "detail": "trigger as the City states it: \"A WFP is required for any new, collocated, or modified wireless facility located within the public right-of-way, and may take the form of a Planning Commission Wireless Facility Permit or an Administrative Wireless Facility Permit (Director approval).\" Terms are defined in LBMC Chapter 11.06. The current edition is \"Updated December 2026\"; the \"Updated April 2026\" one predates the City's July 2026 change and is outdated."
     },
     {
       "key": "artist_occupancy_permit_application",

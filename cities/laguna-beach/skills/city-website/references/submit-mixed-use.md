@@ -107,7 +107,7 @@ step repeats the Mechanical Equipment Guide line for A/C work.
 
 ## Optional attachment slots worth knowing
 
-39 more categories exist on this type — the same set as 183, 184, and 322. The
+55 more categories exist on this type — the same set as 183, 184, and 322. The
 ones that carry a real Laguna requirement or commonly decide whether a submittal
 is complete:
 
@@ -119,6 +119,7 @@ is complete:
 - **Roof Material Color Swatch** — the City's own note: "REQUIRED FOR REROOF PERMITS. Please circle or otherwise clearly indicate the exact color you are using." On a reroof, treat it as required.
 - **Health Approval** and **Hydrant Flow Report** — two slots the City added between 2026-10-19 and 2026-10-26. Both are optional, and the portal describes each only by its name. Two City rules use the same names. A project with a fire sprinkler system needs an LBFD Hydrant Flow Report from a water-purveyor flow test no more than 6 months old (LBMC Title 15 §15.01.070, amending NFPA 13 §28.1.3). A project with a food operation or another Environmental Health-regulated use needs Orange County Environmental Health approval (the City's 2026 building issuance-requirements checklist). The portal does not tie either slot to those rules, so ask the Building Division, (949) 497-0715, before telling an applicant a slot is required. [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/374/0/0, attachment setup read through the portal's public API, as of 2026-10-26]
 - **Revision Form** — its description now links the City's **Building Plan Revision** form directly, https://www.lagunabeachcity.net/home/showpublisheddocument/23603/639274900407100000 (it pointed to the Applications & Forms page before). [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/374/0/0, attachment setup read through the portal's public API, as of 2026-11-24]
+- **Issuance paperwork** — 16 slots the City added between 2026-12-07 and 2026-12-14, all optional, PDF only, and described only by their names: **Abatement Certification**, **Construction Staging Notification**, **Construction Staging Signed Affidavit**, **Electric Company Approval/Waiver**, **Forward Lateral Sewer Video Receipt**, **Gas Company Approval/Waiver**, **Letter of Authorization**, **MEP Takeoff Sheet**, **Meter Spot or Work Order**, **Proof of Property Ownership**, **SCAQMD 1403 Asbestos Notification Receipt**, **SCAQMD 1403 Demolition Notification Receipt**, **SCAQMD Demolition Notification**, **School District Development Fee Receipt**, **Signed Permit Declaration**, **Valid Form of Identification**. What they line up with, and what to tell an applicant: `how-to-submit.md` → "Channel D". [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/permit/apply/374/0/0, attachment setup read through the portal's public API, as of 2026-12-14]
 - **Plan Check Responses** and the per-division response slots (Building, Fire, Planning, Public Works, Water Quality) — where you upload your answers to a correction letter on a resubmittal.
 - **Plans: Reference Only Digitized Paper (NO REVIEW)** — exactly what it says; do not put review plans here. Most slots accept PDF only; the response slots also take .doc/.docx/.jpg/.jpeg, and Miscellaneous takes images.
 

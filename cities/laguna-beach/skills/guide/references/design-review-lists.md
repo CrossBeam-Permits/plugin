@@ -209,7 +209,7 @@ hearing is held, the Director decides after it (25.05.040(B)(3)(c)). A revocable
 - Staff issue it after finding the request complies with all Zoning Code provisions. It may be a
   plan stamp, a letter, or another certification (25.05.045(C)(1)-(2)).
 - It is appealable under 25.05.070 (25.05.045(C)(3)). A CDP may still be required (25.05.045(C)(4)).
-- The City's Zone Clearance Application (doc 26718, "Updated July 2026") describes itself as the
+- The City's Zone Clearance Application (doc 26718, "Updated December 2026") describes itself as the
   form "for projects that DO NOT require a discretionary planning entitlement, such as Design Review
   or a Coastal Development Permit." Link: `../../city-website/references/planning-applications.md`.
 

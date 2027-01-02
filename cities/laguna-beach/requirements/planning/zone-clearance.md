@@ -28,7 +28,7 @@ Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V
 - **Advance Deposit and Reimbursement Agreement and Title Report** (Conditional) — At intake, require the agreement and a current title report only when the City will peer-review a geotechnical or coastal-hazards report.
 - **Completed Objective Design Standards checklists** (Conditional) — trigger: the applicant elects Chapter 25.13 for a new single-family or two-family primary dwelling, including an SB 9 project. Include the completed Chapter 2 General Design Standards checklist and exactly one applicant-selected Chapter 3 Form Group checklist (A, B, C, or D), with the corresponding plan-sheet location for every applicable standard. Source: City document 26790 §§1.2–1.4 and Chapters 2–3.
 
-## WHICH PLAN SHEETS APPLY (EXHIBIT C)
+## WHICH PLAN SHEETS APPLY (EXHIBIT D)
 
 - For "Revision (Construction)" the City prints one merged cell spanning the plan-sheet columns reading "All Plan Sheets Affected by Proposed Revision". Scope a revision packet to the sheets its own revision touches; do not apply another row's sheet set to it.
 - For "Tenant Improvement" the "if req." entry sits between the Elevation Views and Cross Sections columns in the extracted layout. The column it belongs to is ambiguous in the text extraction.
@@ -38,18 +38,18 @@ Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V
 
 - **Title Sheet** (Required) — provide address of site and assessor's parcel number, legal description of the site, and contact information for the property owner, project architect or designer, civil engineer, and other design professionals (names, addresses, phone numbers, email addresses).
   - Include a detailed scope of work and a plan sheet index.
-  - Include the Project Summary Table in the format and content of the City's template (Exhibit D).
+  - Include the Project Summary Table in the format and content of the City's template (Exhibit E).
   - State the zoning designation.
   - State site constraints, environmentally sensitive areas, and fire safety designation, if applicable. The City points to its GIS map for this information.
 
 ## SURVEY
 
-- **Topographic Survey** (Conditional) — trigger: Exhibit C requires a survey for the project's type. Required scale 1/8" = 1'-0". Depict existing conditions and all public and private easements. Prepared, signed, and stamped by a licensed surveyor or civil engineer. The Site Survey Requirements handout (Exhibit E) carries additional requirements.
+- **Topographic Survey** (Conditional) — trigger: Exhibit D requires a survey for the project's type. Required scale 1/8" = 1'-0". Depict existing conditions and all public and private easements. Prepared, signed, and stamped by a licensed surveyor or civil engineer. The Site Survey Requirements handout (Exhibit F) carries additional requirements.
 - **Record of Survey** (Conditional) — Applies only when the project involves boundary or monument work, including resolving unclear lot lines or locating, resetting, or setting monuments. Show all property boundary lines, public and private easements, and whether new monuments were set to show the boundary lines. Prepared, signed, and stamped by a licensed surveyor or civil engineer, and filed for processing with the County Surveyor's Office for review and recordation.
 
 ## SITE PLAN
 
-- **Site Plan** (Conditional) — trigger: Exhibit C requires a site plan for the project's type. Required scale 1/8" = 1'-0".
+- **Site Plan** (Conditional) — trigger: Exhibit D requires a site plan for the project's type. Required scale 1/8" = 1'-0".
   - Include a north arrow (magnetic and project north).
   - Include a legend (line types, hatched and shaded areas, abbreviations).
   - Show and label all buildings on the lot. Delineate and dimension all lot boundaries, required setbacks, and existing and proposed structures at the narrowest point. Dimension the interior of garages and carports, exterior parking spaces, vehicular maneuvering, and back-up areas.
@@ -62,18 +62,18 @@ Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V
   - Note the average driveway gradient, calculated from the property line to the face of the garage or parking spaces [LBMC 25.52.008(I)(3)].
   - On vacant and oceanfront sites, show the immediate outline of existing structures on adjacent contiguous properties.
   - Locate and dimension the trash storage area [LBMC 25.53.012].
-  - For new development, major remodels (defined in Exhibit F), and additions exceeding 50 percent of the existing structure size, note that all utility lines to the nearest existing pole will be undergrounded [LBMC 25.53.010]. Specify the type and location of the utility connection (pole or box) and indicate the size of all utility boxes.
+  - For new development, major remodels (defined in Exhibit G), and additions exceeding 50 percent of the existing structure size, note that all utility lines to the nearest existing pole will be undergrounded [LBMC 25.53.010]. Specify the type and location of the utility connection (pole or box) and indicate the size of all utility boxes.
   - Show the proposed connection to the public sewer system, if applicable.
 
 ## ROOF PLAN
 
-- **Roof Plan** (Conditional) — trigger: Exhibit C requires a roof plan for the project's type. Required scale 1/8" = 1'-0". Dimension and show the existing and proposed roof plans.
+- **Roof Plan** (Conditional) — trigger: Exhibit D requires a roof plan for the project's type. Required scale 1/8" = 1'-0". Dimension and show the existing and proposed roof plans.
   - On the existing roof plan, delineate and dimension the existing roof area and the proposed demolition areas (eaves are included in roof area). Provide a table that tallies the existing and demolition roof areas.
   - Show the roof form (ridges, hips, valleys, crickets, parapets) and note elevation heights of ridges, eaves, skylights, and chimneys. Show roof slopes and pitch, show the solar-ready roof area, and dimension eave overhangs.
 
 ## FLOOR PLANS
 
-- **Floor Plans (as-built and proposed)** (Conditional) — trigger: Exhibit C requires floor plans for the project's type. Required scale 1/4" = 1'-0".
+- **Floor Plans (as-built and proposed)** (Conditional) — trigger: Exhibit D requires floor plans for the project's type. Required scale 1/4" = 1'-0".
   - Orient the plans to match the site plan, including a north arrow (magnetic and project north) and property lines.
   - Indicate the use and dimensions of all existing and proposed rooms and interior garages.
   - On the as-built floor plan, dimension and show the existing walls and the walls proposed to be demolished, rebuilt, and new. Provide a table that tallies the existing and demolished wall lengths in linear feet. Provide a legend identifying existing walls to remain (plain), existing walls to be rebuilt (shaded), walls to be demolished (dashed), and proposed new walls (dark shade).
@@ -81,7 +81,7 @@ Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V
 
 ## ELEVATION VIEWS
 
-- **Elevation Views (as-built and proposed)** (Conditional) — trigger: Exhibit C requires elevation views for the project's type. Required scale 1/4" = 1'-0".
+- **Elevation Views (as-built and proposed)** (Conditional) — trigger: Exhibit D requires elevation views for the project's type. Required scale 1/4" = 1'-0".
   - Label height elevations of roofs, floors, plate lines, decks, and railings. Dimension ceiling heights.
   - Differentiate new from existing construction using shading or crosshatching, and provide a legend stating what the shading or crosshatch represents.
   - Show existing grades as a dashed line and proposed grades as a solid line.
@@ -91,11 +91,11 @@ Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V
 
 ## CROSS SECTIONS
 
-- **Cross Sections** (Conditional) — trigger: Exhibit C requires cross sections for the project's type. Required scale 1/4" = 1'-0". Provide a minimum of two perpendicular views through the complete site showing the structure and the lines of existing and proposed grade. Include the maximum allowed building envelope and elevation heights, and site improvements such as walls, terraces, and pools or spas. The City states that existing and proposed building heights are measured from the outside structural walls, including retaining walls when below grade.
+- **Cross Sections** (Conditional) — trigger: Exhibit D requires cross sections for the project's type. Required scale 1/4" = 1'-0". Provide a minimum of two perpendicular views through the complete site showing the structure and the lines of existing and proposed grade. Include the maximum allowed building envelope and elevation heights, and site improvements such as walls, terraces, and pools or spas. The City states that existing and proposed building heights are measured from the outside structural walls, including retaining walls when below grade.
 
 ## FLOOR AREA CALCULATIONS
 
-- **Floor Area Calculations** (Conditional) — trigger: Exhibit C requires floor area calculations for the project's type. Required scale 1/4" = 1'-0". Provide a separate, dimensioned plan using geometric shapes to show the method used to determine the existing and proposed floor areas. Identify living, garage, deck, and storage or mechanical areas, referenced to a table that itemizes and tallies each area. Floor area is calculated from the outside structural wall, including retaining walls when below grade.
+- **Floor Area Calculations** (Conditional) — trigger: Exhibit D requires floor area calculations for the project's type. Required scale 1/4" = 1'-0". Provide a separate, dimensioned plan using geometric shapes to show the method used to determine the existing and proposed floor areas. Identify living, garage, deck, and storage or mechanical areas, referenced to a table that itemizes and tallies each area. Floor area is calculated from the outside structural wall, including retaining walls when below grade.
 
 ## OPEN SPACE CALCULATIONS
 
@@ -109,12 +109,12 @@ Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V
 
 ## LANDSCAPE PLAN
 
-- **Landscape Plan** (Conditional) — the matrix marks a landscape plan for the Landscape Improvements project type only. Required scale 1/8" = 1'-0". When landscape scope is in play, provide landscape plans including new and existing-to-remain plant material. The Landscape Submittal Checklist (Exhibit G) carries the comprehensive list of requirements. A pool, ground-level lounge deck, patio cover, or lawn shown incidentally does not by itself create landscape scope.
+- **Landscape Plan** (Conditional) — the matrix marks a landscape plan for the Landscape Improvements project type only. Required scale 1/8" = 1'-0". When landscape scope is in play, provide landscape plans including new and existing-to-remain plant material. The Landscape Submittal Checklist (Exhibit H) carries the comprehensive list of requirements. A pool, ground-level lounge deck, patio cover, or lawn shown incidentally does not by itself create landscape scope.
   - For R-1 zoned property, provide a landscape open space dimensioned plan [LBMC 25.10.008(O)].
 
 ## LIGHTING PLAN
 
-- **Lighting Plan** (Conditional) — trigger: Exhibit C requires a lighting plan for the project's type. The matrix marks no lighting plan for any of the ministerial project types, so on a Zone Clearance this sheet is rarely in play. Required scale 1/8" = 1'-0". Show exterior site lighting, including all lighting fixtures proposed for the exterior of the building (soffit and surface mounted). Include a summary table, keyed to the plan, indicating proposed fixture type, quantity, lumens, and wattage. Include lighting cut sheets for verification against the City's Good Neighbor Outdoor Lighting requirements [LBMC 7.70].
+- **Lighting Plan** (Conditional) — trigger: Exhibit D requires a lighting plan for the project's type. The matrix marks no lighting plan for any of the ministerial project types, so on a Zone Clearance this sheet is rarely in play. Required scale 1/8" = 1'-0". Show exterior site lighting, including all lighting fixtures proposed for the exterior of the building (soffit and surface mounted). Include a summary table, keyed to the plan, indicating proposed fixture type, quantity, lumens, and wattage. Include lighting cut sheets for verification against the City's Good Neighbor Outdoor Lighting requirements [LBMC 7.70].
 
 ## FIRE DEPARTMENT - SITE ACCESS PLAN
 
@@ -133,7 +133,7 @@ Source: ZC, the City's Zone Clearance Application (Updated July 2026), Section V
 
 ## AFFIDAVIT
 
-- **Affidavit** (Required) — the City states: "Affidavit – sign and submit Exhibits H." The property owner signs it. The City states acceptable signatures are a wet signature (a scan is acceptable) or an authenticated electronic signature such as DocuSign, and that a typed name alone is not sufficient.
+- **Affidavit** (Required) — the City states: "Affidavit – sign and submit Exhibit A." The property owner signs it. The City states acceptable signatures are a wet signature (a scan is acceptable) or an authenticated electronic signature such as DocuSign, and that a typed name alone is not sufficient.
 
 ## OTHER SUBMITTAL REQUIREMENTS, AS NEEDED
 

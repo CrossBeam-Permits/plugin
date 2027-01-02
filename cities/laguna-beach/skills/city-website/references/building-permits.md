@@ -101,16 +101,20 @@ prepared the plans, that professional must attend the appointment.
 ## Monthly reports of issued permits
 
 The City posts a monthly PDF of issued permits, grouped in year folders. All
-links below are `as of 2026-09-29`. Two things to say out loud when a resident
+links below are `as of 2026-12-29`. Two things to say out loud when a resident
 asks, because both look like missing data and aren't:
 
-- **2026 has only January through April posted.** The City had not published May onward as of 2026-09-29 — that's a publishing lag on their side, not a broken link.
+- **2026 has January through April and July through October posted.** As of 2026-12-29 the City had not posted May, June, November or December 2026. That is a gap on the City's page, not a broken link.
 - **April 2024 was never published.** 11 of 12 months exist for 2024; April is genuinely absent from the City's own folder.
 
 **2026:** January https://www.lagunabeachcity.net/home/showpublisheddocument/24770/639057076577130000 ·
 February https://www.lagunabeachcity.net/home/showpublisheddocument/27190/639252454880870000 ·
 March https://www.lagunabeachcity.net/home/showpublisheddocument/27192/639252456168630000 ·
-April https://www.lagunabeachcity.net/home/showpublisheddocument/27194/639252456531030000
+April https://www.lagunabeachcity.net/home/showpublisheddocument/27194/639252456531030000 ·
+July https://www.lagunabeachcity.net/home/showpublisheddocument/27996/639307838456700000 ·
+August https://www.lagunabeachcity.net/home/showpublisheddocument/27998/639307838954900000 ·
+September https://www.lagunabeachcity.net/home/showpublisheddocument/28000/639307839246200000 ·
+October https://www.lagunabeachcity.net/home/showpublisheddocument/28002/639307839531800000
 
 **2025** (complete): January https://www.lagunabeachcity.net/home/showpublisheddocument/23807/638969220702000000 ·
 February https://www.lagunabeachcity.net/home/showpublisheddocument/23805/638969218995800000 ·
