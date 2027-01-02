@@ -59,13 +59,49 @@ if not found, **Enter Manually**. The City lists: **Applicant** and **Owner**
 
 **4 — More info.** No questions. The City's note here, verbatim: "Note: Please be
 sure to re view and submit all required documents to avoid delays in processing
-your application." (The typo is the City's.)
+your application." (The typo is the City's.) Below the note the step shows the
+City's planning submittal-requirements table as a picture. Between 2026-12-07 and
+2026-12-14 the City swapped in the new edition, "Submittal Requirements for Planning
+Review — Updated December 2026". It is the same table the website posts as the
+Zoning Plan Check Table: https://www.lagunabeachcity.net/home/showpublisheddocument/28126/639322338329670000.
+See "The City's planning submittal table (December 2026)" below.
 
 **5 — Attachments.** See below.
 
 **6 — Signature and submit.** An electronic signature is required.
 
 [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/plan/apply/114/0/0, as of 2026-08-10]
+
+## The City's planning submittal table (December 2026)
+
+The table sorts common project types by review level and checks off the plan
+sheets and information each one needs (application forms, title sheet, survey, site
+plan, staking, roof and floor plans, elevations, cross sections, floor area and open
+space calcs, grading and drainage over 20 cubic yards, landscape, lighting, fire
+access, and site and right-of-way improvements). It notes that staff may ask for more
+after the first review. What changed from the 2022 table it replaces:
+
+- **Without a public hearing (ministerial), under certain circumstances.** An
+  addition, "not including additions >15' above grade" (the 2022 table said an
+  addition under 10% of existing, with no upper level; additions over 50% are still
+  in the hearing tier below). Grading of 20 cubic yards or less outside the
+  building footprint. A pool or spa no more than 3 ft above grade, or a portable
+  spa up to 600 gallons (new row).
+- **Public notice and possibly a hearing (Administrative Design Review).** Deck
+  additions; roof alterations that change dimensions, square footage or pitch (new);
+  skylights without operable automatic night shades; front-yard trash storage (new).
+  Pedestrian entry features and pre-fabricated spas are no longer listed.
+- **Public hearing (Design Review Board or Planning Commission).** Additions over
+  50%, major remodels and new single-family dwellings; new multifamily (2+ units);
+  pools or spas more than 3 ft above grade (except portable spas up to 600 gallons);
+  slope stabilization or repair; additions more than 15 ft above grade. The 2022
+  table's middle tier (additions of 10% to 50% go to a hearing if there are
+  nonconformities) and its "Addition (Aggregate)" row are gone.
+
+Which tier a project lands in is Planning's call: the table says "under certain
+circumstances". Confirm with Planning, (949) 497-0713.
+[source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService#/plan/apply/114/0/0, More Info step read through the portal's public API, as of 2026-12-14]
+[source: https://www.lagunabeachcity.net/home/showpublisheddocument/28126/639322338329670000, as of 2026-12-17]
 
 ## The questions you will face
 

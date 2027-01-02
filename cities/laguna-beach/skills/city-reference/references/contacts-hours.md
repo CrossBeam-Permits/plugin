@@ -3,6 +3,14 @@
 Every fact below is stamped with the page it came from and that page's `lastmod`
 date from the City's sitemap. When answering a resident, cite the source URL.
 
+## ⚠️ Holiday closure, December 24, 2026 through January 3, 2027
+
+From January 4, 2027 on, the closure is over: use the regular hours below and do not mention it.
+
+- City Hall, including Community Development, closed Thursday, December 24, 2026 at 5:30 p.m. and **reopens Monday, January 4, 2027**. [source: https://www.lagunabeachcity.net/government/departments/community-development, as of 2026-12-29]
+- **The online permit portal is offline for the same period**, and the City accepts no planning or building application, online or in person. On 2026-12-29 the portal's home page still loaded with its public record search, but its Apply menu was gone. [source: https://www.lagunabeachcity.net/government/departments/community-development, as of 2026-12-29] [source: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService, as of 2026-12-29]
+- The City suggests running its free pre-check in the meantime (see "Appointments and online services"). [source: https://www.lagunabeachcity.net/government/departments/community-development, as of 2026-12-29]
+
 ## Where to go
 
 - City Hall is at 505 Forest Avenue, Laguna Beach, CA 92651. [source: https://www.lagunabeachcity.net/government/departments/community-development, as of 2026-07-16]
@@ -99,7 +107,7 @@ states these hours.
 The appointment page says **"walk-ins are served in the afternoon"** with no appointment
 necessary. That is the **04/19/2021** edition of the handout, which set walk-in OTC at
 **12:30 – 4:00 p.m.** The City replaced it on **06/08/2026** with the 7:30 a.m. – 2:00 p.m.
-window and the 12:45 p.m. last check-in. The web page has not been updated. [source: https://www.lagunabeachcity.net/government/departments/community-development/building-permits/appointment-for-counter-plan-review, as of 2026-06-18]
+window and that project's:45 p.m. last check-in. The web page has not been updated. [source: https://www.lagunabeachcity.net/government/departments/community-development/building-permits/appointment-for-counter-plan-review, as of 2026-06-18]
 
 **How to answer:** give the handout hours — a resident who arrives at 8 a.m. expecting an
 afternoon-only walk-in window loses a morning. Say the City's page still shows the old
@@ -118,6 +126,7 @@ afternoon wording, and tell them to call (949) 497-0715 to confirm before drivin
 
 - **Book an appointment with a Planner or Building Plan Reviewer:** https://lbwaitlist.cxmflow.com/OABS/Appointment/Index/2c052fc7-571f-4b76-9790-7e91f103c408 [source: https://www.lagunabeachcity.net/government/departments/community-development, as of 2026-07-16]
 - **Public Permit Portal** (Tyler EnerGov self-service) — submit building permits and zoning plan checks, and search public permit records: https://lagunabeachca-energovweb.tylerhost.net/apps/SelfService [source: https://www.lagunabeachcity.net/government/departments/community-development, as of 2026-07-16]
+- **Free pre-check before you apply:** https://www.crossbeam-permits.com/submit/laguna-beach. The City offers this online Pre-Check Service with CrossBeam: upload the plans, see likely missing items and deficiencies, fix them, then submit to the City. It is optional and is not a City application or approval. The City's page says over two-thirds of online applications are returned on their first submittal for missing information, documents or forms. [source: https://www.lagunabeachcity.net/government/departments/community-development, as of 2026-12-29]
 - **Registration guide for the portal (PDF):** https://www.lagunabeachcity.net/home/showpublisheddocument/20625/638678768735230000 [source: https://www.lagunabeachcity.net/government/departments/community-development, as of 2026-07-16]
 - **Ask Laguna** — the City's 24/7 general question and service-request intake (Comcate): https://clients.comcate.com/newrequest.php?id=167 [source: https://www.lagunabeachcity.net/government/departments/community-development/code-enforcement/frequently-asked-questions, as of 2026-06-18]
 - **Inspection requests** go by email to lbinspectors@lagunabeachcity.net. [source: https://www.lagunabeachcity.net/government/departments/community-development/building-permits, as of 2026-07-08]

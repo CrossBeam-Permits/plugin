@@ -24,6 +24,17 @@ metadata:
 
 ---
 
+## City closure, December 24, 2026 through January 3, 2027
+
+City Hall and Community Development are closed December 24, 2026 through January 3, 2027 and reopen
+Monday, January 4, 2027. The online permit portal is offline for those dates, and the City accepts
+no planning or building application then, online or in person. Check today's date first. **Before
+January 4, 2027:** in any answer that tells a resident to file, call, book or visit, say this in
+one line with the reopening date, and offer what can be done now: prepare the documents and run the
+City's [free pre-check](https://www.crossbeam-permits.com/submit/laguna-beach). The usual route does not change.
+**From January 4, 2027 on:** the closure is over; do not mention it.
+[source: https://www.lagunabeachcity.net/government/departments/community-development, as of 2026-12-29]
+
 ## How to answer
 
 **Lead with the likely route.** The first lines of every project answer name the single most likely

@@ -161,9 +161,10 @@ Incentives listed in the code include:
 - priority plan check (25.45.008(J));
 - Mills Act eligibility (25.45.008(K)).
 
-**Mills Act:** the City is **not accepting Mills Act applications this year** while it reviews the
-program. Normally the cycle opens in January, and the property must be on the register first
-(City historic preservation page, as of 2026-06-18).
+**Mills Act:** the City paused Mills Act applications during 2026 while it reviewed the program.
+On December 8, 2026 the City Council voted to reopen them for the 2027 cycle: application
+materials in early February 2027, submittal deadline March 31, 2027. The property must be on the
+register first (City historic preservation page, as of 2026-12-21).
 
 ## 6. Outdoor lighting on a register property
 

@@ -4,11 +4,13 @@
 
 ## California EV Charger — State Regulatory Decision Engine
 
-This skill contains California state-level EV charger installation rules extracted from the 2025 California Electrical Code (CEC), Title 24 Part 3. It covers residential Level 2 EV charger installations — the most common permit type.
+This skill contains California state-level EV charger installation rules extracted from the 2025 California Electrical Code (CEC), Title 24 Part 3. It covers residential Level 2 EV charger installations — the most common permit type. The permit rules in "Permit Review and Deadlines" cover every charger, home or commercial.
 
 **What this covers**: State electrical code — the requirements that apply everywhere in California. Every city must enforce at least these standards.
 
-**What this does NOT cover**: City-specific ordinances, expedited permitting processes, local fee schedules, or project-specific engineering. Use the city-level EV skill (e.g., `buena-park-ev-charger`) for those.
+It also holds the State's permit rules for chargers: see "Permit Review and Deadlines" below.
+
+**What this does NOT cover**: City-specific ordinances and checklists, local fee schedules, or project-specific engineering. Use the city-level EV skill (e.g., `buena-park-ev-charger`) for those.
 
 ### How to Use This Skill
 
@@ -31,6 +33,7 @@ After loading references, check the **Quick-Reference Tables** below for the key
 | **Working space or clearance question** | `gfci-location.md` |
 | **Grounding conductor sizing question** | `wire-sizing-310.md` |
 | **General EV code question** | `ev-systems-625.md` |
+| **Permit timing, use permit or HOA question** | None: read "Permit Review and Deadlines" below |
 
 #### STEP 2: Walk the Review Checklist
 
@@ -86,6 +89,42 @@ For each checklist item, output one of:
 - **FAIL** — requirement not met, cite code section and explain what's wrong
 - **FLAG** — cannot determine from submitted data, explain what additional info is needed
 - **N/A** — does not apply to this installation
+
+---
+
+### Permit Review and Deadlines (Gov. Code §§ 65850.7, 65850.71)
+
+These rules cover every charger, home or commercial, any level, in every city and county, charter cities included.
+
+- **Ministerial review.** The city approves the application administratively with a building permit or similar permit. Review is limited to health and safety (§ 65850.7(b)).
+- **Use permit.** The city may require one only when the building official finds, on substantial evidence, that the station could have a specific, adverse impact on public health or safety (§ 65850.7(b)). The building official's decision may be appealed to the planning commission (§ 65850.7(d)).
+- **City checklist.** Each city must adopt an expedited process and a checklist. An application that meets the checklist is complete. For an incomplete one, the city must send a written correction notice listing every deficiency (§ 65850.7(g)).
+- **City-owned electric utility.** In a city that runs its own electric utility, the application must show compliance with the utility's interconnection policies before approval (§ 65850.7(g)(2)).
+- **Electronic filing.** The city must accept electronic submittal. It must accept electronic signatures unless its ordinance states why it cannot (§ 65850.7(g)(3)).
+- **Parking.** Where chargers and their equipment take up required parking spaces, the city must reduce the parking required for the existing uses by that amount (§ 65850.71(d)). Do not write a correction for the lost spaces. This does not waive accessible parking (CBC Chapter 11B).
+- **HOA approval.** The city may not make the permit wait on approval by a homeowners association (§ 65850.7(h)).
+
+**Deadlines (§ 65850.71).** They go by the number of chargers at one site, not by residential or commercial.
+
+| Chargers at one site | Application is complete | Permit is approved automatically |
+|---|---|---|
+| 1 to 25 | 5 business days after filing, if the city has sent no written correction notice | 20 business days after it is complete, if the city has not acted |
+| More than 25 | 10 business days after filing, on the same condition | 40 business days after it is complete, on the same condition |
+
+- Automatic approval does not apply if the building official made a health or safety finding, required a use permit or denied the permit, or if an appeal was filed.
+- A city's own longer notice period does not extend these deadlines. A city's own shorter review target still stands as the city's commitment.
+- State law has no 3-business-day deadline for chargers.
+
+**What changes January 1, 2027 (SB 1283).** The number of days stays the same.
+
+| Topic | Before January 1, 2027 | From January 1, 2027 |
+|---|---|---|
+| What is counted | Charging stations | Charging units (EVSE); one station can have several |
+| Canopies and battery storage | Not named in the statute | In the same review and deadlines: a canopy with clearance of 17 feet or less, fascia of 4 feet or less and area of 5,000 square feet or less, and battery storage sized to support the chargers (§ 65850.7(b)(1), (i)(1)(B), (j)(2)) |
+| Application contents where the city has no updated ordinance or checklist | The city's checklist, if it has one | The list in § 65850.71(f) |
+| After automatic approval | Not stated | The city confirms it in writing within 30 days; the applicant may start construction before the letter arrives (§ 65850.71(g)) |
+
+Cities have until December 31, 2027 to update their ordinances and checklists (§ 65850.7(g)(1)(C)).
 
 ---
 

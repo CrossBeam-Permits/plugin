@@ -37,7 +37,7 @@ the City source document (not included in this plugin):
 > or a junior accessory dwelling unit if sprinklers are not required for the primary residence.
 > The construction of an accessory dwelling unit or a junior accessory dwelling unit shall not
 > trigger a requirement for fire sprinklers to be installed in the existing multifamily
-> dwelling."* — Gov. Code § 66323(d) (units approved under 66323, and every JADU)
+> dwelling."* — Gov. Code § 66323(d) (66323(e) from January 1, 2027) (units approved under 66323, and every JADU)
 
 Laguna's ADU ordinance says the same: sprinklers are required in an ADU "if sprinklers are
 required in the primary residence", and the construction of an ADU "does not trigger a
@@ -186,7 +186,7 @@ Geometric, not %-based. If the scope adds a story (upper-level addition, second-
 
 **Exception for ADU stories (state law).** A story that is an ADU or JADU does not fire prong 3:
 "The construction of an accessory dwelling unit shall not trigger a requirement for fire
-sprinklers to be installed in the existing primary dwelling" (Gov. Code § 66314(d)(12); § 66323(d)).
+sprinklers to be installed in the existing primary dwelling" (Gov. Code § 66314(d)(12); § 66323(d); 66323(e) from January 1, 2027).
 See "State ADU carve-out" above. A story added to the house itself, in the same project, still
 fires it.
 
@@ -305,7 +305,7 @@ the other file before rewriting this one.
   - Prong 2 (work ≥50% of exterior): YES | NO — if prong 2 alone fires, report UNSETTLED (Reading 1 vs Reading 2) and "confirm with Building and Fire at pre-application"
   - Prong 3 (added story): YES | NO — a new basement or lower level alone: report UNSETTLED (plain text says yes; City has not ruled). A story that is an ADU or JADU: NO (Gov. Code § 66314(d)(12))
   - Exception ("work that consists only of the installation of fire-resistant siding"): YES | NO
-**State ADU carve-out (Gov. Code § 66314(d)(12); § 66323(d)):** APPLIES | N/A — the ADU's work is left out of both triggers; the ADU needs sprinklers only if the primary residence requires them
+**State ADU carve-out (Gov. Code § 66314(d)(12); § 66323(d); 66323(e) from January 1, 2027):** APPLIES | N/A — the ADU's work is left out of both triggers; the ADU needs sprinklers only if the primary residence requires them
 **Either trigger firing requires the retrofit. Report which one(s) fired.**
 **Citations:**
   - Ch. 14.52.030: "If the cumulative value of additions, alterations and repairs done to a one- or two-family dwelling and attached garage in any three-year period exceeds fifty percent of the valuation of the one- or two-family dwelling and attached garage prior to the additions, alterations, and repairs, the entire one- or two-family dwelling and attached garage must be sprinklered throughout."

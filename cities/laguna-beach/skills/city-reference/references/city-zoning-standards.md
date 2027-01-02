@@ -65,7 +65,7 @@ The following standards are drawn from the scraped R-1, general-yard/open-space,
 - Lots zoned non-residential but developed with legal nonconforming single/multi-family dwellings
 
 ### Number of Units
-- One ADU (attached, detached, or converted) + one JADU per single-family lot
+- One ADU (attached, detached, or converted) + one JADU per single-family lot. A lower City count never limits State units: Gov. Code § 66323(a).
 - Multifamily lots: either converted or detached ADUs (not both)
   - Converted: min 1 ADU, up to 25% of existing MF units (from non-livable space)
   - Detached: max 2 ADUs on multifamily lots

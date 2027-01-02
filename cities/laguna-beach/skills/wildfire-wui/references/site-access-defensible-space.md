@@ -2,17 +2,18 @@
 title: "Site Requirements — Defensible Space, Vegetation, Access Roads, Water Supply, and Setbacks"
 category: site-requirements
 relevance: "Load for questions about defensible space zones, vegetation/fuel management, landscape planting in WUI areas, access road standards (width, grade, turnaround), water supply requirements, building setbacks from property lines, spark arrestors, firewood storage, LP-gas, and fire protection plans."
-key_code_sections: "CWUIC §§ 401–404, 601–612; PRC §§ 4290, 4291; Gov. Code §§ 51182; CCR Title 14 §§ 1270–1276, 1299; CWUIC §§ 605–609"
+key_code_sections: "CWUIC §§ 401–404, 601–612; PRC §§ 4290, 4291; Gov. Code §§ 51182; CCR Title 14 §§ 1270–1276, 1298.01–1298.04, 1299; CWUIC §§ 605–609"
 ---
 
 ## Site Requirements — Defensible Space, Vegetation, Access & Water
 
 ### 1. Defensible Space Zones
 
-Hazardous vegetation and fuels must be managed around all buildings. Defensible space has two regulatory zones. (CWUIC §§ 603, 604; PRC § 4291.)
+Hazardous vegetation and fuels must be managed around all buildings. Defensible space has three regulatory zones. (CWUIC §§ 603, 604; PRC § 4291; 14 CCR §§ 1298.04, 1299.03.)
 
 | Zone | Distance | Requirement |
 |---|---|---|
+| **Zone 0** (Ember-Resistant) | 0–5 ft from structure and attached decks, stairs, pergolas | SRA land and LRA VHFHSZ only. No combustible material (bark/wood mulch, wood or plastic items), no firewood, no new trees, clear buffers at walls, openings and decks, only low non-woody plants; new fences and gates noncombustible. See §1a. |
 | **Zone 1** (Lean, Clean, Green) | 0–30 ft from structure | Remove all dead/dry vegetation; manage plants to minimize fire spread; shrub groupings limited; no single tree drip line within 10 ft of structure; ground cover managed |
 | **Zone 2** (Reduced Fuel Zone) | 30–100 ft from structure (or to property line) | Reduce fuel volume and continuity; fire-smart vegetation preferred; trees spaced so crowns do not touch; dead vegetation removed |
 
@@ -29,6 +30,30 @@ Hazardous vegetation and fuels must be managed around all buildings. Defensible 
 - 19 CCR § 3.07
 
 > Defensible space maintenance is an **ongoing property owner obligation**, not typically enforced as a plan-check item — but a fire protection plan for new subdivisions must address it, and building departments may note it in their approval conditions.
+
+### 1a. Zone 0 (Board of Forestry, 14 CCR §§ 1298.01–1298.04 LRA, 1299.03(a)(1), (d), (e) SRA)
+
+Emergency regulation, OAL file 2026-1116-02ER, approved November 30, 2026. It takes effect on filing with the Secretary of State and stays in effect until the Board revises it (Gov. Code § 51182.4(d)). Applies on all **SRA** land and in **LRA Very High** FHSZs; not in LRA High or Moderate unless a local ordinance says so.
+
+**Measured** from the exterior wall and any attached deck, stairs, or pergola (a self-supporting one within 1 ft counts as attached), out 5 ft, or to the property line or another structure, whichever comes first. A neighbor's new ADU never puts a landowner out of compliance.
+
+**New vs existing** turns on when the building permit application for the structure's **initial construction** was submitted:
+- **New structure** (submitted after the effective date): every Zone 0 item applies now.
+- **Existing structure** (built, under construction, or submitted before): now, roof and gutters clear, dead branches out, branches 10 ft from chimneys, and **no new fence or gate within 5 ft unless entirely noncombustible**. At 3 years: no combustible material, nothing under decks, no firewood, tree branch clearances. At 3 years, or up to 5 years by local ordinance with a fire-chief finding (CAL FIRE Director in SRA): the clear buffers, plant limits, attached-fence span and outbuildings.
+- An addition, attached ADU or remodel is work on an existing structure. A new house or new detached ADU is a new structure. The text says "before" and "after", so an application submitted on the effective date itself is for the City to call.
+
+**Requirements (1298.04(b) / 1299.03(d)):**
+1. No combustible material when flammable vegetative conditions exist (temporary erosion-control mulch allowed during construction).
+2. Roof and gutters kept free of leaves and needles.
+3. Under decks, balconies, pergolas and stairs: no vegetation or combustible material.
+4. No firewood.
+5. No new trees. Existing trees stay if maintained: no dead branches; 10 ft from chimneys; not under eaves (1 ft from walls without eaves); ladder fuels removed up to 6 ft or 1/3 tree height; 5 ft above the roof; 5 ft from attached decks; 2 ft from windows, doors and vents.
+6. Clear buffers: 1 ft from the wall or to the eave (up to 5 ft); 5 ft from attached decks, stairs, pergolas; 2 ft from windows, doors and vents.
+7. Elsewhere in Zone 0: non-woody plants ≤ 3 in. (lawns, groundcover); 3–18 in. plantings ≤ 1 sq ft, 2 ft apart; or noncombustible pots ≤ 5 gal, ≤ 18 in. plants, 2 ft apart.
+8. Fences and gates: none attached unless entirely noncombustible; attached or within 1 ft needs a 5-ft noncombustible span; no new fence or gate within 5 ft unless entirely noncombustible; repairs exempt.
+9. Outbuildings (< 120 sq ft) in Zone 0 entirely noncombustible.
+
+Noncombustible means it passes ASTM E136. **Local alternatives (LRA):** a local fire agency may adopt alternative practices by ordinance with a written finding by its fire chief that they give substantially similar protection, and they may be stricter (14 CCR § 1298.03). Ventura County (VCFD) and other agencies had their own Zone 0 rules before the state rule; see the city delta or fire overlay.
 
 ---
 

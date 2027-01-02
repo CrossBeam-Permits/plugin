@@ -13,6 +13,11 @@ The Building checklists in this folder cover both what the counter needs to acce
 - City practice: Residential condominium filings must be refiled as multi-family; the residential record will close.
 - Basis: Building Division staff direction, September 2026, with the City Multifamily Permit Type Guidelines (April 2026)
 
+### Work inside a building of 3 or more units files a Multifamily permit
+
+- City practice: Work inside the units of a building with 3 or more dwelling units (ADUs and JADUs are not counted) is filed as a Multifamily permit, not Residential. When the work is in more than one unit, each unit gets its own Building Permit Application with the unit number, the work in that unit and its own valuation.
+- Basis: Building Division completeness returns, October to December 2026, with the City Multifamily Permit Type Guidelines (April 2026)
+
 ### Some work files a different permit type
 
 - City practice: Solar water or pool heating (solar thermal) is permitted as a Plumbing permit, applied for with the City's MEP application, not as a Building solar permit. Planning reviews these submittals, and a solar contractor can pull the permit. Rooftop solar photovoltaic is permitted as a Residential - Solar permit or through SolarAPP+, not as an Electrical permit. A battery added with no new solar stays an Electrical permit. Work on a building with no dwelling unit that serves a homeowners association of single-family homes, such as a guard gatehouse or a clubhouse, is permitted as a Commercial permit, not as a Residential permit. Common-area work on a condominium building with 3 or more units is permitted as a Multifamily permit.

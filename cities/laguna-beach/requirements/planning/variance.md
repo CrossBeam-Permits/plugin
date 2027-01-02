@@ -35,7 +35,7 @@ Source: VAR, the City's Variance Application (Updated July 2026), Application Su
   - The direction of the photo
   - A description
 - **Title Report** (Conditional) — trigger stated by the City: "Required for projects that require a topographic survey." Dated within one year of the application date. Title insurance or a title policy is a substitute, not the deliverable. Apply filing-context before requesting a replacement.
-- **Affidavit and Use and Disclosure of Architectural Drawings** (Required) — the City states: "Affidavit and Use Architectural Drawings – sign and submit Exhibits H and I."
+- **Affidavit and Use and Disclosure of Architectural Drawings** (Required) — the City states: "Affidavit and Use Architectural Drawings – sign and submit Exhibits A and B."
 
 ## SUBMITTAL ITEMS DUE BEFORE THE CITY WILL NOTICE A PUBLIC HEARING
 

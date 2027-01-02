@@ -173,7 +173,7 @@
       "id": "grading",
       "title": "Grading permit (more than 20 cubic yards outside the footprint)",
       "file": "building/checklists/grading.json",
-      "item_count": 5,
+      "item_count": 7,
       "scopes": [
         {
           "id": "residential-grading",
@@ -525,7 +525,7 @@
       "id": "staff-reported",
       "title": "Other counter requirements reported by City staff",
       "file": "building/checklists/staff-reported.json",
-      "item_count": 6,
+      "item_count": 9,
       "scopes": [
         {
           "id": "residential-window-replacement",

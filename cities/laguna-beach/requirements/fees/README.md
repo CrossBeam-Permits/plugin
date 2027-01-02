@@ -47,7 +47,7 @@ The estimator lists these and never prices them. Tell the applicant the City dec
 
 The estimator keeps the Building Division subtotal apart from fees that another City division or another agency collects. Each line names who collects it. Do not add the two subtotals into one "permit fee".
 
-The school developer fee is paid to Laguna Beach Unified School District, not to the City. The estimate shows the published maximum rate; the district sets the amount. For an ADU, evaluate each unit separately and apply only when that unit is over 750 sq ft; never add multiple ADU areas together. Do not apply to conversion of existing habitable space.
+The school developer fee is paid to Laguna Beach Unified School District, not to the City. The estimate uses the district's own rate. For an ADU, evaluate each unit separately and apply only when that unit is over 750 sq ft; never add multiple ADU areas together. Do not apply to conversion of existing habitable space.
 
 - Laguna Beach Unified School District: School developer fee
 - State of California: State building standards fee

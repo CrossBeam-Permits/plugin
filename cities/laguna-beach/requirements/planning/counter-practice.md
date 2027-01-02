@@ -8,7 +8,7 @@ The City's published lists (the plan-sheet matrix, `residential-plan-sheets.md` 
 
 ## When a required sheet is complete enough
 
-For the Site Plan, Title Sheet, Cross Sections, Elevation Views and Floor Plans, the intake planner accepts the sheet when the elements the City lists for it are substantially shown. As observed at the City's intake, a sheet is generally accepted when at least 50% of the elements that apply to the project are shown. An element that does not apply to the project is not counted. When a sheet falls short, the City names each missing element in the words of its application, not just the sheet.
+For the Site Plan, Title Sheet, Cross Sections, Elevation Views, Roof Plan, Floor Plans, Tentative Map and Final Map or Parcel Map, the intake planner accepts the sheet when the elements the City lists for it are substantially shown. As observed at the City's intake, a sheet is generally accepted when at least 50% of the elements that apply to the project are shown. An element that does not apply to the project is not counted. When a sheet falls short, the City names each missing element in the words of its application, not just the sheet.
 
 Basis: Planning Division staff guidance, September 2026; Planning Division staff guidance, May 2026
 
@@ -45,7 +45,7 @@ Basis: Planning Division intake decisions, October to November 2026
 - Exception: A trigger above is established and the selected matrix cell is not blank.
   - When: Due at intake. The City returns an application that lacks it.
   - The plan is required at intake; it must meet the published content requirements.
-- Exception: A trigger is established but the selected matrix cell is blank, including Upper-Level Additions or >15 ft above grade.
+- Exception: A trigger is established but the selected matrix cell is blank, including Additions >15' above grade.
   - When: The City decides case by case. Ask the City.
   - To settle with the City: LBMC 25.05.040(B)(1)(c) requires an exterior lighting plan, but the matrix cell is blank. Which governs at intake?
 - Basis: Planning Division staff guidance, September 2026

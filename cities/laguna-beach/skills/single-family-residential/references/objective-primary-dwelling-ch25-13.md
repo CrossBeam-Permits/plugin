@@ -26,7 +26,7 @@ A major remodel cannot use Chapter 25.13 even though §25.56.011 classifies it a
 - Garage: no more than 400 sf and two parking spaces.
 - Front, side, and rear setbacks: 20% greater than the underlying-zone minimums.
 - No setback redistribution and no reduced setback under §25.50.004(E).
-- Lot FAR follows the 12-row Table A in the enacted chapter, from 0.60 for the smallest band through 0.17 for lots of 10,000 sf or more.
+- Lot FAR follows that project's-row Table A in the enacted chapter, from 0.60 for the smallest band through 0.17 for lots of 10,000 sf or more.
 - Landscaping maintained-height caps: no more than 15 ft within buildable area; no more than 6 ft in rear/side yards; no more than 4 ft in front yard, or no more than 3 ft on a corner lot.
 - Exterior lighting fully shielded and aimed downward.
 - Roof decks prohibited.

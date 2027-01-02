@@ -9,9 +9,10 @@
 // The full ICC table and the ICC valuation calculation live in icc-bvd.mjs,
 // shared by every city. A schedule's `valuation.minimum_icc_bvd` decides when it applies.
 import { ALTERATION_EXTENTS, ICC_BVD, ICC_BVD_EDITIONS, ICC_CONSTRUCTION_TYPES, ICC_OCCUPANCY_GROUPS, ICC_FLAG_BAND, compareToIcc, defaultIccOccupancy, iccLineMath, iccOccupancyRow, normalizeConstructionType, iccValuation, validateIccMinimum, valuationFromArea } from './icc-bvd.mjs';
+import { districtNotFoundNote, missingSchoolRateNote, schoolBoundaryNote, schoolFeeArea, schoolFeesFor } from './school-fees.mjs';
 
 // ── Cities with an authored fee schedule ──
-export const FEE_CITIES = ['laguna-beach', 'buena-park', 'newport-beach', 'costa-mesa', 'anaheim', 'los-altos-hills', 'stanislaus-county', 'denver', 'corona', 'orange', 'lancaster', 'yorba-linda', 'hermosa-beach', 'frisco-co', 'la-county', 'los-alamitos', 'orange-county', 'la-mirada', 'santa-clarita', 'huntington-beach', 'laguna-niguel', 'marina', 'san-clemente', 'thousand-oaks', 'las-vegas', 'clark-county', 'north-las-vegas', 'boulder-city', 'mesquite', 'henderson', 'union-city', 'livermore', 'oakland', 'hayward', 'new-rochelle', 'new-york-city', 'el-cerrito', 'burbank', 'los-angeles', 'calabasas', 'beverly-hills', 'charleston-sc', 'charleston-county-sc', 'mount-pleasant-sc', 'boston', 'cambridge', 'columbus-oh', 'fairfax-county-va', 'loudoun-county-va', 'prince-william-county-va', 'chesterfield-county-va', 'richmond-va', 'new-orleans-la', 'baton-rouge-la', 'greenville-sc', 'greenville-county-sc', 'salt-lake-city', 'portland', 'providence-ri', 'east-providence-ri', 'st-george-ut', 'washington-ut', 'hurricane-ut', 'newport-ri', 'narragansett-ri', 'new-shoreham-ri', 'south-kingstown-ri', 'westerly-ri', 'park-city-ut', 'heber-city-ut', 'wasatch-county-ut'];
+export const FEE_CITIES = ['laguna-beach', 'buena-park', 'newport-beach', 'costa-mesa', 'anaheim', 'los-altos-hills', 'stanislaus-county', 'denver', 'corona', 'orange', 'lancaster', 'yorba-linda', 'hermosa-beach', 'frisco-co', 'la-county', 'los-alamitos', 'orange-county', 'la-mirada', 'santa-clarita', 'huntington-beach', 'laguna-niguel', 'marina', 'san-clemente', 'thousand-oaks', 'las-vegas', 'clark-county', 'north-las-vegas', 'boulder-city', 'mesquite', 'henderson', 'union-city', 'livermore', 'oakland', 'hayward', 'new-rochelle', 'new-york-city', 'el-cerrito', 'burbank', 'los-angeles', 'calabasas', 'beverly-hills', 'charleston-sc', 'charleston-county-sc', 'mount-pleasant-sc', 'boston', 'cambridge', 'columbus-oh', 'fairfax-county-va', 'loudoun-county-va', 'prince-william-county-va', 'chesterfield-county-va', 'richmond-va', 'new-orleans-la', 'baton-rouge-la', 'greenville-sc', 'greenville-county-sc', 'salt-lake-city', 'portland', 'providence-ri', 'east-providence-ri', 'st-george-ut', 'washington-ut', 'hurricane-ut', 'newport-ri', 'narragansett-ri', 'new-shoreham-ri', 'south-kingstown-ri', 'westerly-ri', 'park-city-ut', 'heber-city-ut', 'wasatch-county-ut', 'concord-nh', 'portsmouth-nh', 'columbia-sc', 'alexandria-va', 'provo-ut', 'billings-mt', 'westerville-oh', 'lafayette-la', 'hawaii-county', 'maui-county', 'honolulu-county', 'kauai-county', 'arlington-county-va', 'edmonton', 'greenwich-ct', 'darien-ct', 'fairfield-ct', 'new-canaan-ct', 'westport-ct', 'wilton-ct', 'san-diego', 'manteca', 'murrieta', 'visalia', 'clovis', 'riverside-county', 'san-diego-county', 'lincoln', 'san-marcos', 'sacramento', 'fresno', 'san-bernardino-county', 'rancho-cucamonga', 'paradise', 'arcadia', 'san-jose', 'long-beach', 'irvine', 'riverside', 'stockton', 'roseville', 'ontario', 'fontana', 'menifee', 'philadelphia', 'san-francisco', 'dublin', 'jurupa-valley', 'berkeley', 'escondido', 'wildomar', 'hesperia', 'santa-monica', 'hanford', 'chino', 'santa-barbara-county', 'santa-clara', 'pomona', 'south-san-francisco', 'fountain-valley', 'mountain-view', 'pasadena', 'san-bruno', 'san-jacinto', 'sunnyvale', 'fullerton', 'salinas', 'lodi', 'tuolumne-county'];
 
 // ── ICC Building Valuation Data: the full table lives in icc-bvd.mjs ──
 export { valuationFromArea };
@@ -151,8 +152,11 @@ export function buildingPermitFee(valuation, b) {
   // area_band cities (e.g. Newport) keep a valuation_fallback for the work that
   // IS valuation-based (non-residential / multifamily 3+ / residential alterations).
   if (b.method === 'area_band' && b.valuation_fallback) return buildingPermitFee(valuation, b.valuation_fallback);
-  if (b.method === 'stepped' && b.brackets?.length)
-    return steppedSchedule(valuation, b.brackets, { increment: b.increment, rounding: b.rounding });
+  if (b.method === 'stepped' && b.brackets?.length) {
+    const fee = steppedSchedule(valuation, b.brackets, { increment: b.increment, rounding: b.rounding });
+    // A published minimum fee (Edmonton: "Minimum Fee $285.00").
+    return typeof b.minimum === 'number' ? Math.max(fee, b.minimum) : fee;
+  }
   if (b.bands?.length) return flatBand(valuation, b.bands);
   return 0;
 }
@@ -167,24 +171,47 @@ export function bsasrf(valuation) {
   return Math.max(1, Math.ceil(valuation / 25000));
 }
 
+/** The day a fee is priced on (YYYY-MM-DD): the one asked for, or today in California. */
+const pricingDay = (asOf) => asOf ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+
+/**
+ * The ADU area an impact fee is charged on, and the sentence that says so (Gov. Code
+ * §66311.5(c)(1)). From January 1, 2027 (Stats. 2026, ch. 809, SB 1117) only the area above
+ * 750 sq ft counts, unless the lot has more than two ADUs. `asOf` is the day of the fee, today
+ * in California when absent.
+ */
+export function aduChargedArea(aduSqft, { asOf, adusOnLot } = {}) {
+  const day = pricingDay(asOf);
+  if (day < '2027-01-01') {
+    return { area: aduSqft, basis: 'The whole ADU area counts through December 31, 2026. From January 1, 2027, with up to two ADUs on the lot, only the area above 750 sq ft counts (Gov. Code §66311.5(c)(1)(B)).' };
+  }
+  if (adusOnLot > 2) return { area: aduSqft, basis: 'With more than two ADUs on the lot, the whole ADU area counts (Gov. Code §66311.5(c)(1)(C)).' };
+  const area = Math.max(0, aduSqft - 750);
+  return {
+    area,
+    basis: `Only the area above 750 sq ft counts: ${area.toLocaleString('en-US')} of ${aduSqft.toLocaleString('en-US')} sq ft (Gov. Code §66311.5(c)(1)(B)). With more than two ADUs on the lot, the whole area counts.`,
+  };
+}
+
 /** ADU impact-fee exemption: <=750 sqft → $0; >750 → proportional to primary. */
-export function aduImpactFee(aduSqft, primarySqft) {
+export function aduImpactFee(aduSqft, primarySqft, when) {
   if (aduSqft <= 750) {
     return {
       amount: 0,
       note: 'ADU 750 sq ft or smaller — exempt from all impact fees (Gov. Code §66311.5). The school fee still applies if ≥500 sq ft.',
     };
   }
+  const { area, basis } = aduChargedArea(aduSqft, when);
   if (primarySqft && primarySqft > 0) {
-    const ratio = aduSqft / primarySqft;
+    const ratio = area / primarySqft;
     return {
       amount: 0,
-      note: `ADU over 750 sq ft — impact fees are charged proportionally (~${(ratio * 100).toFixed(0)}% of the primary dwelling's, ${aduSqft}/${primarySqft} sq ft). Exact amounts confirmed by the city/districts at intake.`,
+      note: `ADU over 750 sq ft — impact fees are charged proportionally (~${(ratio * 100).toFixed(0)}% of the primary dwelling's, ${area}/${primarySqft} sq ft). Exact amounts confirmed by the city/districts at intake. ${basis}`,
     };
   }
   return {
     amount: 0,
-    note: 'ADU over 750 sq ft — impact fees apply proportionally to the primary dwelling (Gov. Code §66311.5). Provide the primary dwelling size for an estimate, or confirm with the city.',
+    note: `ADU over 750 sq ft — impact fees apply proportionally to the primary dwelling (Gov. Code §66311.5). Provide the primary dwelling size for an estimate, or confirm with the city. ${basis}`,
   };
 }
 
@@ -213,8 +240,28 @@ function round2HalfEven(n) {
   return round2(n);
 }
 
-function formatDollars(n, { cents = false } = {}) {
-  return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
+/**
+ * The currencies a schedule may publish in. Each schedule is priced in its own
+ * currency as the city publishes it; the engine never converts between them.
+ */
+export const FEE_CURRENCIES = ['USD', 'CAD'];
+
+/** A schedule's currency: its `currency` field, USD when the schedule names none. */
+export function scheduleCurrency(schedule) {
+  return schedule?.currency ?? 'USD';
+}
+
+/**
+ * An amount in its schedule's currency. USD prints "$1,370.00"; any other
+ * currency prints its own sign ("CA$1,370.00"), so a reader never takes a
+ * Canadian figure for a US one.
+ */
+export function formatMoney(n, currency = 'USD', { cents = true } = {}) {
+  return Number(n).toLocaleString('en-US', { style: 'currency', currency, minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
+}
+
+function formatDollars(n, { cents = false, currency = 'USD' } = {}) {
+  return formatMoney(n, currency, { cents });
 }
 
 function formatPercent(decimal) {
@@ -472,6 +519,7 @@ function validateSeparatePermits(obj) {
   const ids = new Set();
   const claimed = new Set();
   for (const spec of obj.separate_permits) {
+    if (spec?.covers !== undefined && (typeof spec.covers !== 'string' || !spec.covers.trim())) throw new Error(`separate_permits.${spec?.id}.covers must be a non-empty string`);
     if (!spec?.id || !spec?.label || !permitTypes.has(spec.permit_type))
       throw new Error(`separate_permits entries require id, label, and a permit_type in permit_types (${spec?.id})`);
     if (ids.has(spec.id)) throw new Error(`separate_permits ${spec.id} is listed twice`);
@@ -583,6 +631,14 @@ function validateSmipStoriesDefault(statewide) {
     throw new Error('statewide.smip_unstated_residential_stories applies only with smip_requires_explicit_classification');
 }
 
+/** `permit_types.*.school_fee`: true, false, or `own_lines` when the schedule already charges the districts' rates. */
+function validateSchoolFeeFlags(permitTypes) {
+  for (const [permitType, { school_fee: flag }] of Object.entries(permitTypes ?? {})) {
+    if (flag != null && typeof flag !== 'boolean' && flag !== 'own_lines')
+      throw new Error(`permit_types.${permitType}.school_fee must be true, false or own_lines`);
+  }
+}
+
 /** `fee_line_groups`: each has an id and label, once; returns the ids. */
 function validateLineGroups(groups) {
   const ids = new Set();
@@ -602,6 +658,14 @@ export function validateFeeSchedule(input) {
   const obj = input;
   if (!obj || typeof obj !== 'object') throw new Error('fee schedule is not an object');
   if (!obj.city_slug) throw new Error('fee schedule missing city_slug');
+  if (obj.impact_fee_rule_default !== undefined && !['ca_adu_exemption', 'confirm_at_intake', 'none'].includes(obj.impact_fee_rule_default))
+    throw new Error('impact_fee_rule_default must be ca_adu_exemption, confirm_at_intake or none');
+  if (obj.currency !== undefined && !FEE_CURRENCIES.includes(obj.currency))
+    throw new Error(`fee schedule currency must be one of ${FEE_CURRENCIES.join(', ')}`);
+  // ICC Building Valuation Data is published in US dollars: a minimum built from
+  // it cannot price a schedule in another currency.
+  if (scheduleCurrency(obj) !== 'USD' && obj.valuation?.minimum_icc_bvd)
+    throw new Error('valuation.minimum_icc_bvd prices in US dollars; a non-USD schedule cannot use it');
   const effectiveFrom = scheduleEffectiveFrom(obj);
   if (!isIsoDate(effectiveFrom))
     throw new Error('fee schedule missing a valid effective_from (or legacy effective_date)');
@@ -620,6 +684,9 @@ export function validateFeeSchedule(input) {
   if (m === 'stepped' && !obj.building.permit_fee.brackets?.length)
     throw new Error('stepped permit_fee missing brackets');
   validatePermitFeeOptions(obj.building.permit_fee);
+  if (obj.building.permit_fee.minimum !== undefined && !(typeof obj.building.permit_fee.minimum === 'number' && obj.building.permit_fee.minimum >= 0))
+    throw new Error('building.permit_fee.minimum must be a non-negative number');
+  validateSurchargeClamps(obj.building.surcharges);
   validateUnresolvedBands(obj.building.permit_fee.unresolved_bands, 'building.permit_fee');
   if (m === 'area_band') {
     const pf = obj.building.permit_fee;
@@ -668,6 +735,9 @@ export function validateFeeSchedule(input) {
     if (!permitType || typeof exemptThrough !== 'number' || !Number.isFinite(exemptThrough) || exemptThrough < 0)
       throw new Error('statewide.school_fee_exempt_through_sqft_by_permit_type entries require non-negative numeric thresholds');
   }
+  validateSchoolFeeFlags(obj.permit_types);
+  if (obj.statewide?.school_fee_is_district_rate !== undefined && typeof obj.statewide.school_fee_is_district_rate !== 'boolean')
+    throw new Error('statewide.school_fee_is_district_rate must be boolean');
   if (obj.statewide?.school_fee_excludes_existing_habitable_conversion !== undefined &&
       typeof obj.statewide.school_fee_excludes_existing_habitable_conversion !== 'boolean')
     throw new Error('statewide.school_fee_excludes_existing_habitable_conversion must be boolean');
@@ -822,6 +892,20 @@ function validatePlanningFees(obj) {
     throw new Error('planning.deposit.peer_review requires planning.peer_review_packages metadata');
 }
 
+/** A surcharge's optional per-line charging and its published minimum and maximum. */
+function validateSurchargeClamps(surcharges) {
+  for (const s of surcharges ?? []) {
+    for (const key of ['minimum', 'maximum']) {
+      if (s[key] !== undefined && !(typeof s[key] === 'number' && s[key] >= 0))
+        throw new Error(`building.surcharges.${s.id}.${key} must be a non-negative number`);
+    }
+    if (s.per_line !== undefined && typeof s.per_line !== 'boolean')
+      throw new Error(`building.surcharges.${s.id}.per_line must be boolean`);
+    if (s.per_line && !s.defer_until_scoped)
+      throw new Error(`building.surcharges.${s.id}.per_line applies only to a defer_until_scoped surcharge`);
+  }
+}
+
 function validateDueAt(value, path) {
   if (value !== undefined && !FEE_DUE_AT.includes(value))
     throw new Error(`${path} must be one of ${FEE_DUE_AT.join(', ')}`);
@@ -838,14 +922,21 @@ function validateAddonRule(rule, path) {
   if (!supported.includes(rule?.type)) throw new Error(`${path}.type is unsupported: ${String(rule?.type)}`);
   if (rule.type === 'per_unit' && (typeof rule.rate !== 'number' || !rule.input))
     throw new Error(`${path} per_unit requires input and numeric rate`);
+  if (rule.adu_impact !== undefined && (rule.adu_impact !== true || rule.type !== 'per_unit' || rule.input !== 'adu_sqft'))
+    throw new Error(`${path}.adu_impact is true on a per_unit rule whose input is adu_sqft: an impact fee charged by the ADU's floor area`);
   if (rule.type === 'percent_of_valuation' && typeof rule.pct !== 'number')
     throw new Error(`${path} percent_of_valuation requires numeric pct`);
   if (rule.type === 'percent_of_lines' && (!rule.line_ids?.length || typeof rule.multiplier !== 'number'))
     throw new Error(`${path} percent_of_lines requires line_ids and numeric multiplier`);
   if (rule.type === 'stepped' && !rule.brackets?.length)
     throw new Error(`${path} stepped requires brackets`);
+  if (rule.ask_when_zero !== undefined && (typeof rule.ask_when_zero !== 'boolean' || !['stepped', 'per_unit'].includes(rule.type)))
+    throw new Error(`${path}.ask_when_zero is a boolean on a stepped or per_unit rule`);
   if (rule.type === 'adu_proportional' && typeof rule.full_amount !== 'number')
     throw new Error(`${path} adu_proportional requires full_amount`);
+  if (rule.connection_amount !== undefined &&
+      (rule.type !== 'adu_proportional' || !(rule.connection_amount > 0 && rule.connection_amount <= rule.full_amount)))
+    throw new Error(`${path}.connection_amount is the part of an adu_proportional full_amount that is a connection fee or capacity charge`);
   if (rule.type === 'lesser_of' &&
       (!rule.first_input || typeof rule.first_rate !== 'number' || !rule.second_input || typeof rule.second_rate !== 'number'))
     throw new Error(`${path} lesser_of requires two inputs and two numeric rates`);
@@ -973,6 +1064,24 @@ export function normalizePermitType(value) {
   return raw.replace(/\s+/g, '_');
 }
 
+// Permit types that carry exactly one scope of their own.
+const SINGLE_SCOPES = new Map([
+  ['detached-garage', 'detached_garage'],
+  // Not deck_patio_shed: schedules that already price decks reach those lines
+  // through an explicit scope, and keep doing so.
+  ['deck', 'deck_permit'],
+  ['solar', 'residential_solar'],
+  // Its own scope, so a schedule can price restaurant work without reaching the
+  // commercial-ti lines that key on commercial_tenant_improvement or remodel.
+  ['restaurant-ti', 'restaurant_tenant_improvement'],
+  ['commercial-solar', 'commercial_solar'],
+  ['patio-cover', 'patio_cover'],
+  ['swimming-pool', 'pool_spa'],
+  ['grading', 'grading'],
+  ['drainage-alteration', 'drainage_alteration'],
+  ['building-fire-misc', 'building_fire_misc'],
+]);
+
 function inferredScopes(permitType, inputs) {
   const scopes = new Set(inputs.scopes ?? []);
   // Quantity keys are themselves explicit scope assertions. This lets a city
@@ -998,30 +1107,12 @@ function inferredScopes(permitType, inputs) {
     // commercial_new is the scope of its own for lines only a new commercial building pays;
     // a residential line keyed on new_building or new_floor_area stays off it through permit_types.
     for (const scope of ['commercial_new', 'commercial_new_building', 'new_building', 'new_floor_area', 'construction_demolition']) scopes.add(scope);
-  } else if (permitType === 'deck') {
-    // A scope of its own, not deck_patio_shed: schedules that already price decks
-    // reach those lines through an explicit scope, and keep doing so.
-    scopes.add('deck_permit');
   } else if (permitType === 'reroof') {
     for (const scope of ['reroof', 'construction_demolition']) scopes.add(scope);
-  } else if (permitType === 'solar') {
-    scopes.add('residential_solar');
-  } else if (permitType === 'restaurant-ti') {
-    // Its own scope, so a schedule can price restaurant work without reaching the
-    // commercial-ti lines that key on commercial_tenant_improvement or remodel.
-    scopes.add('restaurant_tenant_improvement');
-  } else if (permitType === 'commercial-solar') {
-    scopes.add('commercial_solar');
-  } else if (permitType === 'swimming-pool') {
-    scopes.add('pool_spa');
   } else if (permitType.startsWith('demolition-')) {
     scopes.add(permitType.replace(/-/g, '_'));
-  } else if (permitType === 'grading') {
-    scopes.add('grading');
-  } else if (permitType === 'drainage-alteration') {
-    scopes.add('drainage_alteration');
-  } else if (permitType === 'building-fire-misc') {
-    scopes.add('building_fire_misc');
+  } else if (SINGLE_SCOPES.has(permitType)) {
+    scopes.add(SINGLE_SCOPES.get(permitType));
   }
   return scopes;
 }
@@ -1113,28 +1204,30 @@ function evaluateAddon(addon, inputs, valuation, area, firm) {
     if (!(base > 0)) return { note: rule.missing_note ?? 'The referenced permit or plan-check fee must be resolved before this fee can be computed.' };
     let amount = base * rule.multiplier;
     if (typeof rule.minimum === 'number') amount = Math.max(amount, rule.minimum);
+    if (typeof rule.maximum === 'number') amount = Math.min(amount, rule.maximum);
     return { amount: round2(amount), tag: 'percent_of_base' };
   }
   if (rule.type === 'stepped') {
     const quantity = quantityFor(rule.input ?? 'valuation', inputs, valuation, area);
-    if (typeof quantity !== 'number' || quantity < 0) return { note: `Provide ${rule.input ?? 'valuation'} to compute this fee.`, needs: [rule.input ?? 'valuation'] };
+    if (typeof quantity !== 'number' || quantity < 0 || (rule.ask_when_zero && quantity === 0)) return { note: `Provide ${rule.input ?? 'valuation'} to compute this fee.`, needs: [rule.input ?? 'valuation'] };
     const withheld = withheldAbove(rule, quantity);
     if (withheld) return withheld;
     return { amount: round2(steppedSchedule(quantity, rule.brackets) * (rule.multiplier ?? 1)), tag: 'computable_now' };
   }
   if (rule.type === 'per_unit') {
     const quantity = quantityFor(rule.input, inputs, valuation, area);
-    if (typeof quantity !== 'number' || quantity < 0) return { note: `Provide ${rule.input.replace(/_/g, ' ')} to compute this fee.`, needs: [rule.input] };
+    if (typeof quantity !== 'number' || quantity < 0 || (rule.ask_when_zero && quantity === 0)) return { note: `Provide ${rule.input.replace(/_/g, ' ')} to compute this fee.`, needs: [rule.input] };
     if (typeof rule.min_input === 'number' && quantity < rule.min_input) return { skip: true };
     const withheld = withheldAbove(rule, quantity);
     if (withheld) return withheld;
     const unit = rule.unit ?? 1;
-    const adjustedQuantity = Math.max(0, quantity - (rule.offset ?? 0));
+    const { area: charged, basis } = rule.adu_impact ? aduChargedArea(quantity, inputs) : { area: quantity };
+    const adjustedQuantity = Math.max(0, charged - (rule.offset ?? 0));
     const count = rule.rounding === 'ceil' ? Math.ceil(adjustedQuantity / unit) : adjustedQuantity / unit;
     let amount = count * rule.rate;
     if (typeof rule.minimum === 'number') amount = Math.max(amount, rule.minimum);
     if (typeof rule.maximum === 'number') amount = Math.min(amount, rule.maximum);
-    return { amount: round2(amount), tag: 'per_unit_lookup' };
+    return { amount: round2(amount), tag: 'per_unit_lookup', basis };
   }
   if (rule.type === 'lesser_of') {
     const first = quantityFor(rule.first_input, inputs, valuation, area);
@@ -1157,7 +1250,13 @@ function evaluateAddon(addon, inputs, valuation, area, firm) {
     if (aduSqft <= exemptThrough) return rule.omit_when_exempt ? { skip: true } : { amount: 0, tag: 'exempt' };
     const primary = quantityFor(rule.primary_input ?? 'primary_dwelling_sqft', inputs, valuation, area);
     if (!(primary > 0)) return { note: `ADUs over ${exemptThrough} sq ft pay this fee proportionally to the primary dwelling; provide the primary dwelling area.`, needs: [rule.primary_input ?? 'primary_dwelling_sqft'] };
-    return { amount: round2(rule.full_amount * (aduSqft / primary)), tag: 'per_unit_lookup' };
+    // An impact fee does not include a connection fee or capacity charge (§66311.5(c)(2)), so that part keeps the whole area.
+    const connection = rule.connection_amount ?? 0;
+    // The State's ADU area rule never reaches a house addition priced on the same share.
+    const wholeArea = connection === rule.full_amount || (rule.input ?? 'adu_sqft') !== 'adu_sqft';
+    const { area: charged, basis } = wholeArea ? { area: aduSqft } : aduChargedArea(aduSqft, inputs);
+    const amount = round2(((rule.full_amount - connection) * charged + connection * aduSqft) / primary);
+    return { amount, tag: 'per_unit_lookup', basis };
   }
   return { note: 'Confirm this fee with the collecting division.' };
 }
@@ -1230,7 +1329,7 @@ function applyScopedFees(schedule, inputs, context, firm, confirm) {
     }
     // A `confirm_note` add-on is priced, but staff decide whether the City collects it.
     const confirmNote = result.note ??
-      (addon.confirm_note && `${addon.confirm_note} As entered: ${formatDollars(result.amount, { cents: true })}.`);
+      (addon.confirm_note && `${addon.confirm_note} As entered: ${formatDollars(result.amount, { cents: true, currency: scheduleCurrency(schedule) })}.${result.basis ? ` ${result.basis}` : ''}`);
     if (confirmNote) {
       addConfirm({
         id: `scope_${addon.id}`,
@@ -1248,7 +1347,7 @@ function applyScopedFees(schedule, inputs, context, firm, confirm) {
       amount: result.amount,
       tag: result.tag,
       dueAt: addon.due_at ?? 'issuance',
-      cite: addon.cite,
+      cite: [addon.cite, result.basis].filter(Boolean).join(' ') || undefined,
       ownerDivision: addon.owner_division,
       surchargeIds: addon.surcharge_ids,
       ...lineGroup(schedule, addon),
@@ -1314,6 +1413,37 @@ function withoutCaptureInputs(inputs, ids) {
 }
 
 /**
+ * The screened record's own new floor area once a new ADU files on its own permit. The packet's
+ * total can count the ADU, which would charge the house school and sewer fees on the ADU's area.
+ * `icc_new_area_sqft` never does (the capture asks for this application's own area), so it says
+ * whether the total still holds the ADU: only an ADU's worth of area no other new area explains
+ * comes off. With no such figure the total stands as captured.
+ */
+function newAreaWithoutAdu(inputs) {
+  const total = captureInputValue(inputs, 'new_floor_area_sqft');
+  const own = captureInputValue(inputs, 'icc_new_area_sqft');
+  const converted = captureInputValue(inputs, 'icc_conversion_area_sqft') ?? 0;
+  const adu = (captureInputValue(inputs, 'adu_sqft') ?? 0) - converted;
+  if (total === null || own === null || adu <= 0) return total;
+  const explained = own + (captureInputValue(inputs, 'icc_garage_area_sqft') ?? 0) + (captureInputValue(inputs, 'icc_porch_area_sqft') ?? 0);
+  // Sheets round to the square foot.
+  return total - explained >= adu - 1 ? round2(total - adu) : total;
+}
+
+/**
+ * The part of the altered area that is a new ADU's own: at most the ADU's area that is not a
+ * conversion, and none when the packet says no existing living space is converted. The rest is the
+ * house's remodel, which would otherwise price the ADU's application.
+ */
+function aduAlterationArea(inputs) {
+  const altered = captureInputValue(inputs, 'icc_alteration_area_sqft');
+  if (altered === null) return null;
+  if (inputs.existingHabitableConversion === false) return 0;
+  const adu = captureInputValue(inputs, 'adu_sqft');
+  return adu === null ? altered : Math.min(altered, Math.max(0, adu - (captureInputValue(inputs, 'icc_conversion_area_sqft') ?? 0)));
+}
+
+/**
  * The FeeInputs of every City record the project files, the screened record
  * first. Each `separate_permits` entry that applies is its own record, priced
  * like one: its own permit type and valuation (`valuation_input`, the value on
@@ -1358,6 +1488,8 @@ export function feeInputsByPermit(schedule, inputs) {
       constructionType: inputs.constructionType,
       conditions: inputs.conditions,
       resolvedConditionGroups: inputs.resolvedConditionGroups,
+      asOf: inputs.asOf,
+      adusOnLot: inputs.adusOnLot,
       scopes: scopes.filter((scope) => spec.scopes?.includes(scope) || shared.has(scope)),
       scopeQuantities: {},
     };
@@ -1368,7 +1500,16 @@ export function feeInputsByPermit(schedule, inputs) {
       else if (inputs.scopeQuantities?.[id] !== undefined) permitInputs.scopeQuantities[id] = inputs.scopeQuantities[id];
     }
     separate.push({ id: spec.id, label: spec.label, inputs: permitInputs });
+    const altered = captureInputValue(inputs, 'icc_alteration_area_sqft');
     record = withoutCaptureInputs(record, [...own, ...carryIds]);
+    if (spec.inputs?.includes('adu_sqft')) {
+      if (inputs.newFloorAreaSqft != null) record.newFloorAreaSqft = newAreaWithoutAdu(inputs);
+      if (altered !== null && carryIds.includes('icc_alteration_area_sqft')) {
+        const adus = aduAlterationArea(inputs);
+        permitInputs.iccAlterationAreaSqft = adus;
+        record.iccAlterationAreaSqft = round2(altered - adus);
+      }
+    }
     record.scopes = (record.scopes ?? []).filter((scope) => !spec.scopes?.includes(scope));
   }
   return [{ id: 'record', label: null, inputs: record }, ...separate];
@@ -1448,6 +1589,21 @@ function resolveValuation(schedule, inputs, permitType) {
     };
   }
   const area = inputs.newFloorAreaSqft ?? inputs.aduSqft ?? null;
+  const currency = scheduleCurrency(schedule);
+  if (!applicant && area && area > 0 && currency !== 'USD') {
+    // The ICC per-square-foot rates are US dollars; never price another currency on them.
+    // A permit type priced from its own rows (a floor-area table) may still need a value for some rows.
+    const pricedWithoutValue = schedule.permit_types?.[permitType]?.building_fee_rule === 'scope_addons_only';
+    return {
+      valuation: 0,
+      valuationSource: 'none',
+      valuationBasisNote: pricedWithoutValue
+        ? 'No construction value was given. Fees priced from the floor area are shown below; any fee that depends on the construction value is listed with what is still needed.'
+        : `No construction value was given. The ICC per-square-foot rates are in US dollars, so CrossBeam does not derive a ${currency} construction value from the floor area. Give the construction value to price the fees that depend on it.`,
+      icc,
+      valuationCheck,
+    };
+  }
   if (!applicant && area && area > 0) {
     const occupancy = iccOccupancyRow(inputs.occupancy) ?? defaultIccOccupancy(permitType);
     const constructionType = normalizeConstructionType(inputs.constructionType) ?? 'V-B';
@@ -1466,7 +1622,7 @@ function resolveValuation(schedule, inputs, permitType) {
   return { valuation: applicant, valuationSource: applicant ? 'applicant' : 'none', valuationBasisNote: flagNote, icc, valuationCheck };
 }
 
-function scopeAddonPlanReview(spec, firm, confirm, scopes, ownerDivision) {
+function scopeAddonPlanReview(spec, firm, confirm, scopes, ownerDivision, currency) {
   if (!spec?.line_ids?.length) return;
   const base = firm.filter((line) => spec.line_ids.includes(line.id)).reduce((sum, line) => sum + line.amount, 0);
   if (base <= 0) return;
@@ -1476,7 +1632,7 @@ function scopeAddonPlanReview(spec, firm, confirm, scopes, ownerDivision) {
     confirm.push({
       id,
       label: spec.label ?? 'Plan review',
-      note: `${spec.when_note ?? 'Charged only when the City plan-checks drawings for this work.'} If charged: ${formatDollars(planFee, { cents: true })}. Not in the subtotal.`,
+      note: `${spec.when_note ?? 'Charged only when the City plan-checks drawings for this work.'} If charged: ${formatDollars(planFee, { cents: true, currency })}. Not in the subtotal.`,
       cite: spec.cite,
       ownerDivision,
     });
@@ -1494,6 +1650,14 @@ function scopeAddonPlanReview(spec, firm, confirm, scopes, ownerDivision) {
   });
 }
 
+/** A surcharge's percentage of its base, held to its published minimum and maximum. */
+function clampedSurcharge(s, base) {
+  let amount = base * s.pct;
+  if (typeof s.minimum === 'number') amount = Math.max(amount, s.minimum);
+  if (typeof s.maximum === 'number') amount = Math.min(amount, s.maximum);
+  return round2(amount);
+}
+
 /**
  * The deferred (scoped) surcharges on the firm lines. A permit type can name the
  * lines a surcharge is charged on (EnerGov's stand-alone trade permit charges
@@ -1509,10 +1673,22 @@ function scopedSurchargeLines(surcharges, surchargeBases, firm) {
     const feeds = ownBase
       ? (line) => ownBase.includes(line.id) || Boolean(line.surchargeIds?.includes(s.id))
       : (line) => feedsScopedSurcharge(s, line);
-    const base = firm.filter(feeds).reduce((sum, line) => sum + line.amount, 0);
-    if (base > 0) lines.push({ id: s.id, label: `${s.label} (${formatPercent(s.pct)}%)`, amount: round2(base * s.pct), tag: 'percent_of_base', cite: s.note, ownerDivision: s.owner_division });
+    // `per_line`: one charge on each base line, each held to the minimum and
+    // maximum (Alberta's Safety Codes Fee is 4% of each permit, $4.50 to $560).
+    const bases = s.per_line
+      ? firm.filter(feeds).filter((line) => line.amount > 0).map((line) => ({ id: `${s.id}__${line.id}`, label: `${s.label} on ${line.label} (${formatPercent(s.pct)}%)`, base: line.amount, dueAt: line.dueAt }))
+      : [{ id: s.id, label: `${s.label} (${formatPercent(s.pct)}%)`, base: firm.filter(feeds).reduce((sum, line) => sum + line.amount, 0) }];
+    for (const { id, label, base, dueAt } of bases) {
+      if (!(base > 0)) continue;
+      lines.push({ id, label, amount: clampedSurcharge(s, base), ...(dueAt ? { dueAt } : {}), tag: 'percent_of_base', cite: s.note, ownerDivision: s.owner_division });
+    }
   }
   return lines;
+}
+
+/** A schedule can name the SMIP category for a permit type; otherwise the type decides. */
+function smipIsResidential(ptCfg, isResidential) {
+  return ptCfg?.smip_residential ?? isResidential;
 }
 
 /** Run a project through a city's schedule → itemized, two-bucket breakdown. */
@@ -1735,7 +1911,7 @@ export function calcFees(schedule, rawInputs) {
     if (!needsClassification) {
       const residentialCategory = explicitSmip
         ? explicitUse === 'residential' && (unstatedResidential || explicitStories <= 3)
-        : isResidential;
+        : smipIsResidential(ptCfg, isResidential);
       const smipCite = residentialCategory
         ? schedule.statewide.smip_cite ?? 'CGS'
         : schedule.statewide.smip_other_cite ?? 'Cal. Pub. Res. Code §2705(a)(2)';
@@ -1769,22 +1945,12 @@ export function calcFees(schedule, rawInputs) {
     for (const s of b.surcharges ?? []) {
       if (s.defer_until_scoped) continue;
       const base = sumLines(firm, s.of);
-      if (base > 0) firm.push({ id: s.id, label: `${s.label} (${formatPercent(s.pct)}%)`, amount: round2(base * s.pct), tag: 'percent_of_base', cite: s.note, ownerDivision: s.owner_division });
+      if (base > 0) firm.push({ id: s.id, label: `${s.label} (${formatPercent(s.pct)}%)`, amount: clampedSurcharge(s, base), tag: 'percent_of_base', cite: s.note, ownerDivision: s.owner_division });
     }
   }
 
-  // 7) School developer fee (per sqft, district-collected upper bound).
-  const minArea = schedule.statewide.school_fee_min_area_sqft ?? 500;
-  const exemptThrough = schedule.statewide.school_fee_exempt_through_sqft_by_permit_type?.[permitType];
-  const schoolAreaApplies = area && (typeof exemptThrough === 'number' ? area > exemptThrough : area >= minArea);
-  const schoolRate = isResidential ? schedule.statewide.school_fee_residential_per_sqft : schedule.statewide.school_fee_commercial_per_sqft;
-  const schoolExcludedConversion = schedule.statewide.school_fee_excludes_existing_habitable_conversion === true &&
-    inputs.existingHabitableConversion === true;
-  if (!schoolExcludedConversion && schoolAreaApplies && schoolRate && (ptCfg?.school_fee ?? isResidential)) {
-    // Paid to the school district, which certifies payment before the permit issues
-    // (Ed. Code §17620); the city does not collect it.
-    firm.push({ id: 'school', label: `School developer fee (≤ $${schoolRate.toFixed(2)}/sq ft × ${area.toLocaleString()} sq ft — district-set, often lower)`, amount: round2(area * schoolRate), tag: 'per_unit_lookup', cite: schedule.statewide.school_fee_cite, ownerDivision: schedule.statewide.school_fee_owner_division, paidToOtherAgency: true });
-  }
+  // 7) School fee (per sq ft, set and collected by the school district).
+  const schoolByDistrict = applySchoolFee(schedule, { inputs, permitType, area: schoolFeeArea({ ...inputs, permitType }), isResidential, scheduleFlag: ptCfg?.school_fee }, firm, confirm);
 
   // 8) Sewer connection (per the city's own table; additions ≥ min area).
   const sc = schedule.sewer_connection;
@@ -1811,11 +1977,11 @@ export function calcFees(schedule, rawInputs) {
   }
 
   // 9) Impact fees — exempt (ADU), or named confirm-at-intake.
-  const rule = ptCfg?.impact_fee_rule ?? (isAdu ? 'ca_adu_exemption' : 'confirm_at_intake');
+  const rule = ptCfg?.impact_fee_rule ?? schedule.impact_fee_rule_default ?? (isAdu ? 'ca_adu_exemption' : 'confirm_at_intake');
   if (rule === 'ca_adu_exemption') {
     const aduArea = inputs.aduSqft ?? area ?? null;
     if (aduArea && aduArea > 0) {
-      const exemption = aduImpactFee(aduArea, inputs.primaryDwellingSqft);
+      const exemption = aduImpactFee(aduArea, inputs.primaryDwellingSqft, inputs);
       if (aduArea <= 750) {
         firm.push({ id: 'impact_fees', label: 'Development impact fees', amount: exemption.amount, tag: 'exempt', cite: 'Gov. Code §66311.5' });
       }
@@ -1830,13 +1996,15 @@ export function calcFees(schedule, rawInputs) {
       confirm.push({
         id: 'impact_note',
         label: 'ADU impact-fee exemption',
-        note: 'Provide the ADU floor area to classify the impact-fee rule: ADUs 750 sq ft or smaller are exempt; larger ADUs are charged proportionally to the primary dwelling.',
+        note: 'Provide the ADU floor area to classify the impact-fee rule: ADUs 750 sq ft or smaller are exempt; larger ADUs are charged proportionally to the primary dwelling, from January 1, 2027 only on the area above 750 sq ft.',
         cite: 'Gov. Code §66311.5',
         needsInputs: ['adu_sqft'],
       });
     }
   } else if (rule === 'confirm_at_intake') {
-    const names = ptCfg?.impact_fee_names?.length ? ptCfg.impact_fee_names.join(', ') : 'traffic, parks, drainage, public facilities';
+    // A schedule can name the school fee here because it holds no rate; the district's own line says it better.
+    const listed = (ptCfg?.impact_fee_names ?? []).filter((name) => !(schoolByDistrict && /school/i.test(name)));
+    const names = listed.length ? listed.join(', ') : 'traffic, parks, drainage, public facilities';
     confirm.push({ id: 'impact_fees', label: 'Development impact fees', note: `Apply to net-new units / added floor area (${names}). City- and district-specific, set by nexus study — confirmed at intake. Remodels with no added sq ft owe $0.` });
   }
 
@@ -1857,7 +2025,7 @@ export function calcFees(schedule, rawInputs) {
   // 12) Data-driven scope add-ons, refundable deposits, conditionally located
   // fees, and structured exclusions/open questions. No city-specific branches.
   const scopes = applyScopedFees(schedule, inputs, { permitType, valuation, area, combinationTrades, requiredAnyInputs: ptCfg?.required_any_inputs, unresolvedGroups }, firm, confirm);
-  scopeAddonPlanReview(ptCfg?.plan_review_of_scope_addons, firm, confirm, scopes, buildingOwner);
+  scopeAddonPlanReview(ptCfg?.plan_review_of_scope_addons, firm, confirm, scopes, buildingOwner, scheduleCurrency(schedule));
   if (ptCfg?.required_any_inputs?.length) {
     const hasAnyInput = ptCfg.required_any_inputs.some((input) => quantityFor(input, inputs, valuation, area) !== null);
     if (!hasAnyInput) {
@@ -1873,13 +2041,16 @@ export function calcFees(schedule, rawInputs) {
   }
   if (ptCfg?.surcharges !== false) firm.push(...scopedSurchargeLines(b.surcharges, ptCfg?.surcharge_bases, firm));
   if (unresolvedBuildingBand?.ask_scope) scopes.add(unresolvedBuildingBand.ask_scope);
-  const openAsks = (schedule.open_asks ?? []).filter((ask) =>
+  // Once the address's own districts answer the school fee, the city's "school" exclusion and question are settled.
+  const settled = ({ id }) => schoolByDistrict && id === 'school';
+  const openAsks = (schedule.open_asks ?? []).filter((ask) => !settled(ask)).filter((ask) =>
     !ask.trigger_scopes?.length || ask.trigger_scopes.some((scope) => scopes.has(scope)));
 
   const breakdown = {
     city: schedule.city_slug,
     displayName,
     permitType,
+    currency: scheduleCurrency(schedule),
     status: schedule.status,
     effectiveDate: scheduleEffectiveFrom(schedule),
     valuation,
@@ -1893,7 +2064,7 @@ export function calcFees(schedule, rawInputs) {
     permitSubtotal: 0,
     subtotalsByDueAt: { application: 0, issuance: 0, certificate_of_occupancy: 0 },
     confirmAtIntake: confirm,
-    excludedFees: schedule.excluded_fees ?? [],
+    excludedFees: (schedule.excluded_fees ?? []).filter((fee) => !settled(fee)),
     openAsks,
     // One plain question per unresolved condition group the schedule words for the applicant.
     conditionAsks: [...unresolvedGroups].flatMap((group) => conditionAsk(schedule, group, permitType) ?? []),
@@ -1902,6 +2073,60 @@ export function calcFees(schedule, rawInputs) {
     escalatorNote: schedule.escalator?.note,
   };
   return recomputeFeeTotals(breakdown);
+}
+
+/**
+ * The school fee. With the address's school districts on the schedule (school-fees.mjs), each district's own
+ * share. Otherwise the schedule's one rate for the city, which is the State's ceiling unless the schedule says
+ * it is the district's. Paid to the school district, which certifies payment before the permit issues
+ * (Ed. Code 17620); in Oregon the city collects it for the district (ORS 320.170). Returns true when the districts priced the fee.
+ */
+function applySchoolFee(schedule, { inputs, permitType, area, isResidential, scheduleFlag }, firm, confirm) {
+  const { statewide } = schedule;
+  const conversion = inputs.existingHabitableConversion === true;
+  const at = statewide.school_districts;
+  const residential = isResidential || permitType === 'multi-unit-residential';
+  const byDistrict = schoolFeesFor(at, { permitType, area, residential, day: pricingDay(inputs.asOf), scheduleFlag, conversion });
+  const boundary = byDistrict.lines?.length ? schoolBoundaryNote(at) : null;
+  if (boundary) confirm.push({ id: 'school_boundary', label: 'School district at this address', note: boundary, ownerDivision: 'School district' });
+  if (at?.districts.length && byDistrict.lines) {
+    for (const line of byDistrict.lines) firm.push({ ...line, tag: 'per_unit_lookup', paidToOtherAgency: statewide.school_fee_collected_by_city !== true });
+    return byDistrict.owed;
+  }
+
+  // With no district rate, a size the city's schedule lists as free stays free.
+  const freeHere = area <= (statewide.school_fee_exempt_through_sqft_by_permit_type?.[permitType] ?? -1);
+  const cityLine = citySchoolLine(statewide, { permitType, area, residential, scheduleFlag, conversion, missing: byDistrict.missing });
+  if (cityLine) firm.push(cityLine);
+  if (cityLine && at && !at.districts.length) confirm.push({ id: 'school_district_unknown', label: 'School district at this address', note: districtNotFoundNote(at), ownerDivision: 'School district' });
+  // A schedule that carries the district's own rate stands; any other missing rate is said out loud.
+  if (byDistrict.missing.length && !freeHere && !(cityLine && statewide.school_fee_is_district_rate)) {
+    confirm.push({ id: 'school_rate', label: 'School district fee', note: missingSchoolRateNote(at, byDistrict), ownerDivision: 'School district' });
+  }
+  return false;
+}
+
+/** The school line from the city schedule's own rate, or null when it holds none or the work is free. */
+function citySchoolLine(statewide, { permitType, area, residential, scheduleFlag, conversion, missing }) {
+  const rate = residential ? statewide.school_fee_residential_per_sqft : statewide.school_fee_commercial_per_sqft;
+  if (!area || !rate || scheduleFlag === 'own_lines' || !(scheduleFlag ?? residential)) return null;
+  if (conversion && statewide.school_fee_excludes_existing_habitable_conversion === true) return null;
+  const exemptThrough = statewide.school_fee_exempt_through_sqft_by_permit_type?.[permitType];
+  // The first area charged. The law frees an addition of 500 sq ft or less, and an ADU under 500.
+  const minArea = Math.max(statewide.school_fee_min_area_sqft ?? 500, permitType === 'addition' ? 501 : 0);
+  if (typeof exemptThrough === 'number' ? area <= exemptThrough : area < minArea) return null;
+  const sum = `$${rate.toFixed(2)}/sq ft × ${area.toLocaleString()} sq ft`;
+  const name = statewide.school_fee_name ?? 'School developer fee';
+  const setBy = missing.length ? `set by ${missing.join(' and ')}` : 'district-set';
+  return {
+    id: 'school',
+    label: statewide.school_fee_is_district_rate ? `${name} (${sum}, the district's rate)` : `${name} (≤ ${sum} — ${setBy}, often lower)`,
+    amount: round2(area * rate),
+    tag: 'per_unit_lookup',
+    cite: statewide.school_fee_cite,
+    ownerDivision: statewide.school_fee_owner_division,
+    paidToOtherAgency: statewide.school_fee_collected_by_city !== true,
+  };
 }
 
 function sumLines(lines, of) {

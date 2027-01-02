@@ -38,10 +38,10 @@ Source: CUP, the City's Conditional Use Permit Application (Updated August 2026)
   - A list of other similar businesses operated by the applicant or franchise.
   - Written justification addressing the findings. The City prints one set of findings and questions for sites outside the Downtown Specific Plan [LBMC 25.05.030] and a different set for sites inside it. Inside the Downtown Specific Plan the City also requires a written justification for each applicable special finding: full-service restaurants; non-full-service restaurants and food services; art galleries; formula-based businesses and souvenir stores; exceptions to the single-story height limit; and seasonal uses coinciding with the art festivals (see pages 160–161 of the Downtown Specific Plan).
 
-## BASIC SITE AND FLOOR PLANS (EXHIBIT B)
+## BASIC SITE AND FLOOR PLANS (EXHIBIT D)
 
-- **Basic Site Plan (Exhibit B)** (Conditional) — "You may draw the basic site plan or use the City's Geographic Information System (GIS) or other mapping system to create the plan. Instructions for preparing a site plan through the City's GIS map viewer are available here. The plan must include all of the following:"
-- **Basic Floor Plan (Exhibit B)** (Conditional)
+- **Basic Site Plan (Exhibit D)** (Conditional) — "You may draw the basic site plan or use the City's Geographic Information System (GIS) or other mapping system to create the plan. Instructions for preparing a site plan through the City's GIS map viewer are available here. The plan must include all of the following:"
+- **Basic Floor Plan (Exhibit D)** (Conditional)
 
 ## OTHER SUBMITTAL REQUIREMENTS
 
@@ -50,7 +50,7 @@ Source: CUP, the City's Conditional Use Permit Application (Updated August 2026)
   - The direction of the photo
   - A description
 - **Title Report** (Conditional) — trigger stated by the City: "Required for projects that require a topographic survey." Dated within one year of the application date. Title insurance or a title policy is a substitute, not the deliverable. Apply filing-context before requesting a replacement.
-- **Owner Affidavit and Use and Disclosure of Architectural Drawings** (Required) — the City states: "sign and submit Exhibits I and J." Exhibit I is titled "Affidavit"; Exhibit J is titled "Use and Disclosure of Architectural Drawings."
+- **Owner Affidavit and Use and Disclosure of Architectural Drawings** (Required) — the City states: "sign and submit Exhibits A and B." Exhibit A is titled "Affidavit"; Exhibit B is titled "Use and Disclosure of Architectural Drawings."
 - **Hazardous Waste & Substances Form (Exhibit K)** (Conditional) — trigger stated by the City: commercial, mixed-use, and multi-family projects. Complete and return the form at Exhibit K.
 - **Parking and Traffic Studies** (Conditional) — trigger stated by the City: CUP applications "for shared parking, four or more in-lieu parking certificates, or innovative parking solutions as prescribed by Section 25.52.006 of the Laguna Beach Municipal Code." A qualified professional prepares the study. The City retains a third party at the applicant's cost to review it, and states an initial deposit of $5,000 is required.
 

@@ -24,6 +24,23 @@ Each item names when it is due and what triggers it. A conditional item applies 
 - Source: City of Laguna Beach Building Division staff guidance
 - Note: Reported by City staff. It is not printed in a published City handout. Confirm with the Building Division.
 
+### The grading application's valuation covers only the grading in this submittal
+
+- id: `laguna_grading_valuation_grading_only`
+- Scopes: Grading permit over 20 cubic yards
+- What the City asks for: Accepted: $500,000 on 417 cubic yards with retaining walls and a driveway, $800,000 on 3,235 cubic yards, $1,400,000 on 5,400 cubic yards. Shoring, hauling, export and erosion control are part of the grading cost. A blank valuation is the application row's question, not this one. Applicant action: Revise the valuation on the grading application to show the cost of labor and materials for only the grading in this submittal. Quote the figure and say what it appears to cover.
+- Source: EP: "Each permit application must include its…" (City handouts by code: `../sources/README.md`)
+- Also cited: City of Laguna Beach Building Division staff guidance
+- Note: Reported by City staff. It is not printed in a published City handout. Confirm with the Building Division.
+
+### Paving, walls and other construction drawn with the grading have their own application
+
+- id: `laguna_grading_other_work_own_application`
+- Scopes: Grading permit over 20 cubic yards
+- What the City asks for: A grading permit covers moving earth. When the plans or the application's description also propose construction that is not earthwork as part of this work (paving or other hardscape, site or retaining walls, outdoor stairs, a storm drain system), that construction needs its own Building Permit Application, unless a permit for it is already on file. Settle it in this order. A number left blank ("C26-_____") or a note that the work is under a separate permit, with no record or application behind it, does not file it. Applicant action: Submit a separate Building Permit Application for the proposed WORK, with its own description and a valuation (labor + materials) for only that work. It is not included in the current packet. Name the work and the sheet that draws it.
+- Source: City of Laguna Beach Building Division staff guidance
+- Note: Reported by City staff. It is not printed in a published City handout. Confirm with the Building Division.
+
 ### Cubic yards of import or export stated on the application or plans
 
 - id: `laguna_grading_import_export_quantity_stated`

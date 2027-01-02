@@ -43,7 +43,7 @@ Put all of these on the first sheet (the cover or title sheet). Each lane lists 
 | Designer, architect, engineer of record and consultant contacts; plan preparer | ✓ |  | ✓ (name, address, phone, email for owner, architect or designer, civil engineer, other professionals) |
 | Detailed project description and scope of work | ✓ (must read the same as each application) | ✓ | ✓ |
 | Occupancy group and construction type | ✓ |  |  |
-| Existing and new floor-area calculations; lot area and coverage percentage | ✓ |  | Project Summary Table (Zone Clearance: the City's Exhibit D template) |
+| Existing and new floor-area calculations; lot area and coverage percentage | ✓ |  | Project Summary Table (Zone Clearance: the City's Exhibit E template) |
 | Vicinity map | ✓ | ✓ |  |
 | North arrow | ✓ |  | (on the site plan and floor plans; section 4) |
 | Sheet index | ✓ | ✓ | ✓ |

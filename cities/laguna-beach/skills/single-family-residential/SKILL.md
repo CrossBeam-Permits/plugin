@@ -153,7 +153,7 @@ Use this skill for new one-family dwellings, replacement dwellings, and plan-rev
 | **Submittal package** | New SFRs use the full Building Plan Check package: 4 plan sets, record survey, building data/coverage sheets, structural/geotech/energy/CALGreen/WQMP/stormwater, Fire site access when required, and deferred sprinkler plans. |
 | **Three Arch Bay (Ch. 25.44)** | If parcel is inside TAB: apply the 5 ft side / 25 ft rear / 4-parking standards, §25.44.050(M)'s 3:12 roof pitch/no-roof-deck rule (2.5:12 view-corridor exception), the two current §25.44.060 findings when Design Review applies, and qualified TABA + TABCSD sequencing. See `references/three-arch-bay.md`. |
 | **Heritage (Ch. 25.45)** | If an existing structure is a "historic resource" (§25.45.004 as amended by Ord. 1732: city register, California or National Register listed or determined eligible, or one the City must treat as historic on substantial evidence): demolition follows §25.45.014 (Heritage Committee recommendation, CEQA, Design Review hearing, CDP). Age alone is not a code trigger; staff may ask for a historic resource assessment of an older structure (UNSETTLED; confirm with Planning at pre-application). See `references/heritage-historic-committee.md`. |
-| **Floodplain (Ch. 25.38)** | If parcel is in a FEMA SFHA (V-zone, A-zone): separate Floodplain Development Permit per §25.38.042; V-zone needs open-pile foundation per §25.38.057 + BFE adjusted for 75-yr SLR. Ch. 25.38 (Title 25, Zoning) is the operative chapter — Ch. 14.78 does NOT exist. See `references/floodplain.md`. |
+| **Floodplain (Ch. 25.38)** | If parcel is in a FEMA SFHA (V-zone, A-zone): separate Floodplain Development Permit per §25.38.042; V-zone needs open-pile foundation per §25.38.057 + BFE adjusted for 75-yr SLR. Ch. 25.38 (Title 25, Zoning) is the operative chapter; Ch. 14.78 is geology reports, not floodplain. See `references/floodplain.md`. |
 
 ---
 
@@ -197,7 +197,7 @@ For oceanfront/bluff parcels:
 
 Use `../residential-remodel/references/city-cdp-coastal-zone.md`, `../residential-remodel/references/city-bluff-overlay.md`, and a CrossBeam reference that is not included in this plugin.
 
-**Floodplain check (Ch. 25.38):** Independently, check the parcel against the FEMA FIRM panel. If in an SFHA (V-zone or A-zone), a separate Floodplain Development Permit (§25.38.042) is required and V-zone projects need open-pile foundations (§25.38.057) with BFE adjusted for 75-yr SLR. Ch. 25.38 (Title 25, Zoning) is the operative floodplain chapter — Ch. 14.78 does NOT exist. Load `references/floodplain.md`.
+**Floodplain check (Ch. 25.38):** Independently, check the parcel against the FEMA FIRM panel. If in an SFHA (V-zone or A-zone), a separate Floodplain Development Permit (§25.38.042) is required and V-zone projects need open-pile foundations (§25.38.057) with BFE adjusted for 75-yr SLR. Ch. 25.38 (Title 25, Zoning) is the operative floodplain chapter; Ch. 14.78 is geology reports, not floodplain. Load `references/floodplain.md`.
 
 #### Step 4 - Apply R-1 Zoning Envelope
 

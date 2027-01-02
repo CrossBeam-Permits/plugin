@@ -39,7 +39,7 @@ A local government's decision on a CDP application for an accessory dwelling uni
 
 ## Commission Permit Jurisdiction — §30519(b), §30601
 
-After LCP certification, the delegation of development-review authority does not apply to development proposed or undertaken on tidelands, submerged lands, or public-trust lands, whether filled or unfilled. PRC §30519(b) also states specific port and state-university/college rules and an exception for certain port or harbor districts whose development plans are included in the certified LCP.
+After LCP certification, the delegation of development-review authority does not apply to development proposed or undertaken on tidelands, submerged lands, or public-trust lands, whether filled or unfilled. PRC §30519(b) also states specific port and state-university rules (state colleges too, through December 31, 2026) and an exception for certain port or harbor districts whose development plans are included in the certified LCP.
 
 Before LCP certification, PRC §30601 requires a Commission CDP, where applicable in addition to a local permit, for its enumerated shoreline, public-trust/wetland/stream/bluff, major-public-works, and major-energy categories.
 
